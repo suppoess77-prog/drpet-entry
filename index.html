@@ -707,14 +707,16 @@ function showMyLink(name){
   const po = (q.get("org") || "").trim();
   if (pn) $("ownerName").value = pn;   /* ?name=최춘기 → 내 성함 자동 입력 */
   if (po) $("ownerOrg").value = po;    /* ?org=이지동물의료센터 → 소속 자동 입력 */
-  try{
-    const saved = JSON.parse(localStorage.getItem("drpetOwner") || "null");
-    if (saved && saved.name){
-      if (!$("ownerName").value) $("ownerName").value = saved.name;
-      if (!$("ownerOrg").value && saved.org) $("ownerOrg").value = saved.org;
-      showMyLink(saved.name);
-    }
-  }catch(e){}
+  if (!from){
+    try{
+      const saved = JSON.parse(localStorage.getItem("drpetOwner") || "null");
+      if (saved && saved.name){
+        if (!$("ownerName").value) $("ownerName").value = saved.name;
+        if (!$("ownerOrg").value && saved.org) $("ownerOrg").value = saved.org;
+        showMyLink(saved.name);
+      }
+    }catch(e){}
+  }
   state.rows = [blankRow()];
   renderRows();
 })();
