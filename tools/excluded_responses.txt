@@ -24,3 +24,4 @@ ACYDBNi1kf0KpCOZ0QXTMjCRZtL_dC_Hl8wXshXIjbPCRJQftIioNIM-pp4sAYBrcDFTKNY  # 2026-
 ACYDBNgGXcoUe_T5enGwS6Tf_6-SQwEx-xPnoMrt2ZIgUMdndYRGwO1CtkszPhW5ExyL3PI  # 2026-12-19 최춘기 명단 대량 등록 자동중복 정리: 윤은채 중복
 ACYDBNha596EoD1N8xelX5GDuoVo1TQSTZup4qBke_nsENfSNhEt1i28hwkt6FhI36--5n0  # 2026-12-19 최춘기 명단 대량 등록 자동중복 정리: 최은영 중복
 ACYDBNj1_HOcO7TiyLV_XGQ_c-UJieO-uXmXbcFj4d51YSgdSrUI3EpbVGoG-gXmqPsFGRA  # 2026-12-19 최춘기 명단 대량 등록 자동중복 정리: 김성미 중복
+ACYDBNge8dhd243MO4tYoX4jAK1hofx4Nfs3wka6xqto26Y1Nd4ox-MouP0E3eAzz6wMJ4I  # 2026-12-19 정종수 번호 끝자리 0 빠진 줄 → 정정본으로 대체
