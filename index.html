@@ -773,6 +773,11 @@ function showMyLink(name){
 
 /* ---------- 시작 ---------- */
 (function init(){
+  /* 내 직함 기본값: 원장 (수의사·직원은 눌러서 바꿈) */
+  state.ownerRole = "원장";
+  document.querySelectorAll("#ownerRoleSeg button").forEach(b=>{
+    b.setAttribute("aria-pressed", b.dataset.ownerRole === "원장" ? "true" : "false");
+  });
   const q = new URLSearchParams(location.search);
   const from = (q.get("from") || "").trim();
   if (from){
