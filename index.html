@@ -239,9 +239,9 @@
   <section>
     <h2 style="text-align:center;font-size:21px;line-height:1.35;letter-spacing:-.3px;color:#0E7490;font-weight:900">동료 원장님·수의사<br>초대하고 혜택 받기</h2>
     <p class="hint" style="margin-top:0">동료 원장님·수의사 성함을 직접 작성해 주세요. 병원 단체로 함께 참여하시는 걸 추천드려요. 많이 적을수록 혜택이 커지고, 닥터펫이 직접 연락드려요.</p>
-    <details id="bulkBox" open>
-      <summary>방법 1 · 여러 명 한 번에 적기 — 카톡·메모에서 복사해 붙여넣기</summary>
-      <div class="inner">
+    <div id="bulkBox" style="border:1px solid var(--line);border-radius:14px;background:#FBFDFC;padding:15px 16px 16px">
+      <p style="margin:0 0 10px;font-size:15.5px;font-weight:800;color:var(--navy)">방법 1 · 여러 명 한 번에 적기 — 카톡·메모에서 복사해 붙여넣기</p>
+      <div class="inner" style="padding:0">
         <div class="exbox">
           <b>한 줄에 한 분씩 적어 주세요</b>
           <div>김철수 원장. 사랑동물병원. 경기 광명. 01012345678</div>
@@ -250,7 +250,7 @@
         <textarea id="bulk" placeholder="여기에 붙여넣으세요"></textarea>
         <button class="primary" id="parseBtn" type="button" style="width:100%;margin-top:12px">붙여넣은 분들 아래 명단에 담기</button>
       </div>
-    </details>
+    </div>
 
     <p class="addsCap" style="margin-top:18px">방법 2 · 한 명씩 직접 적기<span>아래 명단에 동료 원장님·수의사의 이름·직함·병원명·지역을 한 분씩 적어 주세요. 위에서 붙여넣은 분들도 이 명단에 함께 담겨요.</span></p>
     <div id="rows"></div>
@@ -566,7 +566,6 @@ $("parseBtn").onclick = ()=>{
   if (state.rows.length === 1 && !state.rows[0].name && !state.rows[0].phone) state.rows = [];
   parsed.forEach(p=> state.rows.push(blankRow(p)));
   $("bulk").value = "";
-  $("bulkBox").open = false;
   renderRows();
 };
 
