@@ -221,7 +221,7 @@
         <input type="text" id="ownerName" placeholder="예) 홍길동" autocomplete="name">
       </label>
       <label class="f"><span>내 휴대전화 (선택)</span>
-        <input type="tel" inputmode="numeric" id="ownerPhone" placeholder="010-1234-5678" autocomplete="off">
+        <input type="tel" inputmode="numeric" id="ownerPhone" placeholder="01012345678 (짝대기 없이)" autocomplete="off">
       </label>
     </div>
     <label class="f"><span>소속 (병원명 또는 단체) *</span>
@@ -955,6 +955,10 @@ function showMyLink(name){
     const b = $("topInviteBtn");
     if (b) b.textContent = n ? n + " 님 초대하기" : "초대하기";
   }
+  if ($("ownerPhone")) $("ownerPhone").addEventListener("input", (e)=>{
+    const v = e.target.value.replace(/\D/g, "").slice(0, 11);
+    e.target.value = v;
+  });
   $("ownerName").addEventListener("input", onName);
   $("ownerOrg").addEventListener("input", onName);
   onName();
