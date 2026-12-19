@@ -217,6 +217,15 @@ def main():
         return 1
 
     now = args.updated or datetime.now(KST).isoformat(timespec="seconds")
+    if not args.updated:
+        # 집계 수치가 그대로면 updated만 바뀌어 쓸데없는 커밋이 생기지 않게 기존 값을 유지한다.
+        try:
+            with open(args.out, encoding="utf-8") as f:
+                prev = json.load(f)
+            if prev.get("counts") == counts and prev.get("updated"):
+                now = prev["updated"]
+        except Exception:
+            pass
     out = {"updated": now, "counts": counts}
     tmp = args.out + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
