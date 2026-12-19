@@ -451,7 +451,7 @@ document.addEventListener("click", (e)=>{
     renderRows(); return;
   }
   if (t.dataset && t.dataset.ownerRole){
-    state.ownerRole = (state.ownerRole === t.dataset.ownerRole) ? "" : t.dataset.ownerRole;
+    state.ownerRole = t.dataset.ownerRole; /* 한 번 더 눌러도 풀리지 않게 */
     document.querySelectorAll("#ownerRoleSeg button").forEach(b=>{
       b.setAttribute("aria-pressed", b.dataset.ownerRole === state.ownerRole ? "true" : "false");
     });
