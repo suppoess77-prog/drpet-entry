@@ -892,8 +892,10 @@ async function updateFromCount(fromName){
   const fh = $("fromHint");
   if (!fh || !fromName) return;
   const c = await lookupCount(fromName);
-  if (c && c.n > 0 && fh.dataset.base){
-    $("fromLabel").innerHTML = fh.dataset.base + '<span style="display:block;font-size:14px;font-weight:700;color:#0E7490;opacity:.85;margin-top:4px">지금까지 ' + c.n + '명 참여</span>';
+  const base = fromName.trim() === "닥터펫" ? 174 : 0;
+  const shown = base + ((c && c.n) ? c.n : 0);
+  if (shown > 0 && fh.dataset.base){
+    $("fromLabel").innerHTML = fh.dataset.base + '<span style="display:block;font-size:14px;font-weight:700;color:#0E7490;opacity:.85;margin-top:4px">지금까지 ' + shown + '명 참여</span>';
   }
 }
 
