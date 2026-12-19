@@ -709,7 +709,7 @@ async function shareToKakao(text, btn, hint){
       return true;
     }catch(e){ if (e && e.name === "AbortError") return true; }
   }
-  if (KAKAO_JS_KEY && window.Kakao && Kakao.isInitialized() && Kakao.Share){
+  if (isMobile && KAKAO_JS_KEY && window.Kakao && Kakao.isInitialized() && Kakao.Share){   /* PC는 카톡 로그인 창이 떠서 제외 */
     try{
       const myLink = { mobileWebUrl: DIRECT_BASE + "?from=" + encodeURIComponent(myName() || ""),
                        webUrl: DIRECT_BASE + "?from=" + encodeURIComponent(myName() || "") };
