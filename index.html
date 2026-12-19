@@ -348,6 +348,16 @@ document.addEventListener("DOMContentLoaded", initKakao);
 const SHARE_BASE = "https://entry.drpet.kr/";
 const DIRECT_BASE = "https://entry.drpet.kr/";
 const FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSfcpjVC9JLVlcGbkJJ07O_6m5JmsXymM8pz03hn1fYKb2vMOQ/formResponse";
+/* 접수 전송 확인 설정
+   · SUBMIT_ENDPOINT: 구글 폼으로 대신 보내고 실제 HTTP 결과를 돌려주는 Cloudflare Worker 주소(worker/README.md).
+     비어 있으면 숨은 iframe 방식으로 보낸다.
+   · 응답이 SUBMIT_TIMEOUT_MS 안에 확인되지 않으면 실패로 보고, 확인되지 않은 접수는 localStorage에 보관해
+     다시 시도·다음 접속 때 자동 재전송한다. */
+const SUBMIT_ENDPOINT = "";   /* 예) "https://drpet-entry-submit.<계정>.workers.dev/submit" */
+const SUBMIT_TIMEOUT_MS = 15000;
+const PENDING_KEY = "drpetPendingV1";
+const PENDING_META_KEY = "drpetPendingMetaV1";
+const PENDING_LOCK_KEY = "drpetPendingLockV1";
 const ENTRY = {
   owner:   "entry.700407072", // 소개자(파트너) 성함 (필수)
   org:     "entry.1943355691", // 제출자 소속 (병원명 또는 단체) (필수)
@@ -627,6 +637,199 @@ function formParams(r, owner){
   return p;
 }
 
+/* --- 접수 유실 방지: 전송 확인 · 미확인 건 localStorage 보관 · 다음 접속 때 자동 재전송 --- */
+function formFields(r, owner){
+  const o = {};
+  formParams(r, owner).forEach((v, k)=>{ o[k] = v; });
+  return o;
+}
+function newSubmitKey(){
+  try{ if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); }catch(e){}
+  return "k-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+}
+function readPending(){
+  try{
+    const a = JSON.parse(localStorage.getItem(PENDING_KEY) || "[]");
+    return Array.isArray(a) ? a.filter(x => x && x.key && x.fields) : [];
+  }catch(e){ return []; }
+}
+function writePending(list){
+  try{ localStorage.setItem(PENDING_KEY, JSON.stringify(list)); }catch(e){}
+}
+function markPendingSent(key){
+  const list = readPending();
+  let changed = false;
+  list.forEach(x => { if (x.key === key && !x.sent){ x.sent = true; changed = true; } });
+  if (changed) writePending(list);
+}
+function readPendingMeta(){
+  try{ return JSON.parse(localStorage.getItem(PENDING_META_KEY) || "null"); }catch(e){ return null; }
+}
+function clearPendingMeta(){ try{ localStorage.removeItem(PENDING_META_KEY); }catch(e){} }
+
+/* Worker(SUBMIT_ENDPOINT)가 설정돼 있으면 서버가 실제 HTTP 결과를 JSON으로 돌려준다 */
+async function sendViaEndpoint(fields, key){
+  const ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+  const timer = setTimeout(()=>{ if (ctrl) ctrl.abort(); }, SUBMIT_TIMEOUT_MS);
+  try{
+    const res = await fetch(SUBMIT_ENDPOINT, {
+      method: "POST",
+      mode: "cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ key: key, fields: fields }),
+      signal: ctrl ? ctrl.signal : undefined
+    });
+    if (!res.ok) return false;
+    const data = await res.json().catch(()=> null);
+    return !!(data && data.ok === true);
+  }catch(e){ return false; }
+  finally{ clearTimeout(timer); }
+}
+
+/* 기본 방식: 숨은 iframe에 폼 POST → 응답 문서가 도착(load)하면 확인, error·타임아웃·오프라인은 실패 */
+function sendViaIframe(fields){
+  return new Promise((resolve)=>{
+    if (typeof navigator !== "undefined" && navigator.onLine === false){ resolve(false); return; }
+    const name = "drpetSubmitFrame_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+    const fr = document.createElement("iframe");
+    fr.name = name;
+    fr.title = "접수 전송";
+    fr.setAttribute("aria-hidden", "true");
+    fr.tabIndex = -1;
+    fr.style.cssText = "position:absolute;left:-9999px;top:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none";
+    let phase = "init";   /* init → submitting → done */
+    let timer = null, initTimer = null, form = null;
+    function cleanup(){
+      clearTimeout(timer); clearTimeout(initTimer);
+      fr.removeEventListener("load", onLoad);
+      fr.removeEventListener("error", onError);
+      if (form && form.parentNode) form.parentNode.removeChild(form);
+      if (fr.parentNode) fr.parentNode.removeChild(fr);
+    }
+    function finish(ok){
+      if (phase === "done") return;
+      phase = "done";
+      cleanup();
+      resolve(!!ok);
+    }
+    function beginSubmit(){
+      if (phase !== "init") return;
+      phase = "submitting";
+      clearTimeout(initTimer);
+      form = document.createElement("form");
+      form.method = "POST";
+      form.action = FORM_ACTION;
+      form.target = name;
+      form.acceptCharset = "UTF-8";
+      form.style.display = "none";
+      Object.keys(fields).forEach(k=>{
+        const inp = document.createElement("input");
+        inp.type = "hidden"; inp.name = k; inp.value = fields[k];
+        form.appendChild(inp);
+      });
+      document.body.appendChild(form);
+      try{ form.submit(); }catch(e){ finish(false); }
+    }
+    function onLoad(){
+      if (phase === "init"){ beginSubmit(); return; }   /* about:blank 초기 로드 → 이제 폼 전송 */
+      if (phase === "submitting"){
+        /* 응답 문서 도착. 단, 오프라인 상태의 브라우저 오류 페이지는 실패로 본다 */
+        finish(!(typeof navigator !== "undefined" && navigator.onLine === false));
+      }
+    }
+    function onError(){ if (phase === "submitting") finish(false); }
+    fr.addEventListener("load", onLoad);
+    fr.addEventListener("error", onError);
+    fr.src = "about:blank";
+    document.body.appendChild(fr);
+    initTimer = setTimeout(beginSubmit, 400);   /* 초기 about:blank 로드 이벤트가 오지 않는 환경 대비 */
+    timer = setTimeout(()=>finish(false), SUBMIT_TIMEOUT_MS);
+  });
+}
+
+function sendFields(fields, key){
+  if (SUBMIT_ENDPOINT) return sendViaEndpoint(fields, key);
+  return sendViaIframe(fields);
+}
+
+/* 실패했을 때만 보이는 최소 안내 (성공 화면은 기존 문구 그대로) */
+let sendFailEl = null;
+function showSendFail(){
+  if (!sendFailEl){
+    sendFailEl = document.createElement("div");
+    sendFailEl.id = "sendFailNote";
+    sendFailEl.className = "warnbox";
+    sendFailEl.setAttribute("role", "alert");
+    sendFailEl.style.cssText = "position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92vw,560px);z-index:25;margin:0;box-shadow:0 6px 20px rgba(0,0,0,.18)";
+    document.body.appendChild(sendFailEl);
+  }
+  sendFailEl.textContent = "전송이 확인되지 않았습니다. 다시 시도해 주세요. 입력한 내용은 이 기기에 보관 중이며, 다시 접속하면 자동으로 다시 보냅니다.";
+  sendFailEl.style.display = "block";
+  toast("전송이 확인되지 않았습니다. 다시 시도해 주세요.");
+}
+function hideSendFail(){ if (sendFailEl) sendFailEl.style.display = "none"; }
+
+/* 성공 화면: 기존 문구 그대로 */
+function showDoneScreen(owner, rowsCount, onlyMe){
+  try{ localStorage.setItem("drpetOwner", JSON.stringify(owner)); }catch(e){}
+  showMyLink(owner.name);
+  $("doneMsg").textContent = (onlyMe ? "" : `${rowsCount}명 명단이 잘 적혔어요. `) + "신청하신 닥터펫 사전 혜택은 순차적으로 안내드려요. 이제 동료분들께 링크를 보내 주세요.";
+  const su = $("shareUrl"); if (su) su.textContent = SHARE_BASE + "?from=" + owner.name;
+  $("doneHint").textContent = "";
+  $("done").classList.add("show");
+}
+
+/* 이전 접속에서 확인되지 않아 보관된 접수를 자동 재전송 */
+let pendingFlushPromise = null;
+function flushPendingOnVisit(){
+  if (pendingFlushPromise) return pendingFlushPromise;
+  pendingFlushPromise = (async ()=>{
+    if (!readPending().length) return;
+    const run = async ()=>{
+      const queue = readPending();
+      for (let i = 0; i < queue.length; i++){
+        const rec = queue[i];
+        if (rec.sent) continue;
+        if (!readPending().some(x => x.key === rec.key)) continue;   /* 다른 탭이 이미 정리함 */
+        let ok = false;
+        try{ ok = await sendFields(rec.fields, rec.key); }catch(e){ ok = false; }
+        if (ok) markPendingSent(rec.key);
+        else break;   /* 아직 확인이 안 되면 남은 건은 그대로 두고 다음 접속에 */
+      }
+      const left = readPending();
+      if (left.length && left.every(x => x.sent === true)){
+        const meta = readPendingMeta();
+        writePending([]);
+        clearPendingMeta();
+        if (meta && meta.owner && meta.owner.name) showDoneScreen(meta.owner, meta.rowsCount || 0, !!meta.onlyMe);
+      }
+    };
+    if (navigator.locks && navigator.locks.request){
+      let locked = false;
+      try{ await navigator.locks.request("drpet-entry-pending-flush", async ()=>{ locked = true; await run(); }); return; }
+      catch(e){ if (locked) return; }
+    }
+    /* navigator.locks가 없는 브라우저: localStorage 잠금으로 다른 탭과 겹치지 않게 */
+    let lockId = null;
+    try{
+      const cur = JSON.parse(localStorage.getItem(PENDING_LOCK_KEY) || "null");
+      if (cur && cur.at && (Date.now() - cur.at) < 60000) return;
+      lockId = newSubmitKey();
+      localStorage.setItem(PENDING_LOCK_KEY, JSON.stringify({ id: lockId, at: Date.now() }));
+    }catch(e){ return; }
+    try{ await run(); }
+    finally{
+      try{
+        const cur = JSON.parse(localStorage.getItem(PENDING_LOCK_KEY) || "null");
+        if (cur && cur.id === lockId) localStorage.removeItem(PENDING_LOCK_KEY);
+      }catch(e){}
+    }
+  })().finally(()=>{ pendingFlushPromise = null; });
+  return pendingFlushPromise;
+}
+
+let retryBatchId = null;
+
 $("submitBtn").onclick = async ()=>{
   const owner = {
     name: $("ownerName").value.trim(),
@@ -658,28 +861,76 @@ $("submitBtn").onclick = async ()=>{
 
   $("submitBtn").disabled = true;
   $("submitBtn").textContent = "보내는 중…";
+  hideSendFail();
 
-  /* 응답을 읽을 수 없는 no-cors 요청 → 화면에는 접수됐다고 표시 (낙관적) */
+  /* 이전 접속에서 보관된 재전송이 진행 중이면 끝나길 기다린다 */
+  if (pendingFlushPromise){ try{ await pendingFlushPromise; }catch(e){} }
+
+  /* 명당 1건씩, 순서대로 전송. 확인되지 않은 건은 고유 키와 함께 localStorage에 보관하고
+     같은 입력으로 다시 시도하면 그 키를 재사용해 중복 전송을 막는다. */
   const sendList = onlyMe ? [{ name: "", role: "", hospital: "", area: "", phone: "" }] : rows;
-  for (let i = 0; i < sendList.length; i++){
-    $("submitBtn").textContent = `보내는 중… ${i+1} / ${sendList.length}`;
-    try{
-      await fetch(FORM_ACTION, {
-        method: "POST",
-        mode: "no-cors",
-        body: formParams(sendList[i], owner),
-        keepalive: true
-      });
-    }catch(e){ /* 화면에는 그대로 접수 표시 */ }
-    if (i < sendList.length - 1) await sleep(350);
+  const items = sendList.map((r, i)=>{
+    const f = formFields(r, owner);
+    return { sig: i + "|" + JSON.stringify(f), fields: f };
+  });
+
+  const pending = readPending();
+  const prevMeta = readPendingMeta();
+  const sameBatch = !!(retryBatchId && prevMeta && prevMeta.batch === retryBatchId);
+  const batch = sameBatch ? retryBatchId : newSubmitKey();
+  const sigs = {};
+  items.forEach(it => { sigs[it.sig] = true; });
+  const kept = [];
+  const bySig = {};
+  pending.forEach(p=>{
+    if (sameBatch && p.batch === batch && p.sent !== true && !sigs[p.sig]) return;   /* 같은 배치에서 입력이 바뀌어 없어진 줄은 버림 */
+    kept.push(p);
+    if (p.sig && !bySig[p.sig]) bySig[p.sig] = p;
+  });
+  const queue = [];
+  items.forEach(it=>{
+    let rec = bySig[it.sig];
+    if (!rec){
+      rec = { key: newSubmitKey(), batch: batch, sig: it.sig, fields: it.fields, at: Date.now(), sent: false };
+      kept.push(rec);
+    }
+    queue.push(rec);
+  });
+  writePending(kept);
+  try{ localStorage.setItem(PENDING_META_KEY, JSON.stringify({ owner: owner, rowsCount: rows.length, onlyMe: onlyMe, batch: batch })); }catch(e){}
+
+  let failed = false;
+  for (let i = 0; i < queue.length; i++){
+    const rec = queue[i];
+    if (rec.sent) continue;   /* 이번 시도에서 이미 확인된 건은 다시 보내지 않음 */
+    $("submitBtn").textContent = `보내는 중… ${i+1} / ${queue.length}`;
+    let ok = false;
+    try{ ok = await sendFields(rec.fields, rec.key); }catch(e){ ok = false; }
+    if (ok){
+      rec.sent = true;
+      markPendingSent(rec.key);
+    } else {
+      failed = true;
+      break;   /* 확인되지 않은 건(과 남은 건)은 보관해 두었다가 다시 시도·다음 접속에 재전송 */
+    }
+    if (i < queue.length - 1) await sleep(350);
   }
 
-  try{ localStorage.setItem("drpetOwner", JSON.stringify(owner)); }catch(e){}
-  showMyLink(owner.name);
-  $("doneMsg").textContent = (onlyMe ? "" : `${rows.length}명 명단이 잘 적혔어요. `) + "신청하신 닥터펫 사전 혜택은 순차적으로 안내드려요. 이제 동료분들께 링크를 보내 주세요.";
-  const su = $("shareUrl"); if (su) su.textContent = SHARE_BASE + "?from=" + owner.name;
-  $("doneHint").textContent = "";
-  $("done").classList.add("show");
+  if (failed){
+    retryBatchId = batch;
+    $("submitBtn").disabled = false;
+    $("submitBtn").textContent = "다시 시도";
+    showSendFail();
+    return;
+  }
+
+  /* 모두 확인됨: 이번에 보낸 건은 보관 목록에서 정리하고 기존 성공 화면 그대로 표시 */
+  const doneKeys = {};
+  queue.forEach(r => { doneKeys[r.key] = true; });
+  writePending(readPending().filter(x => !doneKeys[x.key]));
+  clearPendingMeta();
+  retryBatchId = null;
+  showDoneScreen(owner, rows.length, onlyMe);
 };
 
 
@@ -687,6 +938,8 @@ function resetForMore(){
   $("done").classList.remove("show");
   $("submitBtn").disabled = false;
   $("submitBtn").textContent = "사전 참여하기";
+  hideSendFail();
+  retryBatchId = null;
   state.rows = [blankRow(), blankRow()];
   renderRows();
 }
@@ -1085,6 +1338,7 @@ function updateOrgLabel(){
 
   state.rows = [blankRow(), blankRow()];
   renderRows();
+  flushPendingOnVisit();   /* 이전 접속에서 확인되지 않아 보관된 접수 자동 재전송 */
 })();
 </script>
 </body>

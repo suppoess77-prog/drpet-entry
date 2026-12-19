@@ -1,0 +1,8 @@
+name = "drpet-entry-submit"
+main = "index.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+[vars]
+# 쉼표로 구분한 허용 출처. 응답의 Access-Control-Allow-Origin에 이 값만 돌려준다.
+ALLOWED_ORIGINS = "https://entry.drpet.kr,https://suppoess77-prog.github.io"
