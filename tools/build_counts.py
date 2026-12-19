@@ -172,6 +172,7 @@ def aggregate(responses, ids):
     lines_by = {}       # 초대자 -> set((제출자, 명단 줄))
     all_submitters = set()  # 폼으로 참여한 서로 다른 제출자 (초대자 무관, 전체 고유 수)
     kept = 0
+    rows_by = {}        # 초대자 -> 그 링크로 들어온 제출 줄 수 (중복 포함)
     for r in responses:
         if str(r.get("responseId") or "") in EXCLUDE_RESPONSE_IDS:
             continue
@@ -191,6 +192,7 @@ def aggregate(responses, ids):
         if not fn or not on:
             continue
         kept += 1
+        rows_by[fn] = rows_by.get(fn, 0) + 1
         edges.setdefault(fn, set()).add(on)
 
         line = " ".join(ppl.split())
@@ -212,6 +214,7 @@ def aggregate(responses, ids):
         p2 = sum(len(lines_by.get(a, ())) for a in t1)
         p3 = sum(len(lines_by.get(a, ())) for a in t2)
         counts[name_hash(root)] = {
+            "rows": rows_by.get(root, 0),
             "n": len(t1) + len(t2) + len(t3),
             "people": p1 + p2 + p3,
             "t1": len(t1), "t2": len(t2), "t3": len(t3),
