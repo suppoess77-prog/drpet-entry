@@ -219,20 +219,20 @@
       <label class="f"><span>내 성함 *</span>
         <input type="text" id="ownerName" placeholder="예) 홍길동" autocomplete="name">
       </label>
-      <label class="f"><span>소속 (병원명 또는 단체) *</span>
-        <input type="text" id="ownerOrg" placeholder="예) 사랑동물병원">
+      <label class="f"><span>내 휴대전화 (선택)</span>
+        <input type="tel" inputmode="numeric" id="ownerPhone" placeholder="010-1234-5678" autocomplete="off">
       </label>
     </div>
-    <div class="f" style="margin-bottom:8px"><span>내 직함 (선택)</span>
-      <div class="seg" role="group" id="ownerRoleSeg" aria-label="내 직함">
+    <label class="f"><span>소속 (병원명 또는 단체) *</span>
+      <input type="text" id="ownerOrg" placeholder="예) 사랑동물병원">
+    </label>
+    <div class="f" style="margin-bottom:0"><span style="display:block;font-size:13px;color:var(--mute);margin-bottom:4px">내 직함 (선택)</span>
+      <div class="seg" role="group" id="ownerRoleSeg" aria-label="내 직함" style="margin:0">
         <button type="button" data-owner-role="원장" aria-pressed="false">원장</button>
         <button type="button" data-owner-role="수의사" aria-pressed="false">수의사</button>
         <button type="button" data-owner-role="직원" aria-pressed="false">동물병원 직원</button>
       </div>
     </div>
-    <label class="f"><span>내 휴대전화 (선택)</span>
-      <input type="tel" inputmode="numeric" id="ownerPhone" placeholder="010-1234-5678" autocomplete="off">
-    </label>
   </section>
 
   <section id="myLink" style="display:none">
@@ -248,7 +248,7 @@
       <p class="sub" id="myCntSub"></p>
     </div>
     <div class="url" id="myShareUrl" style="display:none"></div>
-    <button class="primary" id="myShareBtn" type="button" style="width:100%">카톡으로 공유하기</button>
+    <button class="primary" id="myShareBtn" type="button" style="width:100%;margin-top:10px">카톡으로 공유하기</button>
     <p class="hint" id="myShareHint"></p>
   </section>
 
@@ -280,7 +280,9 @@
     </div>
   </section>
 
-  <div id="dupeWarn"></div>
+  <section id="dupeSec" style="display:none;padding:12px 14px">
+    <div id="dupeWarn"></div>
+  </section>
 </div>
 
 <footer class="bar">
