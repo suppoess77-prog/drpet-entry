@@ -882,7 +882,7 @@ async function updateFromCount(fromName){
   if (!fh || !fromName) return;
   const c = await lookupCount(fromName);
   if (c && c.n > 0 && fh.dataset.base){
-    $("fromLabel").textContent = fh.dataset.base + " · 지금까지 " + c.n + "명 참여";
+    $("fromLabel").innerHTML = fh.dataset.base + '<span style="display:block;font-size:14px;font-weight:700;color:#0E7490;opacity:.85;margin-top:4px">지금까지 ' + c.n + '명 참여</span>';
   }
 }
 
