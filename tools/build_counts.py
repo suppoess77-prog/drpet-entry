@@ -262,11 +262,12 @@ def main():
         try:
             with open(args.out, encoding="utf-8") as f:
                 prev = json.load(f)
-            if prev.get("counts") == counts and prev.get("total") == total and prev.get("updated"):
+            if (prev.get("counts") == counts and prev.get("total") == total
+                    and prev.get("rows") == kept and prev.get("updated")):
                 now = prev["updated"]
         except Exception:
             pass
-    out = {"updated": now, "total": total, "counts": counts}
+    out = {"updated": now, "total": total, "kept": kept, "counts": counts, "rows": kept}
     tmp = args.out + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
