@@ -56,6 +56,8 @@ EXCLUDE_RESPONSE_IDS = {
 }
 
 SELF_ONLY = "직접소개없이참여"  # 폼에 들어가는 '소개 없이 본인만 참여' 표시 (공백 제거 후 비교)
+# 지명 링크(?c=1~4)로 초대한 원장님들: 아직 한 명도 안 들어와도 본인 화면에 숫자가 뜨게 항상 넣는다.
+NAMED = ("최춘기", "오상혁", "곡경문", "강은미")
 TEST_WORDS = ("테스트", "test", "dummy", "확인용")
 
 KST = timezone(timedelta(hours=9))
@@ -205,6 +207,8 @@ def aggregate(responses, ids):
             lines_owner.setdefault(on, set()).add(line)
 
     counts = {}
+    for nm in NAMED:
+        counts[name_hash(nm)] = {"rows": 0, "n": 0, "people": 0, "t1": 0, "t2": 0, "t3": 0, "p1": 0, "p2": 0, "p3": 0}
     for root in sorted(set(edges) | set(lines_by) | set(lines_owner) | set(rows_by_owner)):
         t1 = set(edges.get(root, ())) - {root}
         t2 = set()
