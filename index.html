@@ -600,7 +600,7 @@ $("submitBtn").onclick = async ()=>{
     phone: ($("ownerPhone").value || "").trim()
   };
   if (!owner.name){ toast("성함을 적어 주세요."); $("ownerName").focus(); return; }
-  if (!owner.org){ toast("병원명을 적어 주세요."); $("ownerOrg").focus(); return; }
+  if (!owner.org){ toast((state.ownerRole && state.ownerRole !== "원장" ? "병원명 또는 개인" : "병원명") + "을 적어 주세요."); $("ownerOrg").focus(); return; }
   const opd = digits(owner.phone);
   if (opd.length !== 10 && opd.length !== 11){ toast("휴대전화 번호를 정확히 적어 주세요. (예: 01012345678)"); if ($("ownerPhone")) $("ownerPhone").focus(); return; }
   const rows = state.rows.filter(r => (r.name || r.phone));
@@ -913,7 +913,7 @@ function showMyLink(name){
 function updateOrgLabel(){
   const el = document.getElementById("ownerOrgLabel");
   if (!el) return;
-  el.textContent = (state.ownerRole === "원장" ? "병원명" : "동물병원") + " *";
+  el.textContent = (state.ownerRole === "원장" ? "병원명" : "병원명 또는 개인") + " *";
 }
 (function(){
   const seg = document.getElementById("ownerRoleSeg");
