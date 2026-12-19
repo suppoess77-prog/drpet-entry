@@ -189,10 +189,6 @@
 
   <section>
     <div id="dupeWarn"></div>
-    <label class="check" id="consentLabel">
-      <input type="checkbox" id="consentBox">
-      <span>위 명단에 적은 분들은 본인 연락처 제공에 동의하셨음을 확인합니다. (필수)</span>
-    </label>
   </section>
 </div>
 
@@ -462,12 +458,6 @@ $("submitBtn").onclick = async ()=>{
   if (!owner.org){ toast("소속(병원명 또는 단체)을 적어 주세요."); $("ownerOrg").focus(); return; }
   const rows = state.rows.filter(r => (r.name || r.phone));
   if (!rows.length){ toast("소개할 분을 한 명 이상 적어 주세요."); return; }
-  if (!$("consentBox").checked){
-    $("consentLabel").classList.add("bad");
-    toast("연락처 제공 동의 확인에 체크해 주세요.");
-    $("consentBox").focus();
-    return;
-  }
 
   $("submitBtn").disabled = true;
   $("submitBtn").textContent = "보내는 중…";
@@ -491,9 +481,6 @@ $("submitBtn").onclick = async ()=>{
   $("done").classList.add("show");
 };
 
-$("consentBox").onchange = ()=>{
-  if ($("consentBox").checked) $("consentLabel").classList.remove("bad");
-};
 
 function resetForMore(){
   $("done").classList.remove("show");
