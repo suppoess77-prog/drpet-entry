@@ -763,7 +763,13 @@ function showSmsFallback(text){
     ta.onclick = ()=>{ try{ ta.focus(); ta.select(); }catch(e){} };   /* PC에서 전체 선택 → Ctrl+C */
   }
   const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
-  box.querySelector("#smsSend").href = "sms:" + (isIOS ? "&" : "?") + "body=" + encodeURIComponent(text);
+  const isPhone = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  /* PC에는 문자 보내기가 없으니 버튼을 숨긴다 (PC는 복사 → 카톡 PC에 붙여넣기) */
+  const sendBtn = box.querySelector("#smsSend");
+  if (sendBtn){
+    sendBtn.style.display = isPhone ? "block" : "none";
+    sendBtn.href = "sms:" + (isIOS ? "&" : "?") + "body=" + encodeURIComponent(text);
+  }
 }
 
 async function copyText(text){
