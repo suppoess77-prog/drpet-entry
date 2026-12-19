@@ -1,0 +1,218 @@
+#!/usr/bin/env python3
+"""drpet-entry 사전 참여 폼 응답을 '내 링크로 참여한 분' 카운터용 counts.json으로 집계한다.
+
+입력
+  - 구글 폼 1fXwnWWJf1bTAEFHkAXwj5EnTa5DWFcEuRfpsoXoNW3s 응답 (gog --readonly forms responses list)
+  - 또는 --fixture 파일 (테스트용: {"responses": [...]} 또는 응답 배열)
+
+출력 counts.json
+  {"updated": "2026-12-19T14:20:00+09:00",
+   "counts": {"<sha256(정규화한 초대자 성함)>": {"n": 제출자 수, "people": 명단 인원}}}
+
+원칙
+  - 공개 파일에는 집계 수치와 이름의 SHA-256 해시만 넣는다.
+    전화번호·면허번호·소개 명단 내용·소속·제출자 성함은 파일에 쓰지 않는다.
+  - 초대자 = 응답의 "링크를 보내주신 분 성함" 값을 normalize_name 한 것.
+    n      = 그 링크로 들어와 제출한 서로 다른 사람(소개자(파트너) 성함) 수
+    people = 그 링크를 통해 제출된 소개 명단에 적힌 사람 수('직접 소개 없이 참여' 제외)
+  - 테스트 응답 제외: 소개자 성함·소속·링크를 보내주신 분에 테스트/test/dummy/확인용이 들어간 응답
+  - 중복 제거: 같은 사람이 같은 명단 줄을 다시 보낸 경우 1명으로 센다.
+"""
+import argparse
+import hashlib
+import json
+import os
+import subprocess
+import sys
+from datetime import datetime, timedelta, timezone
+
+FORM_ID = "1fXwnWWJf1bTAEFHkAXwj5EnTa5DWFcEuRfpsoXoNW3s"
+
+# gog forms get 으로 제목을 보고 다시 찾는다. 찾지 못하면 아래 기본값을 쓴다.
+QUESTION_IDS = {
+    "owner": "29bf5d20",   # 소개자(파트너) 성함 — 제출자 본인 성함
+    "org": "73d5412b",     # 제출자 소속 (병원명 또는 단체)
+    "from": "1072b53c",    # 링크를 보내주신 분 성함
+    "people": "100dd834",  # 소개해 주실 분들 (한 줄에 한 명)
+    "role": "56c8b7ac",    # 제출자 직함
+    "phone": "3ccb5529",   # 제출자 휴대전화
+}
+TITLE_RULES = (
+    ("owner", ("소개자",)),
+    ("org", ("소속",)),
+    ("from", ("링크를보내주신",)),
+    ("people", ("소개해주실",)),
+    ("role", ("직함",)),
+    ("phone", ("휴대전화",)),
+)
+
+SELF_ONLY = "직접소개없이참여"  # 폼에 들어가는 '소개 없이 본인만 참여' 표시 (공백 제거 후 비교)
+TEST_WORDS = ("테스트", "test", "dummy", "확인용")
+
+KST = timezone(timedelta(hours=9))
+
+
+def normalize_name(s):
+    """초대자 성함 정규화. 페이지(index.html)의 normName()과 같은 규칙이어야 한다."""
+    s = (s or "").strip()
+    if not s:
+        return ""
+    s = s.split("(")[0].strip()               # '최춘기(이지동물의료센터)' -> '최춘기'
+    tok = (s.split()[0] if s.split() else s).replace(" ", "")  # '최춘기 원장' -> '최춘기'
+    for suf in ("원장님", "원장", "선생님", "수의사", "님"):
+        if tok.endswith(suf) and len(tok) > len(suf):
+            tok = tok[: -len(suf)]
+    return tok
+
+
+def name_hash(name):
+    return hashlib.sha256(name.encode("utf-8")).hexdigest()
+
+
+def _run_gog(args, timeout=60):
+    p = subprocess.run(["gog", "--readonly"] + args, capture_output=True, text=True, timeout=timeout)
+    out = p.stdout or ""
+    i = out.find("{")
+    if p.returncode != 0 or i < 0:
+        raise RuntimeError("gog 실패 (exit %s): %s" % (p.returncode, (p.stderr or out).strip()[:300]))
+    obj, _ = json.JSONDecoder().raw_decode(out[i:])
+    if obj.get("ok") is False:
+        raise RuntimeError("gog 오류: %s" % str(obj.get("message"))[:300])
+    return obj
+
+
+def fetch_responses():
+    responses, page = [], ""
+    while True:
+        args = ["forms", "responses", "list", FORM_ID, "--json", "--max", "1000"]
+        if page:
+            args += ["--page", page]
+        data = _run_gog(args).get("data") or {}
+        if "responses" not in data:
+            raise RuntimeError("응답 목록 필드가 없습니다")
+        responses.extend(data.get("responses") or [])
+        page = data.get("nextPageToken") or ""
+        if not page:
+            break
+    return responses
+
+
+def resolve_questions():
+    ids = dict(QUESTION_IDS)
+    try:
+        form = ((_run_gog(["forms", "get", FORM_ID, "--json"]).get("data") or {}).get("form") or {})
+        found = {}
+        for it in form.get("items") or []:
+            title = (it.get("title") or "").replace(" ", "")
+            qid = ((it.get("questionItem") or {}).get("question") or {}).get("questionId")
+            if not qid:
+                continue
+            for key, words in TITLE_RULES:
+                if key not in found and any(w in title for w in words):
+                    found[key] = qid
+        ids.update(found)
+    except Exception:
+        pass
+    return ids
+
+
+def _answer(resp, qid):
+    a = (resp.get("answers") or {}).get(qid)
+    if not a:
+        return ""
+    vals = []
+    for t in (a.get("textAnswers") or {}).get("answers") or []:
+        v = (t.get("value") or "").strip()
+        if v:
+            vals.append(v)
+    return "\n".join(vals)
+
+
+def aggregate(responses, ids):
+    submitters = {}  # 초대자 -> set(제출자)
+    people = {}      # 초대자 -> set((제출자, 명단 줄))
+    kept = 0
+    for r in responses:
+        owner = _answer(r, ids["owner"]).strip()
+        org = _answer(r, ids["org"]).strip()
+        frm = _answer(r, ids["from"]).strip()
+        ppl = _answer(r, ids["people"]).strip()
+
+        blob = " ".join([owner, org, frm]).lower()
+        if any(w in blob for w in TEST_WORDS):
+            continue
+
+        fn = normalize_name(frm)
+        on = normalize_name(owner)
+        if not fn or not on:
+            continue
+        kept += 1
+        submitters.setdefault(fn, set()).add(on)
+
+        line = " ".join(ppl.split())
+        if line and line.replace(" ", "") != SELF_ONLY:
+            people.setdefault(fn, set()).add((on, line))
+
+    counts = {}
+    for fn in sorted(set(submitters) | set(people)):
+        counts[name_hash(fn)] = {
+            "n": len(submitters.get(fn, ())),
+            "people": len(people.get(fn, ())),
+        }
+    return counts, kept
+
+
+def response_sig(responses):
+    ids = sorted(str(r.get("responseId") or r.get("lastSubmittedTime") or "") for r in responses)
+    return hashlib.sha256("\n".join(ids).encode("utf-8")).hexdigest()[:16]
+
+
+def main():
+    ap = argparse.ArgumentParser(description="drpet-entry 링크별 참여 수 집계")
+    ap.add_argument("--fixture", help="테스트용 응답 JSON 파일 (gog 조회 대신 사용)")
+    ap.add_argument("--out", default="counts.json", help="출력 파일 (기본 counts.json)")
+    ap.add_argument("--state", help="성공 시 응답 기준선(state/seen.json)도 여기에 갱신")
+    ap.add_argument("--updated", help="updated 시각 강제 지정 (테스트용)")
+    args = ap.parse_args()
+
+    try:
+        if args.fixture:
+            with open(args.fixture, encoding="utf-8") as f:
+                raw = json.load(f)
+            responses = raw.get("responses") if isinstance(raw, dict) else raw
+            if not isinstance(responses, list):
+                raise RuntimeError("fixture에 응답 배열이 없습니다")
+            ids = dict(QUESTION_IDS)
+        else:
+            responses = fetch_responses()
+            ids = resolve_questions()
+        counts, kept = aggregate(responses, ids)
+    except Exception as e:
+        print("집계 실패: %r" % (e,), file=sys.stderr)
+        return 1
+
+    now = args.updated or datetime.now(KST).isoformat(timespec="seconds")
+    out = {"updated": now, "counts": counts}
+    tmp = args.out + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+        f.write("\n")
+    os.replace(tmp, args.out)
+
+    sig = response_sig(responses)
+    if args.state:
+        st_tmp = args.state + ".tmp"
+        with open(st_tmp, "w", encoding="utf-8") as f:
+            json.dump({"sig": sig, "count": len(responses), "at": now}, f, ensure_ascii=False)
+            f.write("\n")
+        os.replace(st_tmp, args.state)
+
+    print(json.dumps({
+        "ok": True, "responses": len(responses), "kept": kept,
+        "inviters": len(counts), "sig": sig, "updated": now,
+    }, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
