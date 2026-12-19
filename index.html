@@ -34,26 +34,26 @@
   }
   header{
     background:var(--navy); color:#fff;
-    padding:calc(20px + env(safe-area-inset-top)) 20px 22px;
+    padding:calc(18px + env(safe-area-inset-top)) 18px 18px;
   }
   .wrap{max-width:720px;margin:0 auto}
   body > .wrap{padding:0 16px}
   header h1{margin:0;font-size:23px;letter-spacing:-.4px}
-  header p{margin:6px 0 0;font-size:14px;color:#9FB3C8}
-  .perks{list-style:none;margin:14px 0 0;padding:12px 14px;background:#1B3A5C;
+  header p{margin:4px 0 0;font-size:14px;color:#9FB3C8}
+  .perks{list-style:none;margin:12px 0 0;padding:10px 12px;background:#1B3A5C;
     border:1px solid #2F6090;border-radius:14px}
-  .perks li{position:relative;padding:5px 0 5px 22px;font-size:14.5px;line-height:1.45;color:#E4EEF7}
-  .perks li::before{content:"✓";position:absolute;left:0;top:5px;color:#7FE3D6;font-weight:700}
+  .perks li{position:relative;padding:4px 0 4px 20px;font-size:14px;line-height:1.45;color:#E4EEF7}
+  .perks li::before{content:"✓";position:absolute;left:0;top:4px;color:#7FE3D6;font-weight:700}
   .perks li b{color:#fff}
-  .lead{margin:14px 0 0;font-size:15px;line-height:1.55;color:#D6E2EE}
+  .lead{margin:10px 0 0;font-size:14.5px;line-height:1.5;color:#D6E2EE}
   .lead b{color:#fff}
 
-  section{background:var(--card);border:1px solid var(--line);border-radius:18px;
-    padding:18px;margin:16px 0}
-  .wrap > section:first-of-type{margin-top:16px}
-  h2{margin:0 0 12px;font-size:16px;color:var(--navy);letter-spacing:-.2px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:16px;margin:12px 0}
+  .wrap > section:first-of-type{margin-top:12px}
+  h2{margin:0 0 10px;font-size:16px;color:var(--navy);letter-spacing:-.2px}
 
-  label.f{display:block;margin-bottom:12px}
+  label.f{display:block;margin-bottom:10px}
   label.f > span{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
   input[type=text],input[type=tel],textarea,select{
     width:100%;font:inherit;font-size:17px;color:var(--ink);
@@ -76,7 +76,7 @@
     padding:8px 4px;cursor:pointer;text-decoration:underline}
   .del:active{color:var(--warn)}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .row .grid2 input{padding:11px 12px;font-size:16px}
+  .grid2 input{padding:11px 12px;font-size:16px}
   @media (max-width:330px){.grid2{grid-template-columns:1fr}}
 
   .row label.f{margin-bottom:9px}
@@ -91,6 +91,8 @@
     border-color:var(--teal);background:#E6F7F4;color:var(--teal-d);font-weight:700
   }
   .hint{font-size:13.5px;color:var(--mute);margin:8px 0 0}
+  .hint:empty{display:none}
+  .hint:empty{display:none}
   .bad{font-size:13.5px;color:var(--warn);margin:8px 0 0;font-weight:600}
 
   .adds{background:#F5FAF9;border:1.5px dashed #B7CFCB;border-radius:14px;padding:12px}
@@ -202,7 +204,7 @@
 
 <div class="wrap">
 
-  <section id="fromSec" style="padding-bottom:10px">
+  <section id="fromSec">
     <div style="padding:12px 14px;background:#ECFEFF;border-radius:12px;border:1px solid #A5F3FC">
       <label class="f" style="margin-bottom:0"><span style="color:#0E7490;font-weight:800">🎉 초대해 주신 분 (선택)</span>
         <input type="text" id="ownerFrom" placeholder="링크로 들어오면 자동으로 채워져요">
@@ -213,12 +215,14 @@
 
   <section>
     <h2>내 정보</h2>
-    <label class="f"><span>내 성함 *</span>
-      <input type="text" id="ownerName" placeholder="예) 홍길동" autocomplete="name">
-    </label>
-    <label class="f"><span>소속 (병원명 또는 단체) *</span>
-      <input type="text" id="ownerOrg" placeholder="예) 사랑동물병원">
-    </label>
+    <div class="grid2">
+      <label class="f"><span>내 성함 *</span>
+        <input type="text" id="ownerName" placeholder="예) 홍길동" autocomplete="name">
+      </label>
+      <label class="f"><span>소속 (병원명 또는 단체) *</span>
+        <input type="text" id="ownerOrg" placeholder="예) 사랑동물병원">
+      </label>
+    </div>
     <div class="f" style="margin-bottom:8px"><span>내 직함 (선택)</span>
       <div class="seg" role="group" id="ownerRoleSeg" aria-label="내 직함">
         <button type="button" data-owner-role="원장" aria-pressed="false">원장</button>
@@ -243,9 +247,7 @@
       </div>
       <p class="sub" id="myCntSub"></p>
     </div>
-    <div class="share" style="border:0;padding:0;margin:10px 0 12px">
-      <div class="url" id="myShareUrl" style="display:none"></div>
-    </div>
+    <div class="url" id="myShareUrl" style="display:none"></div>
     <button class="primary" id="myShareBtn" type="button" style="width:100%">카톡으로 공유하기</button>
     <p class="hint" id="myShareHint"></p>
   </section>
@@ -278,9 +280,7 @@
     </div>
   </section>
 
-  <section>
-    <div id="dupeWarn"></div>
-  </section>
+  <div id="dupeWarn"></div>
 </div>
 
 <footer class="bar">
@@ -440,7 +440,8 @@ function refreshDupes(){
   });
   const bad = $("dupeWarn");
   const dupes = Object.entries(seen).filter(([k,v])=>v>1).length;
-  bad.innerHTML = dupes ? `<div class="warnbox">중복으로 보이는 번호 ${dupes}건이 있어요. 보내기 전에 확인해 주세요.</div>` : "";
+  bad.innerHTML = dupes ? `<div class="warnbox" style="margin:0">중복으로 보이는 번호 ${dupes}건이 있어요. 보내기 전에 확인해 주세요.</div>` : "";
+  $("dupeSec").style.display = dupes ? "block" : "none";
 }
 
 function esc(s){ return (s||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;"); }
