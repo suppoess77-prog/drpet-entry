@@ -563,12 +563,6 @@ function resetForMore(){
   $("done").classList.remove("show");
   $("submitBtn").disabled = false;
   $("submitBtn").textContent = "사전 참여하기";
-  /* 성함만 적어도 바로 내 초대 링크 + 카톡 공유 버튼이 뜨게 (소개 명단 없이 공유만 하는 길) */
-  const onName = ()=>{ const v = myName(); if (v) showMyLink(v); };
-  $("ownerName").addEventListener("input", onName);
-  $("ownerOrg").addEventListener("input", onName);
-  onName();
-
   state.rows = [blankRow()];
   renderRows();
 }
@@ -751,6 +745,12 @@ function showMyLink(name){
       }
     }catch(e){}
   }
+  /* 성함만 적어도 바로 내 초대 링크 + 카톡 공유 버튼이 뜨게 (소개 명단 없이 공유만 하는 길) */
+  const onName = ()=>{ const v = myName(); if (v) showMyLink(v); };
+  $("ownerName").addEventListener("input", onName);
+  $("ownerOrg").addEventListener("input", onName);
+  onName();
+
   state.rows = [blankRow()];
   renderRows();
 })();
