@@ -922,7 +922,7 @@ function showMyLink(name){
   const pn = (q.get("name") || "").trim();
   const po = (q.get("org") || "").trim();
   const pp = (q.get("phone") || "").trim();
-  if (pn) $("ownerName").value = pn;   /* ?name=최충기 → 내 성함 자동 입력 */
+  if (pn) $("ownerName").value = pn;   /* ?name=최춘기 → 내 성함 자동 입력 */
   if (po) $("ownerOrg").value = po;    /* ?org=이지동물의료센터 → 소속 자동 입력 */
   if (pp && $("ownerPhone")) $("ownerPhone").value = pp;   /* ?phone=010-9223-5276 → 휴대전화 자동 입력 */
   if (!from){

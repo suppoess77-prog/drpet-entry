@@ -1,2 +1,2 @@
 # 집계에서 빼는 테스트 응답 ID (한 줄에 하나)
-ACYDBNgXLfKyDTraz42zIRaPrSUoJT1QM8-SWSnukA4UW9_LSTEfXVWnmJfY-xdTrO_RQeI  # 2026-12-19 15:08 테스트: 최충기/이지동물의료센터 (초대인 닥터펫)
+ACYDBNgXLfKyDTraz42zIRaPrSUoJT1QM8-SWSnukA4UW9_LSTEfXVWnmJfY-xdTrO_RQeI  # 2026-12-19 15:08 테스트: 최춘기/이지동물의료센터 (초대인 닥터펫)

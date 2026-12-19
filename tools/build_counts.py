@@ -52,7 +52,7 @@ TITLE_RULES = (
 
 # 테스트로 잘못 들어온 응답은 집계에서 뺀다 (폼 응답 자체는 남아 있음).
 EXCLUDE_RESPONSE_IDS = {
-    "ACYDBNgXLfKyDTraz42zIRaPrSUoJT1QM8-SWSnukA4UW9_LSTEfXVWnmJfY-xdTrO_RQeI",  # 2026-12-19 15:08 최충기(테스트)
+    "ACYDBNgXLfKyDTraz42zIRaPrSUoJT1QM8-SWSnukA4UW9_LSTEfXVWnmJfY-xdTrO_RQeI",  # 2026-12-19 15:08 최춘기(테스트)
 }
 
 SELF_ONLY = "직접소개없이참여"  # 폼에 들어가는 '소개 없이 본인만 참여' 표시 (공백 제거 후 비교)
