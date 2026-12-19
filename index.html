@@ -689,6 +689,14 @@ function fallbackCopy(text){
 /* 카카오톡 공유: 문구를 먼저 복사해 두고, 카톡 공유창(또는 기기 공유창)을 띄운다. 둘 다 안 되면 문자 버튼을 띄운다 */
 async function shareToKakao(text, btn, hint){
   /* 공유창을 먼저 띄운다: 카톡 안 브라우저에서는 복사부터 하면 공유창이 안 뜬다(원래 되던 순서) */
+  if (navigator.share){
+    try{
+      await navigator.share({ title: "닥터펫 사전 혜택", text: text });
+      copyText(text);
+      if (hint) hint.textContent = "공유 창을 열었어요.";
+      return true;
+    }catch(e){ if (e && e.name === "AbortError") return true; }
+  }
   if (KAKAO_JS_KEY && window.Kakao && Kakao.isInitialized() && Kakao.Share){
     try{
       const myLink = { mobileWebUrl: DIRECT_BASE + "?from=" + encodeURIComponent(myName() || ""),
@@ -703,14 +711,6 @@ async function shareToKakao(text, btn, hint){
       if (hint) hint.textContent = "카톡 공유창을 열었어요. 문구도 복사돼 있어요.";
       return true;
     }catch(e){}
-  }
-  if (navigator.share){
-    try{
-      await navigator.share({ title: "닥터펫 사전 혜택", text: text });
-      copyText(text);
-      if (hint) hint.textContent = "공유 창을 열었어요.";
-      return true;
-    }catch(e){ if (e && e.name === "AbortError") return true; }
   }
   const copied = await copyText(text);
   showSmsFallback(text);
