@@ -97,6 +97,9 @@
   details summary::after{content:"▾";float:right;color:var(--mute)}
   details[open] summary::after{content:"▴"}
   details .inner{padding:0 16px 16px}
+  .exbox{background:#F1F6F5;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:13.5px;color:var(--ink);line-height:1.6}
+  .exbox b{display:block;font-size:14px;color:var(--navy);margin-bottom:4px}
+  .exbox p{margin:6px 0 0;color:var(--mute);font-size:12.5px}
 
   label.check{display:flex;gap:10px;align-items:flex-start;margin-top:12px;
     background:#FBFDFC;border:1.5px solid var(--line);border-radius:12px;
@@ -196,12 +199,14 @@
     <details id="bulkBox">
       <summary>여러 명 한 번에 붙여넣기</summary>
       <div class="inner">
-        <textarea id="bulk" placeholder="카톡·메모·엑셀에서 복사해 그대로 붙여넣으세요.
-한 줄에 한 분씩이면 됩니다.
-
-김철수 / 원장 / 행복동물병원 / 경기 광명 / 010-1234-5678
-박영희 / 봉직 수의사 / 한빛동물의료센터 / 서울 강서 / 010-2222-3333
-이민수	행복동물병원	010-4444-5555"></textarea>
+        <div class="exbox">
+          <b>이렇게 한 줄에 한 분씩 적으시면 돼요</b>
+          <div>김철수 원장 / 행복동물병원 / 경기 광명 / 010-1234-5678</div>
+          <div>박영희 봉직 수의사 / 한빛동물의료센터 / 서울 강서 / 010-2222-3333</div>
+          <div>이민수 / 행복동물병원 / 010-4444-5555</div>
+          <p>이름 · 직함(원장/봉직 수의사) · 병원명 · 지역 · 전화 순서는 바뀌어도 괜찮아요. 카톡·메모·엑셀에서 복사해 그대로 붙여넣으세요.</p>
+        </div>
+        <textarea id="bulk" placeholder="위 예시처럼 한 줄에 한 분씩 붙여넣으세요"></textarea>
         <p class="hint">탭·슬래시·쉼표·공백 어느 것으로 나뉘어도 됩니다. 전화번호는 숫자만 자동으로 정리돼요.</p>
         <button class="ghost" id="parseBtn" type="button" style="width:100%;margin-top:12px">붙여넣은 사람들 명단에 넣기</button>
         <button class="ghost" id="pickBtn" type="button" style="width:100%;margin-top:10px">휴대폰 연락처에서 고르기</button>
@@ -426,7 +431,12 @@ function parseLine(line){
     if (k && !roleFound){ role = k; roleFound = true; }
     else tokens.push(p);
   });
-  name = tokens[0] || "";
+  const nw = (tokens[0] || "").split(/\s+/).filter(Boolean);
+  for (let n = Math.min(2, nw.length - 1); n >= 1; n--){
+    const tail = nw.slice(-n).join("");
+    if (ROLE_WORDS[tail]){ role = ROLE_WORDS[tail]; roleFound = true; nw.splice(-n); break; }
+  }
+  name = nw.join(" ");
   if (tokens.length >= 4){ hospital = tokens[1]; area = tokens.slice(2, tokens.length-1).join(" "); }
   else if (tokens.length === 3){ hospital = tokens[1]; area = tokens[2]; }
   else if (tokens.length === 2){ hospital = tokens[1]; }
