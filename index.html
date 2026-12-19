@@ -702,7 +702,7 @@ async function shareToKakao(text, btn, hint){
           imageUrl: DIRECT_BASE + "og2.png",
           link: myLink
         },
-        buttons: [{ title: "30초 사전 참여하기", link: myLink }]
+        buttonTitle: "30초 사전 참여하기"
       });
       if (hint) hint.textContent = "카톡 공유창을 열었어요. 문구도 복사돼 있어요.";
       return true;
