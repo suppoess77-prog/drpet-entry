@@ -90,6 +90,25 @@ def _run_gog(args, timeout=60):
     return obj
 
 
+def _load_saved(data):
+    saved = data.get("saved_to")
+    if not saved:
+        return None
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    for base in ("/workspace", os.path.dirname(here), here):
+        path = os.path.join(base, saved)
+        if os.path.exists(path):
+            try:
+                with open(path, encoding="utf-8") as f:
+                    obj = json.load(f)
+                inner = obj.get("data") if isinstance(obj, dict) else None
+                if isinstance(inner, dict) and isinstance(inner.get("responses"), list):
+                    return inner
+            except Exception:
+                return None
+    return None
+
+
 def fetch_responses():
     responses, page = [], ""
     while True:
@@ -97,7 +116,10 @@ def fetch_responses():
         if page:
             args += ["--page", page]
         data = _run_gog(args).get("data") or {}
-        if "responses" not in data:
+        # 응답이 많으면 gog가 결과를 파일로 저장하고 목록은 생략한다 → 파일에서 읽는다
+        if data.get("saved_to") or not isinstance(data.get("responses"), list):
+            data = _load_saved(data) or data
+        if not isinstance(data.get("responses"), list):
             raise RuntimeError("응답 목록 필드가 없습니다")
         responses.extend(data.get("responses") or [])
         page = data.get("nextPageToken") or ""
