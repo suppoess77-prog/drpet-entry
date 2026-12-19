@@ -936,7 +936,9 @@ async function updateFromCount(fromName){
   if (!fh || !fromName) return;
   const c = await lookupCount(fromName);
   const base = fromName.trim() === "닥터펫" ? 174 : 0;
-  const shown = base + ((c && c.n) ? c.n : 0);
+  /* 참여자 수 + 이들이 적어 준 명단 인원까지 함께 센다 */
+  const listed = (c && c.people) ? c.people : 0;
+  const shown = base + ((c && c.n) ? c.n : 0) + listed;
   if (shown > 0 && fh.dataset.base){
     $("fromLabel").innerHTML = fh.dataset.base + '<span style="display:block;font-size:14px;font-weight:700;color:#0E7490;opacity:.85;margin-top:4px">지금까지 ' + shown + '명 참여</span>';
   }
