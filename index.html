@@ -263,6 +263,11 @@
 
 <div class="toast" id="toast" role="alert" aria-live="polite"></div>
 
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js"></script>
+<script>
+/* 카카오 JavaScript 키 — developers.kakao.com > 내 애플리케이션 > 앱 키 (JavaScript) */
+const KAKAO_JS_KEY = "";
+if (KAKAO_JS_KEY && window.Kakao && !Kakao.isInitialized()) { try{ Kakao.init(KAKAO_JS_KEY); } catch(e){} }
 <script>
 /* ---------------------------------------------------------------
    정적 페이지용 제출 설정 (백엔드 없음 → 구글 폼 formResponse로 POST)
@@ -558,6 +563,12 @@ function resetForMore(){
   $("done").classList.remove("show");
   $("submitBtn").disabled = false;
   $("submitBtn").textContent = "사전 참여하기";
+  /* 성함만 적어도 바로 내 초대 링크 + 카톡 공유 버튼이 뜨게 (소개 명단 없이 공유만 하는 길) */
+  const onName = ()=>{ const v = myName(); if (v) showMyLink(v); };
+  $("ownerName").addEventListener("input", onName);
+  $("ownerOrg").addEventListener("input", onName);
+  onName();
+
   state.rows = [blankRow()];
   renderRows();
 }
@@ -591,6 +602,34 @@ function fallbackCopy(text){
   let ok = false;
   try{ ok = document.execCommand("copy"); }catch(e){}
   document.body.removeChild(ta);
+  return ok;
+}
+
+/* 카카오톡 공유: SDK 키가 있으면 카톡 공유창, 없으면 기기 공유창, 그것도 안 되면 복사 */
+async function shareToKakao(text, btn, hint){
+  if (KAKAO_JS_KEY && window.Kakao && Kakao.isInitialized() && Kakao.Share){
+    try{
+      Kakao.Share.sendDefault({
+        objectType: "text",
+        text: text,
+        link: { mobileWebUrl: SHARE_BASE + "?from=" + encodeURIComponent(myName() || ""),
+                webUrl: SHARE_BASE + "?from=" + encodeURIComponent(myName() || "") },
+        buttonTitle: "사전 참여 명단 보기"
+      });
+      if (hint) hint.textContent = "카톡 공유창을 열었어요.";
+      return true;
+    }catch(e){}
+  }
+  if (navigator.share){
+    try{
+      await navigator.share({ title: "닥터펫 사전 혜택", text: text });
+      if (hint) hint.textContent = "공유 창을 열었어요.";
+      return true;
+    }catch(e){ if (e && e.name === "AbortError") return true; }
+  }
+  const ok = await copyText(text);
+  if (hint) hint.textContent = ok ? "카톡 공유 창이 없는 화면이라 문구를 복사했어요. 카톡 대화방에 붙여넣어 보내 주세요." : "공유를 열지 못했어요.";
+  if (ok && btn){ const o=btn.textContent; btn.textContent="복사됐어요"; setTimeout(()=>{btn.textContent=o;},1800); }
   return ok;
 }
 
@@ -641,7 +680,9 @@ async function copyInvite(btn, hint){
 }
 
 
-$("shareBtn").onclick = async ()=>{ await shareInvite($("shareBtn"), $("doneHint")); };
+$("shareBtn").onclick = async ()=>{
+  await shareToKakao(shareText(myName(), myOrg()) + "\n" + $("shareUrl").textContent, $("shareBtn"), $("doneHint"));
+};
 $("copyBtn").onclick  = async ()=>{ await copyInvite($("copyBtn"), $("doneHint")); };
 
 /* ---------- 휴대폰 연락처에서 불러오기 ---------- */
@@ -682,14 +723,7 @@ function showMyLink(name){
   if (!$("myShareBtn").onclick){
     $("myShareBtn").onclick = async ()=>{
       const n = myName() || name;
-      if (navigator.share){
-        try{
-          await navigator.share({ title: "닥터펫 사전 혜택", text: shareText(n, myOrg()) + "\n" + SHARE_BASE + "?from=" + encodeURIComponent(n) });
-          return;
-        }catch(e){ if (e && e.name === "AbortError") return; }
-      }
-      const ok = await copyText(shareText(n, myOrg()) + "\n" + SHARE_BASE + "?from=" + encodeURIComponent(n));
-      $("myShareHint").textContent = ok ? "초대 문구를 복사했어요. 카톡 대화방에 붙여넣어 보내 주세요." : "복사가 안 됐어요. 주소를 길게 눌러 복사해 주세요.";
+      await shareToKakao(shareText(n, myOrg()) + "\n" + SHARE_BASE + "?from=" + encodeURIComponent(n), $("myShareBtn"), $("myShareHint"));
     };
   }
 }
