@@ -168,7 +168,7 @@
       <input type="text" id="ownerName" placeholder="예) 홍길동" autocomplete="name">
     </label>
     <label class="f"><span>소속 (병원명 또는 단체) *</span>
-      <input type="text" id="ownerOrg" placeholder="예) 행복동물병원">
+      <input type="text" id="ownerOrg" placeholder="예) 사랑동물병원">
     </label>
     <label class="f" style="margin-bottom:0"><span>초대해 주신 분 (선택)</span>
       <input type="text" id="ownerFrom" placeholder="링크로 들어오면 자동으로 채워져요">
@@ -201,9 +201,9 @@
       <div class="inner">
         <div class="exbox">
           <b>이렇게 한 줄에 한 분씩 적으시면 돼요</b>
-          <div>김철수 원장 / 행복동물병원 / 경기 광명 / 010-1234-5678</div>
+          <div>김철수 원장 / 사랑동물병원 / 경기 광명 / 010-1234-5678</div>
           <div>박영희 봉직 수의사 / 한빛동물의료센터 / 서울 강서 / 010-2222-3333</div>
-          <div>이민수 / 행복동물병원 / 010-4444-5555</div>
+          <div>이민수 / 사랑동물병원 / 010-4444-5555</div>
           <p>이름 · 직함(원장/봉직 수의사) · 병원명 · 지역 · 전화 순서는 바뀌어도 괜찮아요. 카톡·메모·엑셀에서 복사해 그대로 붙여넣으세요.</p>
         </div>
         <textarea id="bulk" placeholder="위 예시처럼 한 줄에 한 분씩 붙여넣으세요"></textarea>
@@ -311,7 +311,7 @@ function renderRows(){
       </div>
       <div class="grid2">
         <label class="f"><span>병원명·소속</span>
-          <input type="text" data-i="${i}" data-k="hospital" value="${esc(r.hospital)}" placeholder="행복동물병원"></label>
+          <input type="text" data-i="${i}" data-k="hospital" value="${esc(r.hospital)}" placeholder="사랑동물병원"></label>
         <label class="f"><span>지역 (선택)</span>
           <input type="text" data-i="${i}" data-k="area" value="${esc(r.area)}" placeholder="경기 광명"></label>
       </div>
