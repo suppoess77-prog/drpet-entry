@@ -324,7 +324,7 @@ function renderRows(){
       <label class="f"><span>이름</span>
         <input type="text" data-i="${i}" data-k="name" value="${esc(r.name)}" placeholder="홍길동" autocomplete="off"></label>
       <div class="seg" role="group">
-        ${["원장","수의사","직원"].map(v=>`<button type="button" data-i="${i}" data-role="${v}" aria-pressed="${r.role===v}">${v}</button>`).join("")}
+        ${[["원장","원장"],["수의사","수의사"],["직원","동물병원 직원"]].map(([v,label])=>`<button type="button" data-i="${i}" data-role="${v}" aria-pressed="${r.role===v}">${label}</button>`).join("")}
       </div>
       <div class="grid2">
         <label class="f"><span>병원명·소속 ${r.role==="수의사"?"(선택)":"(필수)"}</span>
