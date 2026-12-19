@@ -718,15 +718,23 @@ function showSmsFallback(text){
     box.id = "smsFallback";
     box.style.cssText = "position:fixed;left:12px;right:12px;bottom:16px;z-index:9999;background:#0F2744;color:#fff;border-radius:16px;padding:14px;box-shadow:0 8px 28px rgba(0,0,0,.28);font-size:14px";
     box.innerHTML = '<div style="font-weight:700;margin-bottom:8px">초대 문구가 복사됐어요</div>'
-      + '<div style="font-size:13px;opacity:.9;line-height:1.5;margin-bottom:10px">카톡 대화방에 붙여넣어 보내시거나, 문자로 보내실 수 있어요.</div>'
+      + '<textarea id="smsText" readonly rows="4" style="width:100%;box-sizing:border-box;background:#16385c;color:#e8f4ff;border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:10px;font:inherit;font-size:12.5px;line-height:1.45;margin-bottom:10px;resize:none"></textarea>'
+      + '<div style="font-size:13px;opacity:.9;line-height:1.5;margin-bottom:10px">위 문구를 읽고, 카톡 대화방에 붙여넣어 보내시거나 문자(SMS)로 보내세요.</div>'
       + '<a id="smsSend" style="display:block;text-align:center;background:#14B8A6;color:#062E29;font-weight:700;padding:13px;border-radius:12px;text-decoration:none;margin-bottom:8px">문자(SMS)로 보내기</a>'
       + '<button type="button" id="smsAgain" style="width:100%;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:12px;padding:11px;font:inherit">문구 다시 복사</button>'
       + '<button type="button" id="smsClose" style="width:100%;background:transparent;color:#9fb3c8;border:0;padding:9px;font:inherit">닫기</button>';
     document.body.appendChild(box);
-    box.querySelector("#smsAgain").onclick = async ()=>{ await copyText(box.dataset.text || ""); };
+    box.querySelector("#smsAgain").onclick = async (e)=>{
+      const b = e.currentTarget;
+      const ok = await copyText(box.dataset.text || "");
+      b.textContent = ok ? "복사됐어요 ✓ 다시 카톡·문자에 붙여넣으세요" : "복사가 안 됐어요. 위 문구를 길게 눌러 복사해 주세요";
+      setTimeout(()=>{ b.textContent = "문구 다시 복사"; }, 2200);
+    };
     box.querySelector("#smsClose").onclick = ()=> box.remove();
   }
   box.dataset.text = text;
+  const ta = box.querySelector("#smsText");
+  if (ta) ta.value = text;
   const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
   box.querySelector("#smsSend").href = "sms:" + (isIOS ? "&" : "?") + "body=" + encodeURIComponent(text);
 }
