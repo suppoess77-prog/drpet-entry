@@ -208,9 +208,9 @@
 
   <section id="myLink" style="display:none">
     <h2>내 초대 링크</h2>
-    <p class="hint" style="margin-top:0">이 링크를 받은 분은 ‘초대해 주신 분’ 칸에 내 이름이 자동으로 채워져요.</p>
+    <p class="hint" style="margin-top:0">아래 버튼을 누르면 초대 문구가 복사되면서 카톡·문자 공유창이 떠요. 받으신 분은 ‘초대해 주신 분’ 칸에 내 이름이 자동으로 채워져요.</p>
     <div class="share" style="border:0;padding:0;margin:10px 0 12px">
-      <div class="url" id="myShareUrl" style="margin-top:0"></div>
+      <div class="url" id="myShareUrl" style="display:none"></div>
     </div>
     <button class="primary" id="myShareBtn" type="button" style="width:100%">카톡으로 공유하기</button>
     <p class="hint" id="myShareHint"></p>
@@ -644,7 +644,7 @@ function fallbackCopy(text){
 
 /* 카카오톡 공유: 문구를 먼저 복사해 두고, 카톡 공유창(또는 기기 공유창)을 띄운다. 둘 다 안 되면 문자 버튼을 띄운다 */
 async function shareToKakao(text, btn, hint){
-  const copied = await copyText(text);
+  const copyP = copyText(text); /* 복사는 바로 시작해 두고, 공유창은 기다리지 않고 연다(사용자 동작 권한 유지) */
   if (KAKAO_JS_KEY && window.Kakao && Kakao.isInitialized() && Kakao.Share){
     try{
       Kakao.Share.sendDefault({
@@ -665,6 +665,7 @@ async function shareToKakao(text, btn, hint){
       return true;
     }catch(e){ if (e && e.name === "AbortError") return true; }
   }
+  const copied = await copyP;
   showSmsFallback(text);
   if (hint) hint.textContent = "이 화면에서는 공유 창이 안 열려요. 문구는 복사돼 있으니 카톡에 붙여넣거나, 아래 문자 버튼으로 보내 주세요.";
   if (btn && copied){ const o=btn.textContent; btn.textContent="문구 복사됨"; setTimeout(()=>{btn.textContent=o;},1800); }
