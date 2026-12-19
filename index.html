@@ -919,6 +919,10 @@ function showMyLink(name){
   if (q.get("reset") === "1"){   /* 테스트로 남은 내 정보 지우기: ?reset=1 */
     try{ localStorage.removeItem("drpetOwner"); }catch(e){}
   }
+  /* 짧은 주소: ?c=번호 하나로 지명 링크가 된다 (예: ?c=1 → 닥터펫이 최춘기 원장님께) */
+  const SHORT = {"1": {"from": "닥터펫", "name": "최춘기", "org": "이지동물의료센터"}};
+  const sc = SHORT[(q.get("c") || "").trim()];
+  if (sc){ for (const k in sc){ if (!q.get(k)) q.set(k, sc[k]); } }
   const from = (q.get("from") || "").trim();
   if (from){
     $("ownerFrom").value = from;   /* ?from=홍길동 → '초대해 주신 분' 자동 입력 */
