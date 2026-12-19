@@ -640,7 +640,7 @@ $("submitBtn").onclick = async ()=>{
   try{ localStorage.setItem("drpetOwner", JSON.stringify(owner)); }catch(e){}
   showMyLink(owner.name);
   $("doneMsg").textContent = (onlyMe ? "" : `${rows.length}명 명단이 잘 적혔어요. `) + "신청하신 닥터펫 사전 혜택은 순차적으로 안내드려요. 이제 동료분들께 링크를 보내 주세요.";
-  $("shareUrl").textContent = SHARE_BASE + "?from=" + encodeURIComponent(owner.name);
+  $("shareUrl").textContent = SHARE_BASE + "?from=" + owner.name;   /* 화면에는 한글로 그대로 보이게 */
   $("doneHint").textContent = "";
   $("done").classList.add("show");
 };
@@ -886,7 +886,7 @@ async function updateFromCount(fromName){
 
 function showMyLink(name){
   if (!$("myLink") || !name) return;
-  $("myShareUrl").textContent = SHARE_BASE + "?from=" + encodeURIComponent(name);
+  $("myShareUrl").textContent = SHARE_BASE + "?from=" + name;   /* 화면에는 한글로 그대로 보이게 */
   $("myLink").style.display = "block";
   updateMyCount();
   if (!$("myShareBtn").onclick){
