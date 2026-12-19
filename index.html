@@ -697,7 +697,7 @@ async function shareToKakao(text, btn, hint){
         link: { mobileWebUrl: DIRECT_BASE + "?from=" + encodeURIComponent(myName() || ""),
                 webUrl: DIRECT_BASE + "?from=" + encodeURIComponent(myName() || "") },
         /* 카카오는 등록된 도메인만 링크로 허용: 짧은주소(tinyurl) 말고 사이트 주소를 쓴다 */
-        buttonTitle: "사전 참여 명단 보기"
+        buttonTitle: "30초 사전 참여하기"
       });
       if (hint) hint.textContent = "카톡 공유창을 열었어요. 문구도 복사돼 있어요.";
       return true;
