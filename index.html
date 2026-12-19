@@ -653,7 +653,7 @@ function resetForMore(){
   $("done").classList.remove("show");
   $("submitBtn").disabled = false;
   $("submitBtn").textContent = "사전 참여하기";
-  state.rows = [blankRow()];
+  state.rows = [blankRow(), blankRow()];
   renderRows();
 }
 $("againBtn").onclick = ()=> resetForMore();
@@ -993,7 +993,7 @@ function updateOrgLabel(){
   $("ownerOrg").addEventListener("input", onName);
   onName();
 
-  state.rows = [blankRow()];
+  state.rows = [blankRow(), blankRow()];
   renderRows();
 })();
 </script>
