@@ -909,7 +909,9 @@ function showMyLink(name){
     $("ownerFrom").style.display = "none";   /* 링크로 들어오면 입력칸 대신 한 줄 안내만 */
     const fh = $("fromHint");
     if (fh){
-      $("fromLabel").style.cssText = "display:block;text-align:center;font-size:21px;letter-spacing:-.3px;color:#0E7490;font-weight:900;padding:2px 0";
+      $("fromSec").style.textAlign = "center";
+      $("fromBox").style.cssText = "display:inline-block;padding:8px 20px;background:#ECFEFF;border-radius:999px;border:1px solid #A5F3FC";
+      $("fromLabel").style.cssText = "display:block;text-align:center;font-size:21px;letter-spacing:-.3px;color:#0E7490;font-weight:900";
       $("fromLabel").textContent = "초대해 주신 분: " + from + " 님 ❤️";
       fh.dataset.base = $("fromLabel").textContent;
       fh.style.display = "none";
