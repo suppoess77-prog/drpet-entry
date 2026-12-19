@@ -173,6 +173,8 @@ def aggregate(responses, ids):
     all_submitters = set()  # 폼으로 참여한 서로 다른 제출자 (초대자 무관, 전체 고유 수)
     kept = 0
     rows_by = {}        # 초대자 -> 그 링크로 들어온 제출 줄 수 (중복 포함)
+    rows_by_owner = {}  # 제출자 이름 -> 그 이름으로 들어온 제출 줄 수 (지명 링크 ?c=번호)
+    lines_owner = {}    # 제출자 이름 -> set(명단 줄) (지명 원장님 본인 화면에 뜰 명들)
     for r in responses:
         if str(r.get("responseId") or "") in EXCLUDE_RESPONSE_IDS:
             continue
@@ -195,12 +197,15 @@ def aggregate(responses, ids):
         rows_by[fn] = rows_by.get(fn, 0) + 1
         edges.setdefault(fn, set()).add(on)
 
+        rows_by_owner[on] = rows_by_owner.get(on, 0) + 1
+
         line = " ".join(ppl.split())
         if line and line.replace(" ", "") != SELF_ONLY:
             lines_by.setdefault(fn, set()).add((on, line))
+            lines_owner.setdefault(on, set()).add(line)
 
     counts = {}
-    for root in sorted(set(edges) | set(lines_by)):
+    for root in sorted(set(edges) | set(lines_by) | set(lines_owner) | set(rows_by_owner)):
         t1 = set(edges.get(root, ())) - {root}
         t2 = set()
         for a in t1:
@@ -210,14 +215,18 @@ def aggregate(responses, ids):
         for a in t2:
             t3 |= edges.get(a, set())
         t3 -= ({root} | t1 | t2)
-        p1 = len(lines_by.get(root, ()))
+        # 지명 링크(?c=번호)로 들어와 그 이름으로 제출된 줄과 명단은 그 원장님 것도 함께 센다
+        # → 원장님이 본인 링크 화면에서 자기 숫자를 볼 수 있게.
+        o_lines = len(lines_owner.get(root, ()))
+        p1 = len(lines_by.get(root, ())) + o_lines
         p2 = sum(len(lines_by.get(a, ())) for a in t1)
         p3 = sum(len(lines_by.get(a, ())) for a in t2)
+        n1 = len(t1) + o_lines
         counts[name_hash(root)] = {
-            "rows": rows_by.get(root, 0),
-            "n": len(t1) + len(t2) + len(t3),
+            "rows": rows_by.get(root, 0) + rows_by_owner.get(root, 0),
+            "n": n1 + len(t2) + len(t3),
             "people": p1 + p2 + p3,
-            "t1": len(t1), "t2": len(t2), "t3": len(t3),
+            "t1": n1, "t2": len(t2), "t3": len(t3),
             "p1": p1, "p2": p2, "p3": p3,
         }
     return counts, kept, len(all_submitters)
