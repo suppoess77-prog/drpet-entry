@@ -76,7 +76,8 @@
     padding:8px 4px;cursor:pointer;text-decoration:underline}
   .del:active{color:var(--warn)}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  @media (max-width:380px){.grid2{grid-template-columns:1fr}}
+  .row .grid2 input{padding:11px 12px;font-size:16px}
+  @media (max-width:330px){.grid2{grid-template-columns:1fr}}
 
   .row label.f{margin-bottom:9px}
   .row label.f > span{margin-bottom:4px;font-size:13px}
@@ -382,8 +383,12 @@ function renderRows(){
     el.innerHTML = `
       <div class="no"><b>${i+1}번째 분</b>
         <button class="del" type="button" data-del="${i}">삭제</button></div>
-      <label class="f"><span>이름</span>
-        <input type="text" data-i="${i}" data-k="name" value="${esc(r.name)}" placeholder="홍길동" autocomplete="off"></label>
+      <div class="grid2">
+        <label class="f"><span>이름</span>
+          <input type="text" data-i="${i}" data-k="name" value="${esc(r.name)}" placeholder="홍길동" autocomplete="off"></label>
+        <label class="f"><span>휴대전화</span>
+          <input type="tel" inputmode="numeric" data-i="${i}" data-k="phone" value="${esc(r.phone)}" placeholder="010-1234-5678" autocomplete="off"></label>
+      </div>
       <div class="seg" role="group">
         ${[["원장","원장"],["수의사","수의사"],["직원","동물병원 직원"]].map(([v,label])=>`<button type="button" data-i="${i}" data-role="${v}" aria-pressed="${r.role===v}">${label}</button>`).join("")}
       </div>
@@ -402,8 +407,6 @@ function renderRows(){
         <label class="f"><span>지역 (필수)</span>
           <input type="text" data-i="${i}" data-k="area" value="${esc(r.area)}" placeholder="경기 광명"></label>
       </div>`}
-      <label class="f" style="margin-bottom:0"><span>휴대전화</span>
-        <input type="tel" inputmode="numeric" data-i="${i}" data-k="phone" value="${esc(r.phone)}" placeholder="010-1234-5678" autocomplete="off"></label>
       <p class="bad" data-dupe="${i}" style="display:none">같은 번호가 두 번 있어요. 확인해 주세요.</p>
     `;
     box.appendChild(el);
