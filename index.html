@@ -181,6 +181,9 @@
     <label class="f"><span>소속 (병원명 또는 단체) *</span>
       <input type="text" id="ownerOrg" placeholder="예) 사랑동물병원">
     </label>
+    <label class="f"><span>내 휴대전화 (선택)</span>
+      <input type="tel" inputmode="numeric" id="ownerPhone" placeholder="010-1234-5678" autocomplete="tel">
+    </label>
     <label class="f" style="margin-bottom:0"><span>초대해 주신 분 (선택)</span>
       <input type="text" id="ownerFrom" placeholder="링크로 들어오면 자동으로 채워져요">
       <p class="hint" id="fromHint" style="display:none;color:var(--teal-d);font-weight:600"></p>
@@ -272,6 +275,7 @@ const FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSevbw8By-3N7smOykU
 const ENTRY = {
   owner:   "entry.1377615309", // 소개자(파트너) 성함 (필수)
   org:     "entry.1860217839", // 제출자 소속 (병원명 또는 단체) (필수)
+  phone:   "entry.457451576",  // 제출자 휴대전화
   from:    "entry.604758625",  // 링크를 보내주신 분 성함 (선택)
   people:  "entry.1878720724"  // 소개해 주실 분들 — 한 줄에 한 명 (필수 문단)
 };
@@ -499,6 +503,7 @@ function formParams(r, owner){
   const p = new URLSearchParams();
   p.set(ENTRY.owner, owner.name);
   p.set(ENTRY.org, owner.org);
+  if (owner.phone) p.set(ENTRY.phone, owner.phone);
   if (owner.from) p.set(ENTRY.from, owner.from);
   p.set(ENTRY.people, personLine(r));
   return p;
@@ -508,6 +513,7 @@ $("submitBtn").onclick = async ()=>{
   const owner = {
     name: $("ownerName").value.trim(),
     org: $("ownerOrg").value.trim(),
+    phone: normPhone($("ownerPhone").value.trim()),
     from: $("ownerFrom").value.trim()
   };
   if (!owner.name){ toast("성함을 적어 주세요."); $("ownerName").focus(); return; }
