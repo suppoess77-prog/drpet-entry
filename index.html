@@ -698,8 +698,10 @@ function fadeHint(el, ms){
 }
 
 async function shareToKakao(text, btn, hint){
-  /* 공유창을 먼저 띄운다: 카톡 안 브라우저에서는 복사부터 하면 공유창이 안 뜬다(원래 되던 순서) */
-  if (navigator.share){
+  /* 공유창을 먼저 띄운다: 카톡 안 브라우저에서는 복사부터 하면 공유창이 안 뜬다(원래 되던 순서)
+     PC는 공유창이 있어도 카톡으로 안 가니, 문구 박스(전체 선택 → Ctrl+C)로 바로 안내한다 */
+  const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  if (navigator.share && isMobile){
     try{
       await navigator.share({ title: "닥터펫 사전 혜택", text: text });
       copyText(text);
@@ -776,7 +778,7 @@ async function copyText(text){
 
 async function shareInvite(btn, hint){
   const url = inviteUrl();
-  if (navigator.share){
+  if (navigator.share && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)){
     try{
       await navigator.share({ title: "닥터펫 사전 혜택", text: shareText(myName(), myOrg()) + "\n" + url });
       if (hint) hint.textContent = "공유 창을 열었어요.";
