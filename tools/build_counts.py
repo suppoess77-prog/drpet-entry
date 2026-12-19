@@ -226,7 +226,8 @@ def main():
             exfile = os.path.join(os.path.dirname(os.path.abspath(__file__)), "excluded_responses.txt")
             if os.path.exists(exfile):
                 with open(exfile, encoding="utf-8") as f:
-                    excl = {ln.strip() for ln in f if ln.strip() and not ln.startswith("#")}
+                    excl = {ln.split("#")[0].strip() for ln in f if ln.strip() and not ln.startswith("#")}
+                    excl = {e for e in excl if e}
                 responses = [r for r in responses if str(r.get("responseId") or "") not in excl]
         counts, kept, total = aggregate(responses, ids)
     except Exception as e:
