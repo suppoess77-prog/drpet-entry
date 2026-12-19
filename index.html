@@ -528,7 +528,8 @@ function parseLine(line){
   const ph = raw.match(/01[016789][\-\s.]?\d{3,4}[\-\s.]?\d{4}/) || raw.match(/\b0\d{1,2}[\-\s.]?\d{3,4}[\-\s.]?\d{4}\b/);
   const phone = ph ? normPhone(ph[0]) : "";
   let rest = ph ? raw.replace(ph[0], " ") : raw;
-  rest = rest.replace(/[\t|,;·•]+/g,"/").replace(/\s{2,}/g," ").trim();
+  rest = rest.replace(/[\t|,;·•\/]+/g,"/").replace(/\.\s+|\s+\./g,"/").replace(/\s{2,}/g," ").trim();
+  rest = rest.replace(/\.+$/,"").replace(/^\.+/,"");
 
   let parts;
   if (rest.includes("/")) parts = rest.split("/").map(s=>s.trim()).filter(Boolean);
