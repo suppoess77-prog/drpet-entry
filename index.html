@@ -926,6 +926,13 @@ function updateOrgLabel(){
   if (!el) return;
   el.textContent = (state.ownerRole === "원장" ? "병원명" : "병원명 또는 개인") + " *";
 }
+/* PC에서는 카톡 공유창이 없으니 버튼 이름을 '복사'로 (눌러서 문구 복사 → 카톡에 붙여넣기) */
+(function(){
+  if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) return;
+  const b1 = document.getElementById("myShareBtn"), b2 = document.getElementById("shareBtn");
+  if (b1) b1.textContent = "초대 문구 복사하기";
+  if (b2) b2.textContent = "초대 문구 복사하기";
+})();
 (function(){
   const seg = document.getElementById("ownerRoleSeg");
   if (seg) seg.addEventListener("click", ()=>{ setTimeout(updateOrgLabel, 0); });
