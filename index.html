@@ -332,8 +332,8 @@ function renderRows(){
         <label class="f"><span>지역 (선택)</span>
           <input type="text" data-i="${i}" data-k="area" value="${esc(r.area)}" placeholder="경기 광명"></label>
       </div>
-      ${r.role==="수의사"?`<label class="f"><span>수의사 면허번호 (5자리, 필수)</span>
-        <input type="text" inputmode="numeric" maxlength="5" data-i="${i}" data-k="license" value="${esc(r.license||"")}" placeholder="12345" autocomplete="off"></label>`:""}
+      ${r.role==="수의사"?`<label class="f"><span>수의사 면허번호 (숫자만)</span>
+        <input type="text" inputmode="numeric" maxlength="6" data-i="${i}" data-k="license" value="${esc(r.license||"")}" placeholder="12345" autocomplete="off"></label>`:""}
       <label class="f" style="margin-bottom:0"><span>휴대전화</span>
         <input type="tel" inputmode="numeric" data-i="${i}" data-k="phone" value="${esc(r.phone)}" placeholder="010-1234-5678" autocomplete="off"></label>
       <p class="bad" data-dupe="${i}" style="display:none">같은 번호가 두 번 있어요. 확인해 주세요.</p>
@@ -518,9 +518,9 @@ $("submitBtn").onclick = async ()=>{
   if (!owner.org){ toast("소속(병원명 또는 단체)을 적어 주세요."); $("ownerOrg").focus(); return; }
   const rows = state.rows.filter(r => (r.name || r.phone));
   if (!rows.length){ toast("소개할 분을 한 명 이상 적어 주세요."); return; }
-  const noLic = rows.find(r => r.role === "수의사" && !/^[0-9]{5}$/.test((r.license || "").trim()));
+  const noLic = rows.find(r => r.role === "수의사" && !/^[0-9]{4,6}$/.test((r.license || "").trim()));
   if (noLic){
-    toast("수의사는 면허번호 5자리를 꼭 적어 주세요.");
+    toast("수의사는 면허번호를 숫자로 적어 주세요.");
     const el = document.querySelector(`input[data-k="license"][data-i="${state.rows.indexOf(noLic)}"]`);
     if (el) el.focus();
     return;
