@@ -474,6 +474,7 @@ $("submitBtn").onclick = async ()=>{
 
   /* 응답을 읽을 수 없는 no-cors 요청 → 화면에는 접수됐다고 표시 (낙관적) */
   for (let i = 0; i < rows.length; i++){
+    $("submitBtn").textContent = `접수 중… ${i+1} / ${rows.length}`;
     try{
       await fetch(FORM_ACTION, {
         method: "POST",
@@ -482,7 +483,7 @@ $("submitBtn").onclick = async ()=>{
         keepalive: true
       });
     }catch(e){ /* 화면에는 그대로 접수 표시 */ }
-    if (i < rows.length - 1) await sleep(450);
+    if (i < rows.length - 1) await sleep(350);
   }
 
   try{ localStorage.setItem("drpetOwner", JSON.stringify(owner)); }catch(e){}
