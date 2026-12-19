@@ -224,7 +224,7 @@
         <input type="tel" inputmode="numeric" id="ownerPhone" placeholder="01012345678" autocomplete="off">
       </label>
     </div>
-    <label class="f"><span>병원명 또는 단체 *</span>
+    <label class="f"><span id="ownerOrgLabel">병원명 *</span>
       <input type="text" id="ownerOrg" placeholder="예) 사랑동물병원">
     </label>
     <div class="f" style="margin-bottom:0"><span style="display:block;font-size:13px;color:var(--mute);margin-bottom:4px">내 직함 (선택)</span>
@@ -600,7 +600,7 @@ $("submitBtn").onclick = async ()=>{
     phone: ($("ownerPhone").value || "").trim()
   };
   if (!owner.name){ toast("성함을 적어 주세요."); $("ownerName").focus(); return; }
-  if (!owner.org){ toast("소속(병원명 또는 단체)을 적어 주세요."); $("ownerOrg").focus(); return; }
+  if (!owner.org){ toast("병원명을 적어 주세요."); $("ownerOrg").focus(); return; }
   const opd = digits(owner.phone);
   if (opd.length !== 10 && opd.length !== 11){ toast("휴대전화 번호를 정확히 적어 주세요. (예: 01012345678)"); if ($("ownerPhone")) $("ownerPhone").focus(); return; }
   const rows = state.rows.filter(r => (r.name || r.phone));
@@ -908,6 +908,17 @@ function showMyLink(name){
   }
 }
 
+
+/* 직함에 따라 병원명 라벨: 원장 = 병원명, 수의사·직원 = 동물병원 */
+function updateOrgLabel(){
+  const el = document.getElementById("ownerOrgLabel");
+  if (!el) return;
+  el.textContent = (state.ownerRole === "원장" ? "병원명" : "동물병원") + " *";
+}
+(function(){
+  const seg = document.getElementById("ownerRoleSeg");
+  if (seg) seg.addEventListener("click", ()=>{ setTimeout(updateOrgLabel, 0); });
+})();
 /* ---------- 시작 ---------- */
 (function init(){
   /* 내 직함 기본값: 원장 (수의사·직원은 눌러서 바꿈) */
@@ -976,6 +987,7 @@ function showMyLink(name){
     e.target.value = v;
   });
   $("ownerName").addEventListener("input", onName);
+  updateOrgLabel();
   $("ownerOrg").addEventListener("input", onName);
   onName();
 
