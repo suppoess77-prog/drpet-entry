@@ -322,12 +322,16 @@ function renderRows(){
     box.appendChild(el);
   });
 
-  $("cnt").textContent = state.rows.length;
+  $("cnt").textContent = filledCount();
   refreshDupes();
-  $("submitBtn").disabled = state.rows.length === 0;
+  $("submitBtn").disabled = filledCount() === 0;
 }
 
 /* 입력 중에는 줄을 다시 그리지 않고 중복 표시만 갱신 (모바일 키보드 유지) */
+function filledCount(){
+  return state.rows.filter(r => (r.name || "").trim() || (r.phone || "").trim()).length;
+}
+
 function refreshDupes(){
   const seen = {};
   state.rows.forEach(r=>{
@@ -364,8 +368,12 @@ document.addEventListener("input", (e)=>{
       }
       state.rows[i].phone = t.value;
       refreshDupes();
+      $("cnt").textContent = filledCount();
+      $("submitBtn").disabled = filledCount() === 0;
     } else {
       state.rows[i][t.dataset.k] = t.value;
+      $("cnt").textContent = filledCount();
+      $("submitBtn").disabled = filledCount() === 0;
     }
   }
 });
