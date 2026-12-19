@@ -276,7 +276,11 @@ const ENTRY = {
 };
 
 /* 공유 문구: 혜택 한 줄 + 링크만 (장터 링크 없음) */
-const SHARE_TEXT = "닥터펫 참여만 하면 동물병원 홈페이지·병원 운영 기능 무료! 펫큐어레이 PBMT 레이저 치료기 체험용 1병원 1대 무상 증정(반납 없음)까지. 아래 링크에서 30초면 소개 명단 작성 끝!";
+const SHARE_PERKS = "동물병원·수의사 선생님께 닥터펫이 먼저 드리는 사전 혜택이에요.\n\n✔ 참여만 하면 기본 서비스 20가지 이상 무료\n✔ 동물병원 홈페이지·병원 운영 기능, AI 전용 비서 무료\n✔ 펫큐어레이 레이저 치료기 체험용 1병원 1대 무상 제공 (반납 없음)\n\n아시는 선생님을 적어 주시면 닥터펫이 직접 연락해 안내드려요.\n아래 링크에서 30초면 끝나요!";
+function shareText(name){
+  const nm = (name || "").trim();
+  return "닥터펫 사전 혜택\n\n" + (nm ? nm + " 님이 보내셨어요.\n\n" : "") + SHARE_PERKS;
+}
 
 const state = { rows: [] };
 const $ = (id) => document.getElementById(id);
@@ -550,7 +554,7 @@ function inviteUrl(){
   const n = myName();
   return SHARE_BASE + (n ? "?from=" + encodeURIComponent(n) : "");
 }
-function inviteMessage(){ return SHARE_TEXT + "\n" + inviteUrl(); }
+function inviteMessage(){ return shareText(myName()) + "\n" + inviteUrl(); }
 
 function inviteReady(hint){
   if (myName()) return true;
@@ -586,14 +590,14 @@ async function shareInvite(btn, hint){
   const url = inviteUrl();
   if (navigator.share){
     try{
-      await navigator.share({ title: "닥터펫 명단 입력", text: SHARE_TEXT + "\n" + url });
+      await navigator.share({ title: "닥터펫 사전 혜택", text: shareText(myName()) + "\n" + url });
       if (hint) hint.textContent = "공유 창을 열었어요.";
       return;
     }catch(e){
       if (e && e.name === "AbortError") return; /* 사용자가 공유를 닫음 */
     }
   }
-  const ok = await copyText(SHARE_TEXT + "\n" + url);
+  const ok = await copyText(shareText(myName()) + "\n" + url);
   if (hint) hint.textContent = ok
     ? "카톡 공유 창이 없는 브라우저라 초대 문구를 복사했어요. 카톡 대화방에 붙여넣어 보내 주세요."
     : "공유를 열지 못했어요. 아래 ‘초대 문구 복사’를 길게 눌러 직접 복사해 주세요.";
@@ -662,11 +666,11 @@ function showMyLink(name){
       const n = myName() || name;
       if (navigator.share){
         try{
-          await navigator.share({ title: "닥터펫 명단 입력", text: SHARE_TEXT + "\n" + SHARE_BASE + "?from=" + encodeURIComponent(n) });
+          await navigator.share({ title: "닥터펫 사전 혜택", text: shareText(n) + "\n" + SHARE_BASE + "?from=" + encodeURIComponent(n) });
           return;
         }catch(e){ if (e && e.name === "AbortError") return; }
       }
-      const ok = await copyText(SHARE_TEXT + "\n" + SHARE_BASE + "?from=" + encodeURIComponent(n));
+      const ok = await copyText(shareText(n) + "\n" + SHARE_BASE + "?from=" + encodeURIComponent(n));
       $("myShareHint").textContent = ok ? "초대 문구를 복사했어요. 카톡 대화방에 붙여넣어 보내 주세요." : "복사가 안 됐어요. 주소를 길게 눌러 복사해 주세요.";
     };
   }
