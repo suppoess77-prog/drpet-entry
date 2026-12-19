@@ -695,13 +695,9 @@ async function shareToKakao(text, btn, hint){
                        webUrl: DIRECT_BASE + "?from=" + encodeURIComponent(myName() || "") };
       /* 카카오는 등록된 도메인만 링크로 허용: 짧은주소(tinyurl) 말고 사이트 주소를 쓴다 */
       Kakao.Share.sendDefault({
-        objectType: "feed",
-        content: {
-          title: "닥터펫 사전 혜택",
-          description: "동물병원·수의사는 돈 안 냅니다 — 가입비·이용료·수수료 0원, 서비스 20가지 이상 평생 무료",
-          imageUrl: DIRECT_BASE + "og2.png",
-          link: myLink
-        },
+        objectType: "text",
+        text: text,
+        link: myLink,
         buttonTitle: "30초 사전 참여하기"
       });
       if (hint) hint.textContent = "카톡 공유창을 열었어요. 문구도 복사돼 있어요.";
