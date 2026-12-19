@@ -289,6 +289,7 @@
     </div>
     <div class="url" id="myShareUrl" style="display:none"></div>
     <button class="primary" id="myShareBtn" type="button" style="width:100%;margin-top:10px">카톡으로 초대하기</button>
+    <button class="ghost" id="myCopyBtn" type="button" style="width:100%;margin-top:8px">문구 복사하기</button>
     <p class="hint" id="myShareHint"></p>
   </section>
 
@@ -716,6 +717,9 @@ async function shareToKakao(text, btn, hint){
   /* 공유창을 먼저 띄운다: 카톡 안 브라우저에서는 복사부터 하면 공유창이 안 뜬다(원래 되던 순서)
      PC는 공유창이 있어도 카톡으로 안 가니, 문구 박스(전체 선택 → Ctrl+C)로 바로 안내한다 */
   const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  /* 눌렀을 때 문구를 먼저 복사해 둔다 (공유창을 닫아도 붙여넣기 가능) */
+  const preCopied = await copyText(text);
+  if (preCopied && btn){ const o0 = btn.textContent; btn.textContent = "문구 복사됨 · 공유창 여는 중"; setTimeout(()=>{ btn.textContent = o0; }, 2500); }
   if (navigator.share && isMobile){
     try{
       await navigator.share({ title: "닥터펫 사전 혜택", text: text });
@@ -943,6 +947,18 @@ function showMyLink(name){
   $("myShareUrl").textContent = SHARE_BASE + "?from=" + name;   /* 화면에는 한글로 그대로 보이게 */
   $("myLink").style.display = "block";
   updateMyCount();
+  if ($("myCopyBtn") && !$("myCopyBtn").onclick){
+    $("myCopyBtn").onclick = async ()=>{
+      const n2 = myName() || name;
+      const txt = shareText(n2, myOrg()) + "\n" + SHARE_BASE + "?from=" + encodeURIComponent(n2);
+      const ok = await copyText(txt);
+      toast(ok ? "복사되었습니다. 카톡에 붙여넣어 보내세요." : "복사가 안 됐어요. 문구를 길게 눌러 복사해 주세요.");
+      if (!ok) showSmsFallback(txt, false);
+      const b = $("myCopyBtn"); const o = b.textContent;
+      b.textContent = ok ? "복사되었습니다 ✓" : "복사 실패";
+      setTimeout(()=>{ b.textContent = o; }, 2000);
+    };
+  }
   if (!$("myShareBtn").onclick){
     $("myShareBtn").onclick = async ()=>{
       const n = myName() || name;
