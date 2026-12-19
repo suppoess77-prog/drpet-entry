@@ -642,8 +642,9 @@ function fallbackCopy(text){
   return ok;
 }
 
-/* 카카오톡 공유: SDK 키가 있으면 카톡 공유창, 없으면 기기 공유창, 그것도 안 되면 복사 */
+/* 카카오톡 공유: 문구를 먼저 복사해 두고, 카톡 공유창(또는 기기 공유창)을 띄운다. 둘 다 안 되면 문자 버튼을 띄운다 */
 async function shareToKakao(text, btn, hint){
+  const copied = await copyText(text);
   if (KAKAO_JS_KEY && window.Kakao && Kakao.isInitialized() && Kakao.Share){
     try{
       Kakao.Share.sendDefault({
@@ -653,21 +654,42 @@ async function shareToKakao(text, btn, hint){
                 webUrl: SHARE_BASE + "?from=" + encodeURIComponent(myName() || "") },
         buttonTitle: "사전 참여 명단 보기"
       });
-      if (hint) hint.textContent = "카톡 공유창을 열었어요.";
+      if (hint) hint.textContent = "카톡 공유창을 열었어요. 문구도 복사돼 있어요.";
       return true;
     }catch(e){}
   }
   if (navigator.share){
     try{
       await navigator.share({ title: "닥터펫 사전 혜택", text: text });
-      if (hint) hint.textContent = "공유 창을 열었어요.";
+      if (hint) hint.textContent = "공유 창을 열었어요. 문구도 복사돼 있어요.";
       return true;
     }catch(e){ if (e && e.name === "AbortError") return true; }
   }
-  const ok = await copyText(text);
-  if (hint) hint.textContent = ok ? "카톡 공유 창이 없는 화면이라 문구를 복사했어요. 카톡 대화방에 붙여넣어 보내 주세요." : "공유를 열지 못했어요.";
-  if (ok && btn){ const o=btn.textContent; btn.textContent="복사됐어요"; setTimeout(()=>{btn.textContent=o;},1800); }
-  return ok;
+  showSmsFallback(text);
+  if (hint) hint.textContent = "이 화면에서는 공유 창이 안 열려요. 문구는 복사돼 있으니 카톡에 붙여넣거나, 아래 문자 버튼으로 보내 주세요.";
+  if (btn && copied){ const o=btn.textContent; btn.textContent="문구 복사됨"; setTimeout(()=>{btn.textContent=o;},1800); }
+  return copied;
+}
+
+/* 공유 창이 없는 화면(카톡 인앱 브라우저 등)용: 문자(SMS)로 보내기 버튼 */
+function showSmsFallback(text){
+  let box = document.getElementById("smsFallback");
+  if (!box){
+    box = document.createElement("div");
+    box.id = "smsFallback";
+    box.style.cssText = "position:fixed;left:12px;right:12px;bottom:16px;z-index:9999;background:#0F2744;color:#fff;border-radius:16px;padding:14px;box-shadow:0 8px 28px rgba(0,0,0,.28);font-size:14px";
+    box.innerHTML = '<div style="font-weight:700;margin-bottom:8px">초대 문구가 복사됐어요</div>'
+      + '<div style="font-size:13px;opacity:.9;line-height:1.5;margin-bottom:10px">카톡 대화방에 붙여넣어 보내시거나, 문자로 보내실 수 있어요.</div>'
+      + '<a id="smsSend" style="display:block;text-align:center;background:#14B8A6;color:#062E29;font-weight:700;padding:13px;border-radius:12px;text-decoration:none;margin-bottom:8px">문자(SMS)로 보내기</a>'
+      + '<button type="button" id="smsAgain" style="width:100%;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:12px;padding:11px;font:inherit">문구 다시 복사</button>'
+      + '<button type="button" id="smsClose" style="width:100%;background:transparent;color:#9fb3c8;border:0;padding:9px;font:inherit">닫기</button>';
+    document.body.appendChild(box);
+    box.querySelector("#smsAgain").onclick = async ()=>{ await copyText(box.dataset.text || ""); };
+    box.querySelector("#smsClose").onclick = ()=> box.remove();
+  }
+  box.dataset.text = text;
+  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  box.querySelector("#smsSend").href = "sms:" + (isIOS ? "&" : "?") + "body=" + encodeURIComponent(text);
 }
 
 async function copyText(text){
