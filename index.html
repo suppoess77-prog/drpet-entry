@@ -627,6 +627,12 @@ async function pickContacts(hint){
   }catch(e){ if (hint) hint.textContent = "연락처를 가져오지 못했어요."; }
 }
 
+/* 이 브라우저가 연락처 선택(안드로이드 크롬)을 지원할 때만 버튼을 보여 준다 */
+if (!(navigator.contacts && navigator.contacts.select)){
+  const pb = $("pickBtn"), ab = $("againPickBtn");
+  if (pb) pb.style.display = "none";
+  if (ab) ab.style.display = "none";
+}
 $("pickBtn").onclick = ()=> pickContacts($("pickHint"));
 
 function showMyLink(name){
