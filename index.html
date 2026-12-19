@@ -198,14 +198,14 @@
       <li>펫큐어레이 <b>레이저 치료기</b> 체험용 1병원 1대 무상 제공 (반납 없음)</li>
       <li><b>원장님·수의사를 초대하실수록 혜택이 커져요</b> — 추천 1차·2차·3차까지 혜택이 쌓이고, 기업 협찬·제품 샘플·데모 체험 우선순위도 커져요 (비용 없이)</li>
     </ul>
-    <p class="lead">함께할 원장님·수의사를 적어 주시면, 닥터펫이 직접 연락해 안내드려요.</p>
+    <p class="lead">함께 참여하시면 혜택이 커져요. 함께할 원장님·수의사를 적어 주시면, 닥터펫이 직접 연락해 안내드려요.</p>
   </div>
 </header>
 
 <div class="wrap">
 
   <section id="fromSec">
-    <div style="padding:12px 14px;background:#ECFEFF;border-radius:12px;border:1px solid #A5F3FC">
+    <div id="fromBox" style="padding:7px 12px;background:#ECFEFF;border-radius:10px;border:1px solid #A5F3FC">
       <label class="f" style="margin-bottom:0"><span id="fromLabel" style="color:#0E7490;font-weight:800">🎉 초대해 주신 분 (선택)</span>
         <input type="text" id="ownerFrom" placeholder="링크로 들어오면 자동으로 채워져요">
         <p class="hint" id="fromHint" style="display:none;color:#0E7490;font-weight:700;margin:6px 0 0"></p>
@@ -878,7 +878,7 @@ async function updateFromCount(fromName){
   if (!fh || !fromName) return;
   const c = await lookupCount(fromName);
   if (c && c.n > 0 && fh.dataset.base){
-    fh.textContent = fh.dataset.base + " · 이 링크로 지금까지 " + c.n + "명 참여했어요";
+    $("fromLabel").textContent = fh.dataset.base + " · 지금까지 " + c.n + "명 참여";
   }
 }
 
@@ -909,12 +909,10 @@ function showMyLink(name){
     $("ownerFrom").style.display = "none";   /* 링크로 들어오면 입력칸 대신 한 줄 안내만 */
     const fh = $("fromHint");
     if (fh){
-      $("fromLabel").textContent = "🎉 초대해 주신 분";
-      fh.textContent = (from === "닥터펫" ? "닥터펫 🎉" : from + " 님 🎉");
-      fh.dataset.base = fh.textContent;
-      fh.style.display = "block";
-      fh.style.fontSize = "15px";
-      fh.style.margin = "0";
+      $("fromLabel").style.fontSize = "14px";
+      $("fromLabel").textContent = "🎉 초대해 주신 분: " + (from === "닥터펫" ? "닥터펫" : from + " 님");
+      fh.dataset.base = $("fromLabel").textContent;
+      fh.style.display = "none";
       updateFromCount(from);
     }
   }
