@@ -919,8 +919,8 @@ function showMyLink(name){
   if (q.get("reset") === "1"){   /* 테스트로 남은 내 정보 지우기: ?reset=1 */
     try{ localStorage.removeItem("drpetOwner"); }catch(e){}
   }
-  /* 짧은 주소: ?c=번호 하나로 지명 링크가 된다 (예: ?c=1 → 닥터펫이 최춘기 원장님께) */
-  const SHORT = {"1": {"from": "닥터펫", "name": "최춘기", "org": "이지동물의료센터"}};
+  /* 짧은 주소: ?c=번호 하나로 지명 링크가 된다 (예: ?c=1 → 닥터펫이 최충기 원장님께) */
+  const SHORT = {"1": {"from": "닥터펫", "name": "최충기", "org": "이지동물의료센터"}};
   const sc = SHORT[(q.get("c") || "").trim()];
   if (sc){ for (const k in sc){ if (!q.get(k)) q.set(k, sc[k]); } }
   const from = (q.get("from") || "").trim();
@@ -941,11 +941,11 @@ function showMyLink(name){
   const pn = (q.get("name") || "").trim();
   const po = (q.get("org") || "").trim();
   const pp = (q.get("phone") || "").trim();
-  if (pn) $("ownerName").value = pn;   /* ?name=최춘기 → 내 성함 자동 입력 */
+  if (pn) $("ownerName").value = pn;   /* ?name=최충기 → 내 성함 자동 입력 */
   if (po) $("ownerOrg").value = po;    /* ?org=이지동물의료센터 → 소속 자동 입력 */
   if (pp && $("ownerPhone")) $("ownerPhone").value = pp;   /* ?phone=010-9223-5276 → 휴대전화 자동 입력 */
   /* ?phone= 없이 ?name=만 있으면 여기 등록된 번호로 자동 입력 (지명 원장님 전용) */
-  const PHONEBOOK = {"최춘기":"01092235276"};
+  const PHONEBOOK = {"최충기":"01092235276"};
   if (!pp && pn && PHONEBOOK[pn] && $("ownerPhone") && !$("ownerPhone").value) $("ownerPhone").value = PHONEBOOK[pn];
   if (!from){
     try{
