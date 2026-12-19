@@ -248,7 +248,7 @@
       <p class="sub" id="myCntSub"></p>
     </div>
     <div class="url" id="myShareUrl" style="display:none"></div>
-    <button class="primary" id="myShareBtn" type="button" style="width:100%;margin-top:10px">카톡으로 공유하기</button>
+    <button class="primary" id="myShareBtn" type="button" style="width:100%;margin-top:10px">카톡으로 초대하기</button>
     <p class="hint" id="myShareHint"></p>
   </section>
 
@@ -302,7 +302,7 @@
       <b style="font-size:16px">동료 공유 · 초대</b>
       <p class="hint">이 링크를 받은 분은 ‘초대해 주신 분’ 칸에 내 이름이 자동으로 채워져요.</p>
       <div class="url" id="shareUrl"></div>
-      <button class="primary" id="shareBtn" type="button" style="width:100%;margin-top:12px">카톡으로 공유하기</button>
+      <button class="primary" id="shareBtn" type="button" style="width:100%;margin-top:12px">카톡으로 초대하기</button>
       <button class="ghost" id="copyBtn" type="button" style="width:100%;margin-top:8px;font-size:13px;opacity:.8">공유 창이 안 뜨면 문구 복사</button>
       <p class="hint" id="doneHint"></p>
     </div>
@@ -910,7 +910,7 @@ function showMyLink(name){
     const fh = $("fromHint");
     if (fh){
       $("fromLabel").style.fontSize = "14px";
-      $("fromLabel").textContent = "🎉 초대해 주신 분: " + (from === "닥터펫" ? "닥터펫" : from + " 님");
+      $("fromLabel").textContent = "초대해 주신 분: " + from + " 님 ❤️";
       fh.dataset.base = $("fromLabel").textContent;
       fh.style.display = "none";
       updateFromCount(from);
