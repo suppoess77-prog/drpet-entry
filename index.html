@@ -237,8 +237,8 @@
   </section>
 
   <section>
-    <h2 style="text-align:center;font-size:21px;letter-spacing:-.3px;color:#0E7490;font-weight:900">한 번에 많이 초대하고 혜택 받기</h2>
-    <p class="hint" style="margin-top:0">아는 원장님·수의사를 적어 주시면 닥터펫이 직접 연락드려요. 많이 적을수록 혜택이 커져요.</p>
+    <h2 style="text-align:center;font-size:21px;letter-spacing:-.3px;color:#0E7490;font-weight:900">동료 원장님·수의사 함께 초대하고 혜택 받기</h2>
+    <p class="hint" style="margin-top:0">우리 동물병원에서 함께할 원장님·수의사를 적어 주시면 닥터펫이 직접 연락드려요. 많이 적을수록 혜택이 커져요.</p>
     <details id="bulkBox" open>
       <summary>📋 한 번에 많이 붙여넣기 — 제일 빨라요</summary>
       <div class="inner">
@@ -384,7 +384,7 @@ function renderRows(){
     el.className = "row";
     el.dataset.row = String(i);
     el.innerHTML = `
-      <div class="no"><b>${i+1}번째 분</b>
+      <div class="no"><b>초대할 분 ${i+1}</b>
         <button class="del" type="button" data-del="${i}">삭제</button></div>
       <div class="grid2">
         <label class="f"><span>이름</span>
