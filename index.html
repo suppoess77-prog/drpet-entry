@@ -327,7 +327,7 @@ function renderRows(){
         ${["원장","수의사","직원"].map(v=>`<button type="button" data-i="${i}" data-role="${v}" aria-pressed="${r.role===v}">${v}</button>`).join("")}
       </div>
       <div class="grid2">
-        <label class="f"><span>병원명·소속 ${r.role==="원장"?"(필수)":"(선택)"}</span>
+        <label class="f"><span>병원명·소속 ${r.role==="수의사"?"(선택)":"(필수)"}</span>
           <input type="text" data-i="${i}" data-k="hospital" value="${esc(r.hospital)}" placeholder="사랑동물병원"></label>
         <label class="f"><span>지역 (선택)</span>
           <input type="text" data-i="${i}" data-k="area" value="${esc(r.area)}" placeholder="경기 광명"></label>
@@ -514,9 +514,9 @@ $("submitBtn").onclick = async ()=>{
   if (!owner.org){ toast("소속(병원명 또는 단체)을 적어 주세요."); $("ownerOrg").focus(); return; }
   const rows = state.rows.filter(r => (r.name || r.phone));
   if (!rows.length){ toast("소개할 분을 한 명 이상 적어 주세요."); return; }
-  const noHosp = rows.find(r => r.role === "원장" && !(r.hospital || "").trim());
+  const noHosp = rows.find(r => r.role !== "수의사" && !(r.hospital || "").trim());
   if (noHosp){
-    toast("원장님은 병원명을 꼭 적어 주세요.");
+    toast("병원명(소속)을 꼭 적어 주세요.");
     const el = document.querySelector(`input[data-k="hospital"][data-i="${state.rows.indexOf(noHosp)}"]`);
     if (el) el.focus();
     return;
