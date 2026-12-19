@@ -909,7 +909,8 @@ function showMyLink(name){
     $("ownerFrom").style.display = "none";   /* 링크로 들어오면 입력칸 대신 한 줄 안내만 */
     const fh = $("fromHint");
     if (fh){
-      fh.textContent = (from === "닥터펫" ? "닥터펫이 초대해 주셨습니다! 🎉" : from + " 님이 초대해 주셨습니다! 🎉");
+      $("fromLabel").textContent = "🎉 초대해 주신 분";
+      fh.textContent = (from === "닥터펫" ? "닥터펫 🎉" : from + " 님 🎉");
       fh.dataset.base = fh.textContent;
       fh.style.display = "block";
       fh.style.fontSize = "15px";
