@@ -321,6 +321,7 @@ if (KAKAO_JS_KEY && window.Kakao && !Kakao.isInitialized()) { try{ Kakao.init(KA
    · GitHub Pages 주소가 바뀌면 SHARE_BASE 한 줄만 고치면 됩니다.
 ---------------------------------------------------------------- */
 const SHARE_BASE = "https://tinyurl.com/25uaxd8p";
+const DIRECT_BASE = "https://suppoess77-prog.github.io/drpet-entry/";
 const FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSfcpjVC9JLVlcGbkJJ07O_6m5JmsXymM8pz03hn1fYKb2vMOQ/formResponse";
 const ENTRY = {
   owner:   "entry.700407072", // 소개자(파트너) 성함 (필수)
@@ -683,8 +684,9 @@ async function shareToKakao(text, btn, hint){
       Kakao.Share.sendDefault({
         objectType: "text",
         text: text,
-        link: { mobileWebUrl: SHARE_BASE + "?from=" + encodeURIComponent(myName() || ""),
-                webUrl: SHARE_BASE + "?from=" + encodeURIComponent(myName() || "") },
+        link: { mobileWebUrl: DIRECT_BASE + "?from=" + encodeURIComponent(myName() || ""),
+                webUrl: DIRECT_BASE + "?from=" + encodeURIComponent(myName() || "") },
+        /* 카카오는 등록된 도메인만 링크로 허용: 짧은주소(tinyurl) 말고 사이트 주소를 쓴다 */
         buttonTitle: "사전 참여 명단 보기"
       });
       if (hint) hint.textContent = "카톡 공유창을 열었어요. 문구도 복사돼 있어요.";
