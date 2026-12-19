@@ -148,7 +148,7 @@
 
   <section>
     <h2>내 정보</h2>
-    <label class="f"><span>제출자 성함 *</span>
+    <label class="f"><span>내 성함 *</span>
       <input type="text" id="ownerName" placeholder="예) 채춘기" autocomplete="name">
     </label>
     <label class="f"><span>소속 (병원명 또는 단체) *</span>
@@ -205,15 +205,15 @@
 <footer class="bar">
   <div class="wrap">
     <div class="count">적은 사람 <b id="cnt">0</b>명</div>
-    <button class="primary" id="submitBtn" type="button">제출하기</button>
+    <button class="primary" id="submitBtn" type="button">사전 참여하기</button>
   </div>
 </footer>
 
 <div class="done" id="done">
   <div class="wrap">
     <div class="badge">✓</div>
-    <h2>접수됐어요</h2>
-    <p id="doneMsg">명단이 접수됐어요. 이제 동료분들께 링크를 보내 주세요.</p>
+    <h2>참여 완료!</h2>
+    x
 
     <div class="share">
       <b style="font-size:16px">동료 공유 · 초대</b>
@@ -328,7 +328,7 @@ function refreshDupes(){
   });
   const bad = $("dupeWarn");
   const dupes = Object.entries(seen).filter(([k,v])=>v>1).length;
-  bad.innerHTML = dupes ? `<div class="warnbox">중복으로 보이는 번호 ${dupes}건이 있어요. 제출 전에 확인해 주세요.</div>` : "";
+  bad.innerHTML = dupes ? `<div class="warnbox">중복으로 보이는 번호 ${dupes}건이 있어요. 보내기 전에 확인해 주세요.</div>` : "";
 }
 
 function esc(s){ return (s||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;"); }
@@ -461,7 +461,7 @@ $("submitBtn").onclick = async ()=>{
     org: $("ownerOrg").value.trim(),
     from: $("ownerFrom").value.trim()
   };
-  if (!owner.name){ toast("제출자 성함을 적어 주세요."); $("ownerName").focus(); return; }
+  if (!owner.name){ toast("성함을 적어 주세요."); $("ownerName").focus(); return; }
   if (!owner.org){ toast("소속(병원명 또는 단체)을 적어 주세요."); $("ownerOrg").focus(); return; }
   const rows = state.rows.filter(r => (r.name || r.phone));
   if (!rows.length){ toast("소개할 분을 한 명 이상 적어 주세요."); return; }
@@ -471,7 +471,7 @@ $("submitBtn").onclick = async ()=>{
 
   /* 응답을 읽을 수 없는 no-cors 요청 → 화면에는 접수됐다고 표시 (낙관적) */
   for (let i = 0; i < rows.length; i++){
-    $("submitBtn").textContent = `접수 중… ${i+1} / ${rows.length}`;
+    $("submitBtn").textContent = `보내는 중… ${i+1} / ${rows.length}`;
     try{
       await fetch(FORM_ACTION, {
         method: "POST",
@@ -485,7 +485,7 @@ $("submitBtn").onclick = async ()=>{
 
   try{ localStorage.setItem("drpetOwner", JSON.stringify(owner)); }catch(e){}
   showMyLink(owner.name);
-  $("doneMsg").textContent = `${rows.length}명이 접수됐어요. 이제 동료분들께 링크를 보내 주세요.`;
+  $("doneMsg").textContent = `${rows.length}명 명단이 잘 적혔어요. 이제 동료분들께 링크를 보내 주세요.`;
   $("shareUrl").textContent = SHARE_BASE + "?from=" + encodeURIComponent(owner.name);
   $("doneHint").textContent = "";
   $("done").classList.add("show");
@@ -495,7 +495,7 @@ $("submitBtn").onclick = async ()=>{
 function resetForMore(){
   $("done").classList.remove("show");
   $("submitBtn").disabled = false;
-  $("submitBtn").textContent = "제출하기";
+  $("submitBtn").textContent = "사전 참여하기";
   state.rows = [blankRow()];
   renderRows();
 }
@@ -513,7 +513,7 @@ function inviteMessage(){ return SHARE_TEXT + "\n" + inviteUrl(); }
 
 function inviteReady(hint){
   if (myName()) return true;
-  if (hint) hint.textContent = "먼저 ‘내 정보’의 제출자 성함을 적어 주세요. 내 이름이 붙은 초대 링크가 만들어져요.";
+  if (hint) hint.textContent = "먼저 ‘내 정보’에 내 성함을 적어 주세요. 내 이름이 붙은 초대 링크가 만들어져요.";
   $("ownerName").focus();
   return false;
 }
