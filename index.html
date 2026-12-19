@@ -556,7 +556,7 @@ async function shareInvite(btn, hint){
   const url = inviteUrl();
   if (navigator.share){
     try{
-      await navigator.share({ title: "닥터펫 명단 입력", text: SHARE_TEXT, url: url });
+      await navigator.share({ title: "닥터펫 명단 입력", text: SHARE_TEXT + "\n" + url });
       if (hint) hint.textContent = "공유 창을 열었어요.";
       return;
     }catch(e){
