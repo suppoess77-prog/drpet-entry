@@ -375,7 +375,8 @@ function shareText(name, org){
   const nm = (name || "").trim();
   const og = (org || "").trim();
   const who = nm ? (nm + (og ? " (" + og + ")" : "") + "님이 보내셨어요.\n\n") : "";
-  const tot = (TOTAL_N > 0) ? ("지금까지 " + TOTAL_N + "명이 참여했어요.\n") : "";
+  const totalShown = TOTAL_ROWS > 0 ? (209 + TOTAL_ROWS) : TOTAL_N;
+  const tot = (totalShown > 0) ? ("지금까지 " + totalShown + "명이 참여했어요.\n") : "";
   return who + SHARE_PERKS.replace("아시는 원장님·수의사를 적어 주시면", tot + "아시는 원장님·수의사를 적어 주시면");
 }
 
