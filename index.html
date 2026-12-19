@@ -701,7 +701,7 @@ async function shareToKakao(text, btn, hint){
     try{
       await navigator.share({ title: "닥터펫 사전 혜택", text: text });
       copyText(text);
-      if (hint){ hint.textContent = "보냈어요. 초대 링크도 복사되었습니다 — 문자로 보내실 때 붙여넣으세요."; fadeHint(hint); }
+      if (hint) hint.textContent = "공유 창을 열었어요.";
       return true;
     }catch(e){ if (e && e.name === "AbortError") return true; }
   }
@@ -717,7 +717,7 @@ async function shareToKakao(text, btn, hint){
         buttonTitle: "30초 사전 참여하기"
       });
       copyText(text);   /* 카톡으로 보내고 문자로도 보낼 수 있게 문구·링크를 남겨 둔다 */
-      if (hint){ hint.textContent = "카톡으로 보냈어요. 초대 링크도 복사되었습니다 — 문자로 보내실 때 붙여넣으세요."; fadeHint(hint); }
+      if (hint) hint.textContent = "카톡 공유창을 열었어요. 문구도 복사돼 있어요.";
       return true;
     }catch(e){}
   }
