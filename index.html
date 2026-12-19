@@ -916,6 +916,9 @@ function showMyLink(name){
     b.setAttribute("aria-pressed", b.dataset.ownerRole === "원장" ? "true" : "false");
   });
   const q = new URLSearchParams(location.search);
+  if (q.get("reset") === "1"){   /* 테스트로 남은 내 정보 지우기: ?reset=1 */
+    try{ localStorage.removeItem("drpetOwner"); }catch(e){}
+  }
   const from = (q.get("from") || "").trim();
   if (from){
     $("ownerFrom").value = from;   /* ?from=홍길동 → '초대해 주신 분' 자동 입력 */
