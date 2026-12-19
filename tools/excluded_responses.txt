@@ -11,3 +11,16 @@ ACYDBNhq6pCw-8DeHF8TA5rT-cEFnUREjqK-5HpHMApwo4OEgNB028SysMDYE23fE-LJZTk  # 2026-
 ACYDBNhcBOwq6vksCH0XXTy-p_FIOhRc-B2wk7AEzGvttDQZ3AEjZH-5tJhzOwhVCWt5KLQ  # 2026-12-19 15:55 테스트 전체 리셋
 ACYDBNjgQdWlSzDLfUnaK6yJy78e2h5y7238Hov8U_JGGibHuJvWxiD-0-CJmyCKOXBGP_Y  # 2026-12-19 15:55 테스트 전체 리셋
 ACYDBNgp5u3ndRGZyr4r5T_TGsakPfRIOf4TfbOj0ueVSmSIhI39VABRXTNhKQCNHNVYxxk  # 2026-12-19 15:55 테스트 (리셋 후 남은 1건)
+ACYDBNgHdybLf7KLXI15YBmmzJVHMeIQizXxNQI4yCUSlNPBjoLPcNHkR9at8JaTyHafvVI  # 2026-12-19 최춘기 명단 대량 등록 자동중복 정리: 이우철 중복
+ACYDBNgGbYnkm_v5K_c0KAvMWpXEKV4lEQcJKqCVb3i2ggTGVazoXmGq5ZgXyZN0mPWhDUI  # 2026-12-19 최춘기 명단 대량 등록 자동중복 정리: 이성엽 중복
+ACYDBNjZ1yQVHrO0kKCnMsuxOG7a-ThtzykumEEnWj7rPGT_BRs_tCvbiXlVobn9X3AXJj4  # 2026-12-19 최춘기 명단 대량 등록 자동중복 정리: 이창주 중복
+ACYDBNiPW1LSwaf_MD-XVF5G8-yIzGfQntzlzjLkgtGxlsQ2LDjVJjeZeeILfPvU56mJvJs  # 2026-12-19 최춘기 명단 대량 등록 자동중복 정리: 신화정 잘못된 줄(끝 원장 중복)
+ACYDBNiB9AQk3U3Pl7tvIu67gGZ87Js5c5NZz5gGKsjbmVKiTsnWKzHVU0ZclJNfjuuv290  # 2026-12-19 최춘기 명단 대량 등록 자동중복 정리: 신화정 잘못된 줄(끝 원장 중복)
+ACYDBNjc9iLniNENiU8bmr_ttPgLPNsKZ5wPV3oCg0K1DOOcZaIoEXtWktVCg8GFFIbG9S4  # 2026-12-19 최춘기 명단 대량 등록 자동중복 정리: 윤인영 중복
+ACYDBNg-od7HDHqDJNy5OrPiIV7bSnlhr7pXwHVv38qpt7TPhQ0jyU6RDUDTpYrDVWIW6k8  # 2026-12-19 최춘기 명단 대량 등록 자동중복 정리: 박종훈 중복
+ACYDBNimWH_UzKxlEJ4N0RsjukKHbmVuf-F00pp6gkL7ONu4mJzGCe_3EtZNRDePxAu13rI  # 2026-12-19 최춘기 명단 대량 등록 자동중복 정리: 이은구 중복
+ACYDBNgBc03Ph4bLLLJYYSfZiuE6U1NEVu3836M8CfzXwI2_mhc8oeCGj942jTO9cT9pWA4  # 2026-12-19 최춘기 명단 대량 등록 자동중복 정리: 최지영 중복
+ACYDBNi1kf0KpCOZ0QXTMjCRZtL_dC_Hl8wXshXIjbPCRJQftIioNIM-pp4sAYBrcDFTKNY  # 2026-12-19 최춘기 명단 대량 등록 자동중복 정리: 김석중 중복
+ACYDBNgGXcoUe_T5enGwS6Tf_6-SQwEx-xPnoMrt2ZIgUMdndYRGwO1CtkszPhW5ExyL3PI  # 2026-12-19 최춘기 명단 대량 등록 자동중복 정리: 윤은채 중복
+ACYDBNha596EoD1N8xelX5GDuoVo1TQSTZup4qBke_nsENfSNhEt1i28hwkt6FhI36--5n0  # 2026-12-19 최춘기 명단 대량 등록 자동중복 정리: 최은영 중복
+ACYDBNj1_HOcO7TiyLV_XGQ_c-UJieO-uXmXbcFj4d51YSgdSrUI3EpbVGoG-gXmqPsFGRA  # 2026-12-19 최춘기 명단 대량 등록 자동중복 정리: 김성미 중복
