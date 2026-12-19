@@ -178,24 +178,6 @@
     transition:opacity .18s, transform .18s;z-index:30}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-  /* PC(넓은 화면): 휴대폰 화면처럼 좁은 카드로 가운데 정렬, 글씨도 조금 작게 */
-  @media (min-width:900px){
-    body{font-size:15px;padding-bottom:calc(70px + env(safe-area-inset-bottom))}
-    .wrap{max-width:560px}
-    body > .wrap{padding:0 16px}
-    header{padding:22px 20px}
-    header h1{font-size:20px}
-    header p,.perks li,.lead{font-size:13.5px}
-    section{padding:14px}
-    h2{font-size:15px}
-    footer.bar{padding:10px 16px}
-    .count{font-size:15px}
-    .count b{font-size:22px}
-    button.primary{font-size:15px;min-height:46px;padding:12px 18px}
-    .done{padding:36px 20px 32px}
-    .done h2{font-size:20px}
-    .done p{font-size:14.5px;margin-bottom:16px}
-  }
     .hrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
     .hrow h1{margin:0}
     .invbtn{flex:0 0 auto;background:#FFD400;color:#0F2744;border:0;border-radius:999px;
