@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>닥터펫 명단 입력</title>
+<title>닥터펫 혜택, 아는 선생님께 먼저</title>
 <style>
   :root{
     --navy:#0F2744; --navy-2:#17395f; --teal:#14B8A6; --teal-d:#0E8F83;
@@ -27,8 +27,12 @@
   body > .wrap{padding:0 16px}
   header h1{margin:0;font-size:23px;letter-spacing:-.4px}
   header p{margin:6px 0 0;font-size:14px;color:#9FB3C8}
-  .total{margin-top:14px;display:inline-block;background:#1B3A5C;border:1px solid #2A5580;
-    border-radius:999px;padding:7px 14px;font-size:14px;color:#7FE3D6}
+  .perks{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+  .perks span{background:#1B3A5C;border:1px solid #2F6090;border-radius:999px;
+    padding:7px 12px;font-size:13.5px;color:#7FE3D6;font-weight:600}
+  .perks span b{color:#fff}
+  .lead{margin:14px 0 0;font-size:15px;line-height:1.55;color:#D6E2EE}
+  .lead b{color:#fff}
 
   section{background:var(--card);border:1px solid var(--line);border-radius:18px;
     padding:18px;margin:16px 0}
@@ -137,9 +141,14 @@
 
 <header>
   <div class="wrap">
-    <h1>닥터펫 명단 입력</h1>
-    <p>원장님·수의사 선생님들께 닥터펫 무료 혜택을 안내드려요.<br>아시는 선생님을 적어 주시면 닥터펫이 직접 연락해 안내드립니다.</p>
-    <div class="total" id="totalChip">30초면 끝나요 · 무료</div>
+    <h1>닥터펫 혜택, 아는 선생님께 먼저</h1>
+    <p>동물병원·수의사 선생님께 <b>닥터펫이 직접</b> 먼저 드리는 무료 혜택</p>
+    <div class="perks">
+      <span><b>20가지+</b> 기본 서비스 무료</span>
+      <span><b>AI</b> 전용 비서</span>
+      <span>펫큐어레이 <b>레이저</b> 체험용 기기</span>
+    </div>
+    <p class="lead">아시는 선생님을 적어 주시면, 닥터펫이 직접 연락해 혜택을 안내드려요.</p>
   </div>
 </header>
 
@@ -213,7 +222,7 @@
   <div class="wrap">
     <div class="badge">✓</div>
     <h2>참여 완료!</h2>
-    x
+    <p id="doneMsg">명단이 잘 적혔어요. 이제 동료분들께 링크를 보내 주세요.</p>
 
     <div class="share">
       <b style="font-size:16px">동료 공유 · 초대</b>
