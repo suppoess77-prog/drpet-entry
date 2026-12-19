@@ -669,7 +669,7 @@ function showMyLink(name){
   if (from){
     $("ownerFrom").value = from;   /* ?from=홍길동 → '초대해 주신 분' 자동 입력 */
     const fh = $("fromHint");
-    if (fh){ fh.textContent = from + "님이 보내 주신 링크로 들어오셨어요."; fh.style.display = "block"; }
+    if (fh){ fh.textContent = (from === "닥터펫" ? "닥터펫이" : from + "님이") + " 보내 주신 링크로 들어오셨어요."; fh.style.display = "block"; }
   }
   try{
     const saved = JSON.parse(localStorage.getItem("drpetOwner") || "null");
