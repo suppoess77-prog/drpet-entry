@@ -238,7 +238,7 @@
 
   <section>
     <h2 style="text-align:center;font-size:21px;line-height:1.35;letter-spacing:-.3px;color:#0E7490;font-weight:900">동료 원장님·수의사<br>초대하고 혜택 받기</h2>
-    <p class="hint" style="margin-top:0">함께하실 원장님·수의사 성함을 적어 주세요. 닥터펫이 직접 연락드려요. 몇 분이든 괜찮고, 많이 적을수록 혜택이 커져요.</p>
+    <p class="hint" style="margin-top:0">동료 원장님·수의사 성함을 직접 작성해 주세요. 병원 단체로 함께 참여하시는 걸 추천드려요. 많이 적을수록 혜택이 커지고, 닥터펫이 직접 연락드려요.</p>
     <details id="bulkBox" open>
       <summary>방법 1 · 여러 명 한 번에 적기 — 카톡·메모에서 복사해 붙여넣기</summary>
       <div class="inner">
@@ -257,7 +257,7 @@
     <div class="adds">
       <p class="addsCap">방법 2 · 한 명씩 직접 적기<span>아래 버튼을 누르면 이름·직함·병원명·지역 칸이 하나씩 생겨요</span></p>
       <div class="addsRow">
-        <button class="ghost" id="addBtn" type="button">＋ 한 명 추가</button>
+        <button class="ghost" id="addBtn" type="button">＋ 직접 적기</button>
         <button class="ghost" id="addSameBtn" type="button">＋ 같은 병원에 한 명 더</button>
       </div>
     </div>
@@ -387,7 +387,7 @@ function renderRows(){
     el.className = "row";
     el.dataset.row = String(i);
     el.innerHTML = `
-      <div class="no"><b>동료 원장님·수의사 ${i+1}</b>
+      <div class="no"><b>참여할 동료 ${i+1}</b>
         <button class="del" type="button" data-del="${i}">삭제</button></div>
       <div class="grid2">
         <label class="f"><span>이름</span>
