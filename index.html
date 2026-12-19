@@ -899,7 +899,7 @@ function getCounts(){
     let cached = null;
     try{
       const c = JSON.parse(localStorage.getItem("drpetCounts") || "null");
-      if (c && c.at && (Date.now() - c.at) < 180000) cached = c.data;   /* 3분 캐시 */
+      if (c && c.at && (Date.now() - c.at) < 45000) cached = c.data;   /* 45초 캐시: 새 참여가 빨리 보이게 */
     }catch(e){}
     countsPromise = (cached ? Promise.resolve(cached) : fetch("counts.json?t=" + (Date.now()/60000|0), {cache:"default"})
       .then(r => r.ok ? r.json() : null)
