@@ -952,7 +952,7 @@ async function updateFromCount(fromName){
   const fh = $("fromHint");
   if (!fh || !fromName) return;
   const c = await lookupCount(fromName);
-  const base = fromName.trim() === "닥터펫" ? 174 : 0;
+  const base = fromName.trim() === "닥터펫" ? 209 : 0;
   /* 명단에 적힌 사람도 한 명씩 참여로 센다 (중복 포함) */
   const listed = (c && c.people) ? c.people : 0;
   const rows = (c && c.rows) ? c.rows : ((c && c.n) ? c.n : 0) + listed;
