@@ -273,6 +273,7 @@
 /* 카카오 JavaScript 키 — developers.kakao.com > 내 애플리케이션 > 앱 키 (JavaScript) */
 const KAKAO_JS_KEY = "";
 if (KAKAO_JS_KEY && window.Kakao && !Kakao.isInitialized()) { try{ Kakao.init(KAKAO_JS_KEY); } catch(e){} }
+</script>
 <script>
 /* ---------------------------------------------------------------
    정적 페이지용 제출 설정 (백엔드 없음 → 구글 폼 formResponse로 POST)
@@ -285,7 +286,6 @@ const FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSfcpjVC9JLVlcGbkJJ
 const ENTRY = {
   owner:   "entry.700407072", // 소개자(파트너) 성함 (필수)
   org:     "entry.1943355691", // 제출자 소속 (병원명 또는 단체) (필수)
-  phone:   "entry.1832030294",  // 제출자 휴대전화 (선택)
   from:    "entry.275952956",  // 링크를 보내주신 분 성함 (선택)
   people:  "entry.269342772"  // 소개해 주실 분들 — 한 줄에 한 명 (필수 문단)
 };
