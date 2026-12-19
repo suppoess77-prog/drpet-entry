@@ -1208,10 +1208,8 @@ async function updateFromCount(fromName){
   if (!fh || !fromName) return;
   const c = await lookupCount(fromName);
   const base = fromName.trim() === "닥터펫" ? 209 : 0;
-  /* 명단에 적힌 사람도 한 명씩 참여로 센다 (중복 포함) */
-  const listed = (c && c.people) ? c.people : 0;
-  const rows = (c && c.rows) ? c.rows : ((c && c.n) ? c.n : 0) + listed;
-  const shown = base > 0 ? base + TOTAL_ROWS : rows;
+  /* 개인 초대자는 해당 원장의 실제 집계 인원(c.n)으로 표시 (닥터펫은 base + 전체 줄 수) */
+  const shown = base > 0 ? base + TOTAL_ROWS : (c ? (c.n || 0) : 0);
   if (shown > 0 && fh.dataset.base){
     $("fromLabel").innerHTML = fh.dataset.base + '<span style="display:block;font-size:14px;font-weight:700;color:#0E7490;opacity:.85;margin-top:4px">지금까지 ' + shown + '명 참여</span>';
   }
