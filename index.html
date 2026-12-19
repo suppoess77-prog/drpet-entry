@@ -4,9 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
 <title>닥터펫 사전 혜택</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="닥터펫">
@@ -329,11 +326,14 @@
 
 <div class="toast" id="toast" role="alert" aria-live="polite"></div>
 
-<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js"></script>
+<script async src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js"></script>
 <script>
 /* 카카오 JavaScript 키 — developers.kakao.com > 내 애플리케이션 > 앱 키 (JavaScript) */
 const KAKAO_JS_KEY = "ecd93871b110d0894da4298e4e1e5f3a";
-if (KAKAO_JS_KEY && window.Kakao && !Kakao.isInitialized()) { try{ Kakao.init(KAKAO_JS_KEY); } catch(e){} }
+function initKakao(){
+  if (KAKAO_JS_KEY && window.Kakao && !Kakao.isInitialized()) { try{ Kakao.init(KAKAO_JS_KEY); } catch(e){} }
+}
+document.addEventListener("DOMContentLoaded", initKakao);
 </script>
 <script>
 /* ---------------------------------------------------------------
@@ -724,6 +724,7 @@ async function shareToKakao(text, btn, hint){
       return true;
     }catch(e){ if (e && e.name === "AbortError") return true; }
   }
+  initKakao();
   if (isMobile && KAKAO_JS_KEY && window.Kakao && Kakao.isInitialized() && Kakao.Share){   /* PC는 카톡 로그인 창이 떠서 제외 */
     try{
       const myLink = { mobileWebUrl: DIRECT_BASE + "?from=" + encodeURIComponent(myName() || ""),
@@ -875,8 +876,14 @@ async function sha256Hex(str){
 }
 function getCounts(){
   if (!countsPromise){
-    countsPromise = fetch("counts.json?t=" + Date.now(), {cache:"no-store"})
+    let cached = null;
+    try{
+      const c = JSON.parse(localStorage.getItem("drpetCounts") || "null");
+      if (c && c.at && (Date.now() - c.at) < 180000) cached = c.data;   /* 3분 캐시 */
+    }catch(e){}
+    countsPromise = (cached ? Promise.resolve(cached) : fetch("counts.json?t=" + (Date.now()/60000|0), {cache:"default"})
       .then(r => r.ok ? r.json() : null)
+      .then(d => { try{ if (d) localStorage.setItem("drpetCounts", JSON.stringify({at:Date.now(), data:d})); }catch(e){} return d; }))
       .then(d => {
         if (d && typeof d.total === "number") TOTAL_N = d.total;  /* 폼으로 참여한 서로 다른 제출자 수 */
         else if (d && d.counts){ let s = 0; for (const k in d.counts) s += (d.counts[k].n || 0); TOTAL_N = s; }
