@@ -947,23 +947,23 @@ function showMyLink(name){
   /* ?phone= 없이 ?name=만 있으면 여기 등록된 번호로 자동 입력 (지명 원장님 전용) */
   const PHONEBOOK = {"최춘기":"01092235276"};
   if (!pp && pn && PHONEBOOK[pn] && $("ownerPhone") && !$("ownerPhone").value) $("ownerPhone").value = PHONEBOOK[pn];
-  if (!from){
-    try{
-      const saved = JSON.parse(localStorage.getItem("drpetOwner") || "null");
-      if (saved && saved.name){
-        if (!$("ownerName").value) $("ownerName").value = saved.name;
-        if (!$("ownerOrg").value && saved.org) $("ownerOrg").value = saved.org;
-        if (saved.phone && $("ownerPhone") && !$("ownerPhone").value) $("ownerPhone").value = saved.phone;
-        if (saved.role){
-          state.ownerRole = saved.role;
-          document.querySelectorAll("#ownerRoleSeg button").forEach(b=>{
-            b.setAttribute("aria-pressed", b.dataset.ownerRole === saved.role ? "true" : "false");
-          });
-        }
-        showMyLink(saved.name);
+  /* 초대 링크(?from=)로 다시 들어와도 이 기기에 저장된 내 정보는 그대로 불러온다
+     → 내 이름으로 초대하기·내 링크 참여 수가 계속 이어지게 */
+  try{
+    const saved = JSON.parse(localStorage.getItem("drpetOwner") || "null");
+    if (saved && saved.name){
+      if (!$("ownerName").value) $("ownerName").value = saved.name;
+      if (!$("ownerOrg").value && saved.org) $("ownerOrg").value = saved.org;
+      if (saved.phone && $("ownerPhone") && !$("ownerPhone").value) $("ownerPhone").value = saved.phone;
+      if (saved.role){
+        state.ownerRole = saved.role;
+        document.querySelectorAll("#ownerRoleSeg button").forEach(b=>{
+          b.setAttribute("aria-pressed", b.dataset.ownerRole === saved.role ? "true" : "false");
+        });
       }
-    }catch(e){}
-  }
+      showMyLink(saved.name);
+    }
+  }catch(e){}
   /* 성함만 적어도 바로 내 초대 링크 + 카톡 공유 버튼이 뜨게 (소개 명단 없이 공유만 하는 길) */
   const onName = ()=>{ const v = myName(); if (v) showMyLink(v); updateMyCount(); inviteLabel(); };
   function inviteLabel(){
