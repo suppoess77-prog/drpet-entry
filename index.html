@@ -522,7 +522,17 @@ document.addEventListener("click", (e)=>{
   }
 });
 
+function rowFilled(r){ return !!(r.name || r.phone || r.hospital); }
+/* 중간에 남은 빈 칸을 걷어내 번호가 사람 순서와 맞게 한다 */
+function compactRows(){
+  let lastFilled = -1;
+  state.rows.forEach((r,i)=>{ if (rowFilled(r)) lastFilled = i; });
+  if (lastFilled >= 0){
+    state.rows = state.rows.filter((r,i)=> i >= lastFilled || rowFilled(r));
+  }
+}
 function addRow(seed){
+  compactRows();
   state.rows.push(blankRow(seed));
   renderRows();
   const inputs = $("rows").querySelectorAll('input[data-k="name"]');
@@ -580,8 +590,13 @@ $("parseBtn").onclick = ()=>{
   const lines = $("bulk").value.split(/\n+/);
   const parsed = lines.map(parseLine).filter(Boolean);
   if (!parsed.length){ return; }
-  if (state.rows.length === 1 && !state.rows[0].name && !state.rows[0].phone) state.rows = [];
-  parsed.forEach(p=> state.rows.push(blankRow(p)));
+  compactRows();
+  /* 빈 칸부터 채우고, 남으면 새 칸에 붙인다 (1번부터 차례로) */
+  let pi = 0;
+  state.rows.forEach((r,idx)=>{
+    if (pi < parsed.length && !rowFilled(r)){ state.rows[idx] = blankRow(parsed[pi++]); }
+  });
+  while (pi < parsed.length){ state.rows.push(blankRow(parsed[pi++])); }
   $("bulk").value = "";
   renderRows();
 };
