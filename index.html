@@ -161,7 +161,14 @@
       padding:14px;text-align:center}
     .mycnt .n{font-size:15px;font-weight:700;color:var(--teal-d)}
     .mycnt .n b{font-size:30px;font-weight:800;color:var(--navy);vertical-align:-2px;margin:0 2px}
-    .mycnt .sub{font-size:13.5px;color:var(--mute);margin:4px 0 0}
+    .mycnt .benefit{margin-top:2px;font-size:15px;font-weight:800;color:#B91C1C}
+    .mycnt .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+    .mycnt .tier{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 4px}
+    .mycnt .tier .tl{font-size:12px;font-weight:700;color:var(--teal-d)}
+    .mycnt .tier .tv{font-size:13.5px;font-weight:700;color:var(--navy)}
+    .mycnt .tier .tv b{font-size:19px;font-weight:800}
+    .mycnt .tier .td{font-size:11.5px;color:var(--mute);line-height:1.3;margin-top:2px}
+    .mycnt .sub{font-size:13.5px;color:var(--mute);margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -178,7 +185,7 @@
       <li>참여만 하면 <b>기본 서비스 20가지 이상 무료</b></li>
       <li><b>동물병원 홈페이지</b>·병원 운영 기능 무료, <b>AI 전용 비서</b></li>
       <li>펫큐어레이 <b>레이저 치료기</b> 체험용 1병원 1대 무상 제공 (반납 없음)</li>
-      <li><b>선생님을 초대하실수록 혜택이 커져요</b> — 추천 1차·2차·3차까지 혜택이 쌓입니다</li>
+      <li><b>선생님을 초대하실수록 혜택이 커져요</b> — 추천 1차·2차·3차까지 혜택이 쌓이고, 기업 협찬·제품 샘플·데모 체험 우선순위도 커져요 (비용 없이)</li>
     </ul>
     <p class="lead">함께할 선생님을 적어 주시면, 닥터펫이 직접 연락해 안내드려요.</p>
   </div>
@@ -215,11 +222,18 @@
     <h2>내 초대 링크</h2>
     <div class="mycnt" id="myCnt" hidden>
       <div class="n">내 링크로 참여한 분 <b id="myCntN">0</b>명</div>
+      <div class="benefit" id="myCntBenefit"></div>
+      <div class="tiers">
+        <div class="tier"><div class="tl">1차</div><div class="tv"><b id="myT1">0</b>명</div><div class="td">내가 초대한 분</div></div>
+        <div class="tier"><div class="tl">2차</div><div class="tv"><b id="myT2">0</b>명</div><div class="td">그분이 초대한 분</div></div>
+        <div class="tier"><div class="tl">3차</div><div class="tv"><b id="myT3">0</b>명</div><div class="td">또 그분이 초대한 분</div></div>
+      </div>
       <p class="sub" id="myCntSub"></p>
     </div>
     <div style="margin:0 0 10px;padding:10px 12px;background:#FEF2F2;border-radius:10px;color:#DC2626;line-height:1.5">
       <div style="font-weight:800;font-size:16px;margin-bottom:2px">초대하실수록 혜택이 쌓여요</div>
       <div style="font-weight:700;font-size:14px">1차 내가 초대한 분<br>2차 그분이 초대한 분<br>3차 또 그분이 초대한 분</div>
+      <div style="font-weight:700;font-size:13.5px;margin-top:6px;color:#B91C1C">많이 초대하실수록 기업 협찬·제품 샘플·데모 체험 우선순위 혜택이 커져요 (비용 없이)</div>
     </div>
     <p class="hint" style="margin-top:0">아래 버튼을 누르면 초대 문구가 복사되면서 카톡·문자 공유창이 떠요. 받으신 분은 ‘초대해 주신 분’ 칸에 내 이름이 자동으로 채워져요.</p>
     <div class="share" style="border:0;padding:0;margin:10px 0 12px">
@@ -319,7 +333,7 @@ const ENTRY = {
 };
 
 /* 공유 문구: 혜택 한 줄 + 링크만 (장터 링크 없음) */
-const SHARE_PERKS = "병원에 필요한 건 다 챙겼습니다 — 닥터펫 사전 혜택\n\n✔ 동물병원·수의사는 돈 안 냅니다 — 가입비·이용료·수수료 0원, 서비스 20가지 이상 평생 무료\n✔ 동물병원 홈페이지·병원 운영 기능, AI 전용 비서까지 전부 무료\n✔ 펫큐어레이 레이저 치료기 체험용 1병원 1대 무상 제공 (반납 없음)\n✔ 선생님을 초대하실수록 혜택이 커져요 (추천 1·2·3차까지)\n\n아시는 선생님을 적어 주시면 닥터펫이 직접 연락해 안내드려요.\n아래 링크에서 30초면 끝나요!";
+const SHARE_PERKS = "병원에 필요한 건 다 챙겼습니다 — 닥터펫 사전 혜택\n\n✔ 동물병원·수의사는 돈 안 냅니다 — 가입비·이용료·수수료 0원, 서비스 20가지 이상 평생 무료\n✔ 동물병원 홈페이지·병원 운영 기능, AI 전용 비서까지 전부 무료\n✔ 펫큐어레이 레이저 치료기 체험용 1병원 1대 무상 제공 (반납 없음)\n✔ 선생님을 초대하실수록 혜택이 커져요 (추천 1·2·3차 + 기업 협찬·제품 샘플·데모 체험 우선순위, 비용 없이)\n\n아시는 선생님을 적어 주시면 닥터펫이 직접 연락해 안내드려요.\n아래 링크에서 30초면 끝나요!";
 function shareText(name, org){
   const nm = (name || "").trim();
   const og = (org || "").trim();
@@ -808,7 +822,9 @@ async function lookupCount(name){
   if (!data || !data.counts) return null;
   try{
     const c = data.counts[await sha256Hex(nm)];
-    return c ? {n: c.n || 0, people: c.people || 0} : {n: 0, people: 0};
+    return c
+      ? {n: c.n || 0, people: c.people || 0, t1: c.t1 || 0, t2: c.t2 || 0, t3: c.t3 || 0}
+      : {n: 0, people: 0, t1: 0, t2: 0, t3: 0};
   }catch(e){ return null; }
 }
 let countSeq = 0;
@@ -822,8 +838,14 @@ async function updateMyCount(){
   if (seq !== countSeq) return;
   if (!c){ box.hidden = true; return; }
   $("myCntN").textContent = c.n;
+  $("myT1").textContent = c.t1 || 0;
+  $("myT2").textContent = c.t2 || 0;
+  $("myT3").textContent = c.t3 || 0;
+  $("myCntBenefit").textContent = c.n > 0
+    ? ("초대 혜택 " + c.n + "개가 쌓였어요")
+    : "아직 쌓인 초대 혜택이 없어요";
   $("myCntSub").textContent = c.n > 0
-    ? ("소개 명단에 적힌 분 " + c.people + "명")
+    ? ("소개 명단에 적힌 분 " + (c.people || 0) + "명")
     : "아직 내 링크로 참여한 분이 없어요. 아래 버튼으로 링크를 보내 보세요.";
   box.hidden = false;
 }

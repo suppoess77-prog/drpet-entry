@@ -7,7 +7,10 @@
 
 출력 counts.json
   {"updated": "2026-12-19T14:20:00+09:00",
-   "counts": {"<sha256(정규화한 초대자 성함)>": {"n": 제출자 수, "people": 명단 인원}}}
+   "counts": {"<sha256(정규화한 초대자 성함)>": {
+       "n": 제출자 수(1·2·3차 합), "people": 명단 인원,
+       "t1": 1차 제출자 수, "t2": 2차, "t3": 3차,
+       "p1": 1차 명단 인원, "p2": 2차, "p3": 3차}}}
 
 원칙
   - 공개 파일에는 집계 수치와 이름의 SHA-256 해시만 넣는다.
@@ -129,8 +132,16 @@ def _answer(resp, qid):
 
 
 def aggregate(responses, ids):
-    submitters = {}  # 초대자 -> set(제출자)
-    people = {}      # 초대자 -> set((제출자, 명단 줄))
+    """초대자별로 1·2·3차 추천 계보를 따라가며 제출자 수와 명단 인원을 센다.
+
+    연담: 응답의 "링크를 보내주신 분"(from) → 제출자(owner).
+      t1 = 내 링크로 직접 들어온 제출자
+      t2 = 그 t1 사람의 링크로 들어온 제출자
+      t3 = 그 t2 사람의 링크로 들어온 제출자
+    n = t1+t2+t3 (서로 다른 제출자), people = p1+p2+p3 (소개 명단 줄 수).
+    """
+    edges = {}          # 초대자 -> set(제출자)
+    lines_by = {}       # 초대자 -> set((제출자, 명단 줄))
     kept = 0
     for r in responses:
         owner = _answer(r, ids["owner"]).strip()
@@ -147,17 +158,31 @@ def aggregate(responses, ids):
         if not fn or not on:
             continue
         kept += 1
-        submitters.setdefault(fn, set()).add(on)
+        edges.setdefault(fn, set()).add(on)
 
         line = " ".join(ppl.split())
         if line and line.replace(" ", "") != SELF_ONLY:
-            people.setdefault(fn, set()).add((on, line))
+            lines_by.setdefault(fn, set()).add((on, line))
 
     counts = {}
-    for fn in sorted(set(submitters) | set(people)):
-        counts[name_hash(fn)] = {
-            "n": len(submitters.get(fn, ())),
-            "people": len(people.get(fn, ())),
+    for root in sorted(set(edges) | set(lines_by)):
+        t1 = set(edges.get(root, ())) - {root}
+        t2 = set()
+        for a in t1:
+            t2 |= edges.get(a, set())
+        t2 -= ({root} | t1)
+        t3 = set()
+        for a in t2:
+            t3 |= edges.get(a, set())
+        t3 -= ({root} | t1 | t2)
+        p1 = len(lines_by.get(root, ()))
+        p2 = sum(len(lines_by.get(a, ())) for a in t1)
+        p3 = sum(len(lines_by.get(a, ())) for a in t2)
+        counts[name_hash(root)] = {
+            "n": len(t1) + len(t2) + len(t3),
+            "people": p1 + p2 + p3,
+            "t1": len(t1), "t2": len(t2), "t3": len(t3),
+            "p1": p1, "p2": p2, "p3": p3,
         }
     return counts, kept
 
