@@ -324,7 +324,7 @@ function renderRows(){
       <label class="f"><span>이름</span>
         <input type="text" data-i="${i}" data-k="name" value="${esc(r.name)}" placeholder="홍길동" autocomplete="off"></label>
       <div class="seg" role="group">
-        ${["원장","수의사","기타"].map(v=>`<button type="button" data-i="${i}" data-role="${v}" aria-pressed="${r.role===v}">${v}</button>`).join("")}
+        ${["원장","수의사"].map(v=>`<button type="button" data-i="${i}" data-role="${v}" aria-pressed="${r.role===v}">${v}</button>`).join("")}
       </div>
       <div class="grid2">
         <label class="f"><span>병원명·소속</span>
@@ -434,7 +434,7 @@ $("addSameBtn").onclick = ()=>{
 
 const ROLE_WORDS = { "원장":"원장", "대표원장":"원장", "병원장":"원장",
   "봉직":"수의사", "봉직수의사":"수의사", "수의사":"수의사",
-  "선생님":"수의사", "실장":"기타" };
+  "선생님":"수의사" };
 
 function parseLine(line){
   const raw = line.trim();
