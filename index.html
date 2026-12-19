@@ -154,8 +154,9 @@
     <label class="f"><span>소속 (병원명 또는 단체) *</span>
       <input type="text" id="ownerOrg" placeholder="예) 행복동물병원">
     </label>
-    <label class="f" style="margin-bottom:0"><span>나에게 링크를 보내준 분 (있을 경우)</span>
+    <label class="f" style="margin-bottom:0"><span>초대해 주신 분 (선택)</span>
       <input type="text" id="ownerFrom" placeholder="예) 이성호 대표">
+      <p class="hint" id="fromHint" style="display:none;color:var(--teal-d);font-weight:600"></p>
     </label>
   </section>
 
@@ -210,7 +211,7 @@
 
     <div class="share">
       <b style="font-size:16px">동료 공유 · 초대</b>
-      <p class="hint">이 링크를 받은 분은 ‘나에게 링크를 보내준 분’에 내 이름이 자동으로 채워져요.</p>
+      <p class="hint">이 링크를 받은 분은 ‘초대해 주신 분’ 칸에 내 이름이 자동으로 채워져요.</p>
       <div class="url" id="shareUrl"></div>
       <button class="primary" id="shareBtn" type="button" style="width:100%;margin-top:12px">카톡으로 공유하기</button>
       <button class="ghost" id="copyBtn" type="button" style="width:100%;margin-top:8px;font-size:13px;opacity:.8">공유 창이 안 뜨면 문구 복사</button>
@@ -612,7 +613,11 @@ $("pickBtn").onclick = ()=> pickContacts($("pickHint"));
 (function init(){
   const q = new URLSearchParams(location.search);
   const from = (q.get("from") || "").trim();
-  if (from) $("ownerFrom").value = from;   /* ?from=홍길동 → '나에게 링크를 보내준 분' 자동 입력 */
+  if (from){
+    $("ownerFrom").value = from;   /* ?from=홍길동 → '초대해 주신 분' 자동 입력 */
+    const fh = $("fromHint");
+    if (fh){ fh.textContent = from + "님이 보내 주신 링크로 들어오셨어요."; fh.style.display = "block"; }
+  }
   state.rows = [blankRow()];
   renderRows();
 })();
