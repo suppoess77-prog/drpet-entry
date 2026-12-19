@@ -7,6 +7,7 @@
 
 출력 counts.json
   {"updated": "2026-12-19T14:20:00+09:00",
+   "total": 폼으로 참여한 서로 다른 제출자 수(전체 고유, 초대자 무관),
    "counts": {"<sha256(정규화한 초대자 성함)>": {
        "n": 제출자 수(1·2·3차 합), "people": 명단 인원,
        "t1": 1차 제출자 수, "t2": 2차, "t3": 3차,
@@ -142,6 +143,7 @@ def aggregate(responses, ids):
     """
     edges = {}          # 초대자 -> set(제출자)
     lines_by = {}       # 초대자 -> set((제출자, 명단 줄))
+    all_submitters = set()  # 폼으로 참여한 서로 다른 제출자 (초대자 무관, 전체 고유 수)
     kept = 0
     for r in responses:
         owner = _answer(r, ids["owner"]).strip()
@@ -155,6 +157,8 @@ def aggregate(responses, ids):
 
         fn = normalize_name(frm)
         on = normalize_name(owner)
+        if on:
+            all_submitters.add(on)
         if not fn or not on:
             continue
         kept += 1
@@ -184,7 +188,7 @@ def aggregate(responses, ids):
             "t1": len(t1), "t2": len(t2), "t3": len(t3),
             "p1": p1, "p2": p2, "p3": p3,
         }
-    return counts, kept
+    return counts, kept, len(all_submitters)
 
 
 def response_sig(responses):
@@ -211,7 +215,7 @@ def main():
         else:
             responses = fetch_responses()
             ids = resolve_questions()
-        counts, kept = aggregate(responses, ids)
+        counts, kept, total = aggregate(responses, ids)
     except Exception as e:
         print("집계 실패: %r" % (e,), file=sys.stderr)
         return 1
@@ -222,11 +226,11 @@ def main():
         try:
             with open(args.out, encoding="utf-8") as f:
                 prev = json.load(f)
-            if prev.get("counts") == counts and prev.get("updated"):
+            if prev.get("counts") == counts and prev.get("total") == total and prev.get("updated"):
                 now = prev["updated"]
         except Exception:
             pass
-    out = {"updated": now, "counts": counts}
+    out = {"updated": now, "total": total, "counts": counts}
     tmp = args.out + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
@@ -243,7 +247,7 @@ def main():
 
     print(json.dumps({
         "ok": True, "responses": len(responses), "kept": kept,
-        "inviters": len(counts), "sig": sig, "updated": now,
+        "total": total, "inviters": len(counts), "sig": sig, "updated": now,
     }, ensure_ascii=False))
     return 0
 
