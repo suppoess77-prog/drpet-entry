@@ -677,7 +677,7 @@ function fallbackCopy(text){
 
 /* 카카오톡 공유: 문구를 먼저 복사해 두고, 카톡 공유창(또는 기기 공유창)을 띄운다. 둘 다 안 되면 문자 버튼을 띄운다 */
 async function shareToKakao(text, btn, hint){
-  const copyP = copyText(text); /* 복사는 바로 시작해 두고, 공유창은 기다리지 않고 연다(사용자 동작 권한 유지) */
+  /* 공유창을 먼저 띄운다: 카톡 안 브라우저에서는 복사부터 하면 공유창이 안 뜬다(원래 되던 순서) */
   if (KAKAO_JS_KEY && window.Kakao && Kakao.isInitialized() && Kakao.Share){
     try{
       Kakao.Share.sendDefault({
@@ -694,11 +694,12 @@ async function shareToKakao(text, btn, hint){
   if (navigator.share){
     try{
       await navigator.share({ title: "닥터펫 사전 혜택", text: text });
-      if (hint) hint.textContent = "공유 창을 열었어요. 문구도 복사돼 있어요.";
+      copyText(text);
+      if (hint) hint.textContent = "공유 창을 열었어요.";
       return true;
     }catch(e){ if (e && e.name === "AbortError") return true; }
   }
-  const copied = await copyP;
+  const copied = await copyText(text);
   showSmsFallback(text);
   if (hint) hint.textContent = "이 화면에서는 공유 창이 안 열려요. 문구는 복사돼 있으니 카톡에 붙여넣거나, 아래 문자 버튼으로 보내 주세요.";
   if (btn && copied){ const o=btn.textContent; btn.textContent="문구 복사됨"; setTimeout(()=>{btn.textContent=o;},1800); }
