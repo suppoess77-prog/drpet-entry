@@ -980,6 +980,10 @@ function updateOrgLabel(){
   const b1 = document.getElementById("myShareBtn"), b2 = document.getElementById("shareBtn");
   if (b1) b1.textContent = "초대 문구 복사하기";
   if (b2) b2.textContent = "초대 문구 복사하기";
+  /* PC는 복사 버튼 하나면 되니 중복 버튼은 숨긴다 */
+  const c1 = document.getElementById("myCopyBtn"), c2 = document.getElementById("copyBtn");
+  if (c1) c1.style.display = "none";
+  if (c2) c2.style.display = "none";
 })();
 (function(){
   const seg = document.getElementById("ownerRoleSeg");
