@@ -78,6 +78,20 @@
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .grid2 input{padding:11px 12px;font-size:16px}
   @media (max-width:330px){.grid2{grid-template-columns:1fr}}
+  /* PC: 폭을 좁게 잡고 글자를 줄여 휴대폰 화면처럼 보이게 */
+  @media (min-width:900px){
+    body{font-size:15px;background:#E7EFEE}
+    .wrap{max-width:560px}
+    header{padding:22px 24px 20px}
+    header h1{font-size:20px}
+    header p{font-size:13px}
+    .perks li{font-size:13px}
+    .lead{font-size:13.5px}
+    section{padding:14px}
+    h2{font-size:15px}
+    label.f > span{font-size:13px}
+    input[type=text],input[type=tel],textarea,select{font-size:15.5px}
+  }
 
   .row label.f{margin-bottom:9px}
   .row label.f > span{margin-bottom:4px;font-size:13px}
