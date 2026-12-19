@@ -346,7 +346,7 @@ let TOTAL_N = 0; /* 지금까지 참여한 분 수 (counts.json의 total: 폼으
 function shareText(name, org){
   const nm = (name || "").trim();
   const og = (org || "").trim();
-  const who = nm ? (nm + (og ? " (" + og + ")" : "") + " 님이 보내셨어요.\n\n") : "";
+  const who = nm ? (nm + (og ? " (" + og + ")" : "") + "님이 보내셨어요.\n\n") : "";
   const tot = (TOTAL_N > 0) ? ("지금까지 " + TOTAL_N + "명이 참여했어요.\n") : "";
   return who + SHARE_PERKS.replace("아시는 원장님·수의사를 적어 주시면", tot + "아시는 원장님·수의사를 적어 주시면");
 }
@@ -947,7 +947,7 @@ function updateOrgLabel(){
       $("fromSec").style.textAlign = "center";
       $("fromBox").style.cssText = "display:inline-block;padding:8px 20px;background:#ECFEFF;border-radius:999px;border:1px solid #A5F3FC";
       $("fromLabel").style.cssText = "display:block;text-align:center;font-size:21px;letter-spacing:-.3px;color:#0E7490;font-weight:900";
-      $("fromLabel").textContent = "초대해 주신 분: " + from + " 님 ❤️";
+      $("fromLabel").textContent = "초대해 주신 분: " + from + "님 ❤️";
       fh.dataset.base = $("fromLabel").textContent;
       fh.style.display = "none";
       updateFromCount(from);
@@ -984,7 +984,7 @@ function updateOrgLabel(){
   function inviteLabel(){
     const n = myName();
     const b = $("topInviteBtn");
-    if (b) b.textContent = n ? n + " 님 초대하기" : "초대하기";
+    if (b) b.textContent = n ? n + "님 초대하기" : "초대하기";
   }
   if ($("ownerPhone")) $("ownerPhone").addEventListener("input", (e)=>{
     const v = e.target.value.replace(/\D/g, "").slice(0, 11);
