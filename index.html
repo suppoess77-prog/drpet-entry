@@ -953,7 +953,12 @@ function showMyLink(name){
     }catch(e){}
   }
   /* 성함만 적어도 바로 내 초대 링크 + 카톡 공유 버튼이 뜨게 (소개 명단 없이 공유만 하는 길) */
-  const onName = ()=>{ const v = myName(); if (v) showMyLink(v); updateMyCount(); };
+  const onName = ()=>{ const v = myName(); if (v) showMyLink(v); updateMyCount(); inviteLabel(); };
+  function inviteLabel(){
+    const n = myName();
+    const b = $("topInviteBtn");
+    if (b) b.textContent = n ? n + " 님 초대하기" : "초대하기";
+  }
   $("ownerName").addEventListener("input", onName);
   $("ownerOrg").addEventListener("input", onName);
   onName();
