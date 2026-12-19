@@ -513,6 +513,13 @@ $("submitBtn").onclick = async ()=>{
   if (!owner.org){ toast("소속(병원명 또는 단체)을 적어 주세요."); $("ownerOrg").focus(); return; }
   const rows = state.rows.filter(r => (r.name || r.phone));
   if (!rows.length){ toast("소개할 분을 한 명 이상 적어 주세요."); return; }
+  const noHosp = rows.find(r => r.role === "원장" && !(r.hospital || "").trim());
+  if (noHosp){
+    toast("원장님은 병원명을 꼭 적어 주세요.");
+    const el = document.querySelector(`input[data-k="hospital"][data-i="${state.rows.indexOf(noHosp)}"]`);
+    if (el) el.focus();
+    return;
+  }
 
   $("submitBtn").disabled = true;
   $("submitBtn").textContent = "보내는 중…";
