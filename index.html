@@ -687,13 +687,21 @@ function fallbackCopy(text){
 }
 
 /* 카카오톡 공유: 문구를 먼저 복사해 두고, 카톡 공유창(또는 기기 공유창)을 띄운다. 둘 다 안 되면 문자 버튼을 띄운다 */
+/* 안내 문구는 몇 초만 띄웠다 사라지게 */
+function fadeHint(el, ms){
+  if (!el) return;
+  const msg = el.textContent;
+  clearTimeout(el._fade);
+  el._fade = setTimeout(()=>{ if (el.textContent === msg) el.textContent = ""; }, ms || 6000);
+}
+
 async function shareToKakao(text, btn, hint){
   /* 공유창을 먼저 띄운다: 카톡 안 브라우저에서는 복사부터 하면 공유창이 안 뜬다(원래 되던 순서) */
   if (navigator.share){
     try{
       await navigator.share({ title: "닥터펫 사전 혜택", text: text });
       copyText(text);
-      if (hint) hint.textContent = "보냈어요. 초대 링크도 복사되었습니다 — 문자로 보내실 때 붙여넣으세요.";
+      if (hint){ hint.textContent = "보냈어요. 초대 링크도 복사되었습니다 — 문자로 보내실 때 붙여넣으세요."; fadeHint(hint); }
       return true;
     }catch(e){ if (e && e.name === "AbortError") return true; }
   }
@@ -709,7 +717,7 @@ async function shareToKakao(text, btn, hint){
         buttonTitle: "30초 사전 참여하기"
       });
       copyText(text);   /* 카톡으로 보내고 문자로도 보낼 수 있게 문구·링크를 남겨 둔다 */
-      if (hint) hint.textContent = "카톡으로 보냈어요. 초대 링크도 복사되었습니다 — 문자로 보내실 때 붙여넣으세요.";
+      if (hint){ hint.textContent = "카톡으로 보냈어요. 초대 링크도 복사되었습니다 — 문자로 보내실 때 붙여넣으세요."; fadeHint(hint); }
       return true;
     }catch(e){}
   }
