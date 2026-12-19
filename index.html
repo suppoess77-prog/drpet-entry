@@ -805,7 +805,7 @@ async function copyInvite(btn, hint){
 })();
 
 $("shareBtn").onclick = async ()=>{
-  await shareToKakao(shareText(myName(), myOrg()) + "\n" + $("shareUrl").textContent, $("shareBtn"), $("doneHint"));
+  await shareToKakao(inviteMessage(), $("shareBtn"), $("doneHint"));
 };
 $("copyBtn").onclick  = async ()=>{ await copyInvite($("copyBtn"), $("doneHint")); };
 
