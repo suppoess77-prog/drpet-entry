@@ -376,6 +376,9 @@ function blankRow(seed){
   return Object.assign({name:"", role:"원장", hospital:"", area:"", phone:"", license:""}, seed||{});
 }
 
+const KOR_NUM = ["","한","두","세","네","다섯","여섯","일곱","여덟","아홉","열","열한","열두","열세","열네","열다섯","열여섯","열일곱","열여덟","열아홉","스무"];
+function korNum(n){ return KOR_NUM[n] || String(n); }
+
 function renderRows(){
   const box = $("rows");
   box.innerHTML = "";
@@ -384,7 +387,7 @@ function renderRows(){
     el.className = "row";
     el.dataset.row = String(i);
     el.innerHTML = `
-      <div class="no"><b>초대할 동료 원장님·수의사 ${i+1}</b>
+      <div class="no"><b>초대할 동료 원장님·수의사 ${korNum(i+1)} 분</b>
         <button class="del" type="button" data-del="${i}">삭제</button></div>
       <div class="grid2">
         <label class="f"><span>이름</span>
