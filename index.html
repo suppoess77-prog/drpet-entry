@@ -327,7 +327,7 @@ function renderRows(){
         ${["원장","수의사"].map(v=>`<button type="button" data-i="${i}" data-role="${v}" aria-pressed="${r.role===v}">${v}</button>`).join("")}
       </div>
       <div class="grid2">
-        <label class="f"><span>병원명·소속</span>
+        <label class="f"><span>병원명·소속 (수의사는 비워도 됨)</span>
           <input type="text" data-i="${i}" data-k="hospital" value="${esc(r.hospital)}" placeholder="사랑동물병원"></label>
         <label class="f"><span>지역 (선택)</span>
           <input type="text" data-i="${i}" data-k="area" value="${esc(r.area)}" placeholder="경기 광명"></label>
