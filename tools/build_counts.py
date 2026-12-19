@@ -50,6 +50,11 @@ TITLE_RULES = (
     ("phone", ("휴대전화",)),
 )
 
+# 테스트로 잘못 들어온 응답은 집계에서 뺀다 (폼 응답 자체는 남아 있음).
+EXCLUDE_RESPONSE_IDS = {
+    "ACYDBNgXLfKyDTraz42zIRaPrSUoJT1QM8-SWSnukA4UW9_LSTEfXVWnmJfY-xdTrO_RQeI",  # 2026-12-19 15:08 최충기(테스트)
+}
+
 SELF_ONLY = "직접소개없이참여"  # 폼에 들어가는 '소개 없이 본인만 참여' 표시 (공백 제거 후 비교)
 TEST_WORDS = ("테스트", "test", "dummy", "확인용")
 
@@ -146,6 +151,8 @@ def aggregate(responses, ids):
     all_submitters = set()  # 폼으로 참여한 서로 다른 제출자 (초대자 무관, 전체 고유 수)
     kept = 0
     for r in responses:
+        if str(r.get("responseId") or "") in EXCLUDE_RESPONSE_IDS:
+            continue
         owner = _answer(r, ids["owner"]).strip()
         org = _answer(r, ids["org"]).strip()
         frm = _answer(r, ids["from"]).strip()
@@ -215,6 +222,12 @@ def main():
         else:
             responses = fetch_responses()
             ids = resolve_questions()
+            # 테스트로 잘못 들어간 응답은 tools/excluded_responses.txt의 응답 ID로 뺀다.
+            exfile = os.path.join(os.path.dirname(os.path.abspath(__file__)), "excluded_responses.txt")
+            if os.path.exists(exfile):
+                with open(exfile, encoding="utf-8") as f:
+                    excl = {ln.strip() for ln in f if ln.strip() and not ln.startswith("#")}
+                responses = [r for r in responses if str(r.get("responseId") or "") not in excl]
         counts, kept, total = aggregate(responses, ids)
     except Exception as e:
         print("집계 실패: %r" % (e,), file=sys.stderr)
