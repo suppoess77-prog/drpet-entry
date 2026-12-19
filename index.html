@@ -189,6 +189,16 @@
     <label class="f"><span>소속 (병원명 또는 단체) *</span>
       <input type="text" id="ownerOrg" placeholder="예) 사랑동물병원">
     </label>
+    <div class="f" style="margin-bottom:8px"><span>내 직함 (선택)</span>
+      <div class="seg" role="group" id="ownerRoleSeg" aria-label="내 직함">
+        <button type="button" data-owner-role="원장" aria-pressed="false">원장</button>
+        <button type="button" data-owner-role="수의사" aria-pressed="false">수의사</button>
+        <button type="button" data-owner-role="직원" aria-pressed="false">동물병원 직원</button>
+      </div>
+    </div>
+    <label class="f"><span>내 휴대전화 (선택)</span>
+      <input type="tel" inputmode="numeric" id="ownerPhone" placeholder="010-1234-5678" autocomplete="off">
+    </label>
     <label class="f" style="margin-bottom:0"><span>초대해 주신 분 (선택)</span>
       <input type="text" id="ownerFrom" placeholder="링크로 들어오면 자동으로 채워져요">
       <p class="hint" id="fromHint" style="display:none;color:var(--teal-d);font-weight:600"></p>
@@ -287,6 +297,8 @@ const ENTRY = {
   owner:   "entry.700407072", // 소개자(파트너) 성함 (필수)
   org:     "entry.1943355691", // 제출자 소속 (병원명 또는 단체) (필수)
   from:    "entry.275952956",  // 링크를 보내주신 분 성함 (선택)
+  role:    "entry.1640316125", // 제출자 직함 (원장·수의사·직원, 선택)
+  phone:   "entry.249911803",  // 제출자 휴대전화 (선택)
   people:  "entry.269342772"  // 소개해 주실 분들 — 한 줄에 한 명 (필수 문단)
 };
 
@@ -299,7 +311,7 @@ function shareText(name, org){
   return who + SHARE_PERKS;
 }
 
-const state = { rows: [] };
+const state = { rows: [], ownerRole: "" };
 const $ = (id) => document.getElementById(id);
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
@@ -426,6 +438,13 @@ document.addEventListener("click", (e)=>{
     if (!state.rows.length) state.rows.push(blankRow());
     renderRows(); return;
   }
+  if (t.dataset && t.dataset.ownerRole){
+    state.ownerRole = (state.ownerRole === t.dataset.ownerRole) ? "" : t.dataset.ownerRole;
+    document.querySelectorAll("#ownerRoleSeg button").forEach(b=>{
+      b.setAttribute("aria-pressed", b.dataset.ownerRole === state.ownerRole ? "true" : "false");
+    });
+    return;
+  }
   if (t.dataset && t.dataset.role){
     state.rows[+t.dataset.i].role = t.dataset.role;
     renderRows();
@@ -514,6 +533,8 @@ function formParams(r, owner){
   p.set(ENTRY.owner, owner.name);
   p.set(ENTRY.org, owner.org);
   if (owner.from) p.set(ENTRY.from, owner.from);
+  if (owner.role) p.set(ENTRY.role, owner.role);
+  if (owner.phone) p.set(ENTRY.phone, normPhone(owner.phone));
   p.set(ENTRY.people, personLine(r) || "직접 소개 없이 참여");
   return p;
 }
@@ -522,7 +543,9 @@ $("submitBtn").onclick = async ()=>{
   const owner = {
     name: $("ownerName").value.trim(),
     org: $("ownerOrg").value.trim(),
-    from: $("ownerFrom").value.trim()
+    from: $("ownerFrom").value.trim(),
+    role: state.ownerRole || "",
+    phone: ($("ownerPhone").value || "").trim()
   };
   if (!owner.name){ toast("성함을 적어 주세요."); $("ownerName").focus(); return; }
   if (!owner.org){ toast("소속(병원명 또는 단체)을 적어 주세요."); $("ownerOrg").focus(); return; }
@@ -759,6 +782,13 @@ function showMyLink(name){
       if (saved && saved.name){
         if (!$("ownerName").value) $("ownerName").value = saved.name;
         if (!$("ownerOrg").value && saved.org) $("ownerOrg").value = saved.org;
+        if (saved.phone && $("ownerPhone") && !$("ownerPhone").value) $("ownerPhone").value = saved.phone;
+        if (saved.role){
+          state.ownerRole = saved.role;
+          document.querySelectorAll("#ownerRoleSeg button").forEach(b=>{
+            b.setAttribute("aria-pressed", b.dataset.ownerRole === saved.role ? "true" : "false");
+          });
+        }
         showMyLink(saved.name);
       }
     }catch(e){}
