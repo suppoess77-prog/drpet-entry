@@ -601,7 +601,8 @@ $("submitBtn").onclick = async ()=>{
   };
   if (!owner.name){ toast("성함을 적어 주세요."); $("ownerName").focus(); return; }
   if (!owner.org){ toast("소속(병원명 또는 단체)을 적어 주세요."); $("ownerOrg").focus(); return; }
-  if (!digits(owner.phone) || digits(owner.phone).length < 10){ toast("휴대전화 번호를 적어 주세요."); if ($("ownerPhone")) $("ownerPhone").focus(); return; }
+  const opd = digits(owner.phone);
+  if (opd.length !== 10 && opd.length !== 11){ toast("휴대전화 번호를 정확히 적어 주세요. (예: 01012345678)"); if ($("ownerPhone")) $("ownerPhone").focus(); return; }
   const rows = state.rows.filter(r => (r.name || r.phone));
   const onlyMe = rows.length === 0; // 소개 없이 본인만 참여
   const noHosp = rows.find(r => r.role !== "수의사" && !(r.hospital || "").trim());
