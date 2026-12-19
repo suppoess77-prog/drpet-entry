@@ -160,6 +160,16 @@
     </label>
   </section>
 
+  <section id="myLink" style="display:none">
+    <h2>내 초대 링크</h2>
+    <p class="hint" style="margin-top:0">이 링크를 받은 분은 ‘초대해 주신 분’ 칸에 내 이름이 자동으로 채워져요.</p>
+    <div class="share" style="border:0;padding:0;margin:10px 0 12px">
+      <div class="url" id="myShareUrl" style="margin-top:0"></div>
+    </div>
+    <button class="primary" id="myShareBtn" type="button" style="width:100%">카톡으로 공유하기</button>
+    <p class="hint" id="myShareHint"></p>
+  </section>
+
 
   <section>
     <h2>소개할 분들</h2>
@@ -475,6 +485,8 @@ $("submitBtn").onclick = async ()=>{
     if (i < rows.length - 1) await sleep(450);
   }
 
+  try{ localStorage.setItem("drpetOwner", JSON.stringify(owner)); }catch(e){}
+  showMyLink(owner.name);
   $("doneMsg").textContent = `${rows.length}명이 접수됐어요. 이제 동료분들께 링크를 보내 주세요.`;
   $("shareUrl").textContent = SHARE_BASE + "?from=" + encodeURIComponent(owner.name);
   $("doneHint").textContent = "";
@@ -596,6 +608,25 @@ async function pickContacts(hint){
 
 $("pickBtn").onclick = ()=> pickContacts($("pickHint"));
 
+function showMyLink(name){
+  if (!$("myLink") || !name) return;
+  $("myShareUrl").textContent = SHARE_BASE + "?from=" + encodeURIComponent(name);
+  $("myLink").style.display = "block";
+  if (!$("myShareBtn").onclick){
+    $("myShareBtn").onclick = async ()=>{
+      const n = myName() || name;
+      if (navigator.share){
+        try{
+          await navigator.share({ title: "닥터펫 명단 입력", text: SHARE_TEXT + "\n" + SHARE_BASE + "?from=" + encodeURIComponent(n) });
+          return;
+        }catch(e){ if (e && e.name === "AbortError") return; }
+      }
+      const ok = await copyText(SHARE_TEXT + "\n" + SHARE_BASE + "?from=" + encodeURIComponent(n));
+      $("myShareHint").textContent = ok ? "초대 문구를 복사했어요. 카톡 대화방에 붙여넣어 보내 주세요." : "복사가 안 됐어요. 주소를 길게 눌러 복사해 주세요.";
+    };
+  }
+}
+
 /* ---------- 시작 ---------- */
 (function init(){
   const q = new URLSearchParams(location.search);
@@ -605,6 +636,14 @@ $("pickBtn").onclick = ()=> pickContacts($("pickHint"));
     const fh = $("fromHint");
     if (fh){ fh.textContent = from + "님이 보내 주신 링크로 들어오셨어요."; fh.style.display = "block"; }
   }
+  try{
+    const saved = JSON.parse(localStorage.getItem("drpetOwner") || "null");
+    if (saved && saved.name){
+      if (!$("ownerName").value) $("ownerName").value = saved.name;
+      if (!$("ownerOrg").value && saved.org) $("ownerOrg").value = saved.org;
+      showMyLink(saved.name);
+    }
+  }catch(e){}
   state.rows = [blankRow()];
   renderRows();
 })();
