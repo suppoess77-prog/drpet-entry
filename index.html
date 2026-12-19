@@ -250,32 +250,27 @@
 
 
   <section>
-    <h2>함께할 동물병원 원장님·수의사</h2>
-    <p class="hint" style="margin-top:0">함께할 동물병원 원장님·수의사 선생님을 적어 주시면 닥터펫이 직접 연락해 안내드려요. 많이 적어 주실수록 초대 혜택이 더 커집니다.</p>
-    <p class="hint" style="margin-top:4px">한 분만 적으셔도 되고, 안 적으셔도 참여는 됩니다.</p>
+    <h2>함께할 원장님·수의사</h2>
+    <p class="hint" style="margin-top:0">아는 선생님을 적어 주시면 닥터펫이 직접 연락드려요. 많이 적을수록 혜택이 커져요.</p>
     <details id="bulkBox" open>
-      <summary>📋 여러 명 한꺼번에 붙여넣기 — 이게 제일 빨라요</summary>
+      <summary>📋 한 번에 많이 붙여넣기 — 제일 빨라요</summary>
       <div class="inner">
-        <p class="hint" style="color:#DC2626;font-weight:800;font-size:15px;margin:0 0 10px">탭 · 슬래시( / ) · 쉼표( , ) · 공백 — 어느 것으로 나눠도 돼요</p>
         <div class="exbox">
-          <b>이렇게 한 줄에 한 분씩 적으시면 돼요</b>
+          <b>한 줄에 한 분씩 적어 주세요</b>
           <div>김철수 원장 / 사랑동물병원 / 경기 광명 / 010-1234-5678</div>
-          <div>박영희 수의사 / 한빛동물의료센터 / 서울 강서 / 010-2222-3333</div>
-          <div>이민수 / 사랑동물병원 / 01044445555</div>
-          <p>이름 · 직함(원장/수의사) · 병원명 · 지역 · 전화 순서는 바뀌어도 괜찮아요. 카톡·메모·엑셀에서 복사해 그대로 붙여넣으세요.</p>
+          <p>순서는 바뀌어도 괜찮아요. 카톡·메모에서 복사해 그대로 붙여넣으세요.</p>
         </div>
-        <textarea id="bulk" placeholder="위 예시처럼 한 줄에 한 분씩 붙여넣으세요"></textarea>
-        <p class="hint">전화번호는 010-4444-5555처럼 짝대기를 넣어도, 01044445555처럼 숫자만 써도 자동으로 정리돼요.</p>
-        <button class="ghost" id="parseBtn" type="button" style="width:100%;margin-top:12px">붙여넣은 사람들 명단에 넣기</button>
+        <textarea id="bulk" placeholder="여기에 붙여넣으세요"></textarea>
+        <button class="primary" id="parseBtn" type="button" style="width:100%;margin-top:12px">붙여넣은 사람들 명단에 넣기</button>
       </div>
     </details>
 
     <div id="rows"></div>
 
     <div class="adds">
-      <p class="hint" style="width:100%;margin:0 0 2px">한 분씩 직접 적으실 때</p>
-      <button class="ghost" id="addBtn" type="button">+ 한 명 추가</button>
-      <button class="ghost" id="addSameBtn" type="button">+ 같은 병원으로 추가</button>
+      <p class="hint" style="width:100%;margin:6px 0 2px">또는 한 명씩 직접 적으실 때</p>
+      <button class="ghost" id="addBtn" type="button">＋ 한 명 추가</button>
+      <button class="ghost" id="addSameBtn" type="button">＋ 같은 병원에 한 명 더</button>
     </div>
   </section>
 
