@@ -337,7 +337,7 @@ function normPhone(v){
 function digits(v){ return (v||"").replace(/\D/g,""); }
 
 function blankRow(seed){
-  return Object.assign({name:"", role:"원장", hospital:"", area:"", phone:""}, seed||{});
+  return Object.assign({name:"", role:"원장", hospital:"", area:"", phone:"", license:""}, seed||{});
 }
 
 function renderRows(){
@@ -361,6 +361,8 @@ function renderRows(){
         <label class="f"><span>지역 (선택)</span>
           <input type="text" data-i="${i}" data-k="area" value="${esc(r.area)}" placeholder="경기 광명"></label>
       </div>
+      ${r.role==="수의사" ? `<label class="f"><span>면허번호 (선택 · 아시면)</span>
+        <input type="text" inputmode="numeric" data-i="${i}" data-k="license" value="${esc(r.license)}" placeholder="예) 12345" autocomplete="off"></label>` : ""}
       <label class="f" style="margin-bottom:0"><span>휴대전화</span>
         <input type="tel" inputmode="numeric" data-i="${i}" data-k="phone" value="${esc(r.phone)}" placeholder="010-1234-5678" autocomplete="off"></label>
       <p class="bad" data-dupe="${i}" style="display:none">같은 번호가 두 번 있어요. 확인해 주세요.</p>
@@ -527,7 +529,8 @@ function personLine(r){
   const role = (r.role || "").trim();
   const head = [nm, role === "기타" ? "" : role].filter(Boolean).join(" ");
   const phone = normPhone((r.phone || "").trim());
-  return [head, (r.hospital || "").trim(), (r.area || "").trim(), phone.trim()]
+  const lic = (r.license || "").trim();
+  return [head, (r.hospital || "").trim(), (r.area || "").trim(), phone.trim(), lic ? "면허 " + lic : ""]
     .filter(s => s && s.length).join(" / ");
 }
 
