@@ -926,6 +926,9 @@ function showMyLink(name){
   if (pn) $("ownerName").value = pn;   /* ?name=최춘기 → 내 성함 자동 입력 */
   if (po) $("ownerOrg").value = po;    /* ?org=이지동물의료센터 → 소속 자동 입력 */
   if (pp && $("ownerPhone")) $("ownerPhone").value = pp;   /* ?phone=010-9223-5276 → 휴대전화 자동 입력 */
+  /* ?phone= 없이 ?name=만 있으면 여기 등록된 번호로 자동 입력 (지명 원장님 전용) */
+  const PHONEBOOK = {"최춘기":"01092235276"};
+  if (!pp && pn && PHONEBOOK[pn] && $("ownerPhone") && !$("ownerPhone").value) $("ownerPhone").value = PHONEBOOK[pn];
   if (!from){
     try{
       const saved = JSON.parse(localStorage.getItem("drpetOwner") || "null");
