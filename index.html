@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>닥터펫 혜택, 아는 선생님께 먼저</title>
+<title>닥터펫 무료 혜택</title>
 <style>
   :root{
     --navy:#0F2744; --navy-2:#17395f; --teal:#14B8A6; --teal-d:#0E8F83;
@@ -27,10 +27,11 @@
   body > .wrap{padding:0 16px}
   header h1{margin:0;font-size:23px;letter-spacing:-.4px}
   header p{margin:6px 0 0;font-size:14px;color:#9FB3C8}
-  .perks{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
-  .perks span{background:#1B3A5C;border:1px solid #2F6090;border-radius:999px;
-    padding:7px 12px;font-size:13.5px;color:#7FE3D6;font-weight:600}
-  .perks span b{color:#fff}
+  .perks{list-style:none;margin:14px 0 0;padding:12px 14px;background:#1B3A5C;
+    border:1px solid #2F6090;border-radius:14px}
+  .perks li{position:relative;padding:5px 0 5px 22px;font-size:14.5px;line-height:1.45;color:#E4EEF7}
+  .perks li::before{content:"✓";position:absolute;left:0;top:5px;color:#7FE3D6;font-weight:700}
+  .perks li b{color:#fff}
   .lead{margin:14px 0 0;font-size:15px;line-height:1.55;color:#D6E2EE}
   .lead b{color:#fff}
 
@@ -141,14 +142,14 @@
 
 <header>
   <div class="wrap">
-    <h1>닥터펫 혜택, 아는 선생님께 먼저</h1>
-    <p>동물병원·수의사 선생님께 <b>닥터펫이 직접</b> 먼저 드리는 무료 혜택</p>
-    <div class="perks">
-      <span><b>20가지+</b> 기본 서비스 무료</span>
-      <span><b>AI</b> 전용 비서</span>
-      <span>펫큐어레이 <b>레이저</b> 체험용 기기</span>
-    </div>
-    <p class="lead">아시는 선생님을 적어 주시면, 닥터펫이 직접 연락해 혜택을 안내드려요.</p>
+    <h1>닥터펫 무료 혜택</h1>
+    <p>동물병원·수의사 선생님께 닥터펫이 먼저 드려요</p>
+    <ul class="perks">
+      <li>참여만 하면 <b>기본 서비스 20가지 이상 무료</b></li>
+      <li><b>동물병원 홈페이지</b>·병원 운영 기능 무료, <b>AI 전용 비서</b></li>
+      <li>펫큐어레이 <b>레이저 치료기</b> 체험용 1병원 1대 무상 제공 (반납 없음)</li>
+    </ul>
+    <p class="lead">아시는 선생님을 적어 주시면, 닥터펫이 직접 연락해 안내드려요.</p>
   </div>
 </header>
 
