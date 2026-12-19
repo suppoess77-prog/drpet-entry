@@ -933,7 +933,7 @@ function updateOrgLabel(){
     try{ localStorage.removeItem("drpetOwner"); }catch(e){}
   }
   /* 짧은 주소: ?c=번호 하나로 지명 링크가 된다 (예: ?c=1 → 닥터펫이 최춘기 원장님께) */
-  const SHORT = {"1": {"from": "닥터펫", "name": "최춘기", "org": "이지동물의료센터"}};
+  const SHORT = {"1": {"from": "닥터펫", "name": "최춘기", "org": "이지동물의료센터"}, "2": {"from": "닥터펫", "name": "오상혁", "org": "25시동물병원"}};
   const sc = SHORT[(q.get("c") || "").trim()];
   if (sc){ for (const k in sc){ if (!q.get(k)) q.set(k, sc[k]); } }
   const from = (q.get("from") || "").trim();
@@ -958,7 +958,7 @@ function updateOrgLabel(){
   if (po) $("ownerOrg").value = po;    /* ?org=이지동물의료센터 → 소속 자동 입력 */
   if (pp && $("ownerPhone")) $("ownerPhone").value = pp;   /* ?phone=010-9223-5276 → 휴대전화 자동 입력 */
   /* ?phone= 없이 ?name=만 있으면 여기 등록된 번호로 자동 입력 (지명 원장님 전용) */
-  const PHONEBOOK = {"최춘기":"01092235276"};
+  const PHONEBOOK = {"최춘기":"01092235276", "오상혁":"01063470075"};
   if (!pp && pn && PHONEBOOK[pn] && $("ownerPhone") && !$("ownerPhone").value) $("ownerPhone").value = PHONEBOOK[pn];
   /* 초대 링크(?from=)로 다시 들어와도 이 기기에 저장된 내 정보는 그대로 불러온다
      → 내 이름으로 초대하기·내 링크 참여 수가 계속 이어지게 */
