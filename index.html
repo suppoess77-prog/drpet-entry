@@ -355,14 +355,21 @@ function renderRows(){
       <div class="seg" role="group">
         ${[["원장","원장"],["수의사","수의사"],["직원","동물병원 직원"]].map(([v,label])=>`<button type="button" data-i="${i}" data-role="${v}" aria-pressed="${r.role===v}">${label}</button>`).join("")}
       </div>
+      ${r.role==="수의사" ? `
+      <label class="f"><span>병원명·소속 (선택)</span>
+        <input type="text" data-i="${i}" data-k="hospital" value="${esc(r.hospital)}" placeholder="사랑동물병원"></label>
       <div class="grid2">
-        <label class="f"><span>병원명·소속 ${r.role==="수의사"?"(선택)":"(필수)"}</span>
+        <label class="f"><span>지역 (선택)</span>
+          <input type="text" data-i="${i}" data-k="area" value="${esc(r.area)}" placeholder="경기 광명"></label>
+        <label class="f"><span>면허번호 (선택)</span>
+          <input type="text" inputmode="numeric" maxlength="5" data-i="${i}" data-k="license" value="${esc(r.license)}" placeholder="5자리" autocomplete="off"></label>
+      </div>` : `
+      <div class="grid2">
+        <label class="f"><span>병원명·소속 (필수)</span>
           <input type="text" data-i="${i}" data-k="hospital" value="${esc(r.hospital)}" placeholder="사랑동물병원"></label>
         <label class="f"><span>지역 (선택)</span>
           <input type="text" data-i="${i}" data-k="area" value="${esc(r.area)}" placeholder="경기 광명"></label>
-      </div>
-      ${r.role==="수의사" ? `<label class="f"><span>면허번호 (선택 · 아시면)</span>
-        <input type="text" inputmode="numeric" data-i="${i}" data-k="license" value="${esc(r.license)}" placeholder="예) 12345" autocomplete="off"></label>` : ""}
+      </div>`}
       <label class="f" style="margin-bottom:0"><span>휴대전화</span>
         <input type="tel" inputmode="numeric" data-i="${i}" data-k="phone" value="${esc(r.phone)}" placeholder="010-1234-5678" autocomplete="off"></label>
       <p class="bad" data-dupe="${i}" style="display:none">같은 번호가 두 번 있어요. 확인해 주세요.</p>
