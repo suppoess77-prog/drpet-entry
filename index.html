@@ -234,8 +234,6 @@
         <textarea id="bulk" placeholder="위 예시처럼 한 줄에 한 분씩 붙여넣으세요"></textarea>
         <p class="hint">탭·슬래시·쉼표·공백 어느 것으로 나뉘어도 됩니다. 전화번호는 숫자만 자동으로 정리돼요.</p>
         <button class="ghost" id="parseBtn" type="button" style="width:100%;margin-top:12px">붙여넣은 사람들 명단에 넣기</button>
-        <button class="ghost" id="pickBtn" type="button" style="width:100%;margin-top:10px">휴대폰 연락처에서 고르기</button>
-        <p class="hint" id="pickHint"></p>
       </div>
     </details>
 
@@ -275,7 +273,6 @@
       <p class="hint" id="doneHint"></p>
     </div>
 
-    <button class="ghost" id="againPickBtn" type="button" style="width:100%;margin-bottom:10px">휴대폰 연락처에서 이어서 불러오기</button>
     <button class="primary" id="againBtn" type="button" style="width:100%">더 적기</button>
   </div>
 </div>
@@ -610,7 +607,6 @@ function resetForMore(){
   renderRows();
 }
 $("againBtn").onclick = ()=> resetForMore();
-$("againPickBtn").onclick = ()=>{ resetForMore(); pickContacts($("pickHint")); };
 
 /* ---------- 공유 · 초대 ---------- */
 
@@ -759,34 +755,7 @@ $("copyBtn").onclick  = async ()=>{ await copyInvite($("copyBtn"), $("doneHint")
 
 /* ---------- 휴대폰 연락처에서 불러오기 ---------- */
 
-async function pickContacts(hint){
-  if (!(navigator.contacts && navigator.contacts.select)){
-    if (hint) hint.textContent = "이 브라우저는 연락처 선택을 지원하지 않아요. 연락처 앱에서 이름·번호를 복사해 ‘여러 명 한 번에 붙여넣기’에 붙여넣어 주세요.";
-    return;
-  }
-  try{
-    const picked = await navigator.contacts.select(["name","tel"], {multiple:true});
-    if (!picked || !picked.length) return;
-    if (state.rows.length === 1 && !state.rows[0].name && !state.rows[0].phone) state.rows = [];
-    picked.forEach(c=>{
-      const nm = (c.name && c.name[0]) || "";
-      const tel = (c.tel && c.tel[0]) || "";
-      state.rows.push(blankRow({name:nm, phone:normPhone(tel)}));
-    });
-    renderRows();
-    if (hint) hint.textContent = `${picked.length}명을 불러왔어요. 병원명·소속을 채워 주세요.`;
-    const box = $("rows");
-    if (box && box.scrollIntoView) box.scrollIntoView({behavior:"smooth", block:"start"});
-  }catch(e){ if (hint) hint.textContent = "연락처를 가져오지 못했어요."; }
-}
 
-/* 이 브라우저가 연락처 선택(안드로이드 크롬)을 지원할 때만 버튼을 보여 준다 */
-if (!(navigator.contacts && navigator.contacts.select)){
-  const pb = $("pickBtn"), ab = $("againPickBtn");
-  if (pb) pb.style.display = "none";
-  if (ab) ab.style.display = "none";
-}
-$("pickBtn").onclick = ()=> pickContacts($("pickHint"));
 
 function showMyLink(name){
   if (!$("myLink") || !name) return;
