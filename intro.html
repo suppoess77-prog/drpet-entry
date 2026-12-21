@@ -119,6 +119,16 @@
   .bulk-label{display:block;font-size:15.5px;font-weight:700;color:var(--navy);
     letter-spacing:-.2px;margin-bottom:4px;cursor:pointer}
   .bulk-box .hint{margin-bottom:8px}
+  .bulk-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;
+    margin-top:8px;min-width:0}
+  .bulk-count{font-size:13.5px;font-weight:700;color:var(--mute);letter-spacing:-.1px;
+    line-height:1.35;min-width:0}
+  .bulk-count.on{color:var(--teal-d)}
+  button.bulk-done{font:inherit;font-size:12.5px;font-weight:700;color:var(--navy);
+    background:#FFFFFF;border:1.5px solid #B7CFCB;border-radius:999px;
+    padding:7px 11px;min-height:36px;cursor:pointer;white-space:nowrap;flex:0 0 auto;
+    letter-spacing:-.2px}
+  button.bulk-done:active{background:#E6F7F4}
   h3.subhead{display:flex;align-items:center;gap:10px;margin:16px 0 10px;
     font-size:14.5px;font-weight:700;color:var(--navy);letter-spacing:-.2px}
   h3.subhead::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -226,6 +236,10 @@
       <label class="bulk-label" for="bulk">카톡 명단 한 번에 붙여넣기</label>
       <p class="hint">형식 상관없이 한 줄에 한 분씩 편하게 적어 주세요. (카톡 명단 그대로 붙여넣기 가능 · 띄어쓰기·점·슬러시·짝대기(-) 모두 있어도 되고 없어도 됩니다)</p>
       <textarea id="bulk" placeholder="예)&#10;홍길동 사랑동물병원 서울 01012345678&#10;김철수 원장 경기 성남 010-2222-3333&#10;(띄어쓰기·짝대기·형식 모두 상관없음)"></textarea>
+      <div class="bulk-bar">
+        <span class="bulk-count" id="bulkCount" aria-live="polite">현재 0명 입력됨</span>
+        <button type="button" class="bulk-done" id="bulkDoneBtn">입력 완료 (키보드 내리기)</button>
+      </div>
     </div>
 
     <h3 class="subhead">또는 한 명씩 직접 적기</h3>
@@ -367,11 +381,16 @@ function addRow(){
   row.querySelector(".del").addEventListener("click", ()=>{
     row.remove();
     renumberRows();
+    updateCount();
   });
   const phone = row.querySelector('input[data-k="phone"]');
   phone.addEventListener("blur", ()=>{ phone.value = normPhone(phone.value); });
+  row.querySelectorAll('input[data-k]').forEach(inp=>{
+    inp.addEventListener("input", updateCount);
+  });
   rowsBox.appendChild(row);
   renumberRows();
+  updateCount();
   return row;
 }
 function renumberRows(){
@@ -386,6 +405,7 @@ $("addRow").addEventListener("click", ()=>{
   row.querySelector('input[data-k="name"]').focus();
 });
 addRow();
+updateCount();
 $("phone").addEventListener("blur", ()=>{ $("phone").value = normPhone($("phone").value); });
 $("name").addEventListener("input", ()=>{ $("name").classList.remove("err"); $("ownErr").hidden = true; });
 $("phone").addEventListener("input", ()=>{ $("phone").classList.remove("err"); $("ownErr").hidden = true; });
@@ -400,6 +420,49 @@ function rowLine(row){
   const parts = [role, name, hospital, area, phone ? normPhone(phone) : ""].filter(s=> s && s.length);
   return parts.join(" / ");
 }
+
+/* ---------- 추천 명단 실시간 카운트 ---------- */
+function bulkLineCount(){
+  return ($("bulk").value || "").split(/\r?\n/).map(s=> s.trim()).filter(Boolean).length;
+}
+function filledRowCount(){
+  let n = 0;
+  rowsBox.querySelectorAll(".row").forEach(row=>{
+    const filled = Array.from(row.querySelectorAll('input[data-k]')).some(inp=> (inp.value || "").trim().length > 0);
+    if (filled) n++;
+  });
+  return n;
+}
+function totalCount(){ return filledRowCount() + bulkLineCount(); }
+function updateCount(){
+  const bulkN = bulkLineCount();
+  const total = filledRowCount() + bulkN;
+  const bc = $("bulkCount");
+  if (bulkN > 0){
+    bc.textContent = "✓ 현재 " + bulkN + "명 입력됨";
+    bc.classList.add("on");
+  }else{
+    bc.textContent = "현재 0명 입력됨";
+    bc.classList.remove("on");
+  }
+  const btn = $("submitBtn");
+  if (!btn.disabled){
+    btn.textContent = total > 0 ? "추천 " + total + "명 · 사전 참여 완료하기" : "사전 참여 완료하기";
+  }
+}
+$("bulk").addEventListener("input", updateCount);
+$("bulkDoneBtn").addEventListener("click", ()=>{
+  const el = $("bulk");
+  try{ el.blur(); }catch(e){}
+  const active = document.activeElement;
+  if (active && active !== document.body && typeof active.blur === "function"){
+    try{ active.blur(); }catch(e){}
+  }
+  const n = totalCount();
+  if (n > 0) toast("추천 " + n + "명 입력 확인! 아래 완료 버튼을 눌러 주세요.");
+  else toast("추천 명단을 먼저 입력해 주세요.");
+  try{ $("submitBtn").scrollIntoView({behavior:"smooth", block:"nearest"}); }catch(e){}
+});
 
 /* ---------- 제출 ---------- */
 function buildFields(){
@@ -522,14 +585,13 @@ $("submitBtn").addEventListener("click", async ()=>{
   if (!validate()) return;
   sending = true;
   const btn = $("submitBtn");
-  const label = btn.textContent;
   btn.disabled = true;
   btn.textContent = "전송 중…";
   let ok = false;
   try{ ok = await sendViaIframe(formFields(buildFields())); }catch(e){ ok = false; }
   sending = false;
   btn.disabled = false;
-  btn.textContent = label;
+  updateCount();
   if (ok){
     $("toast").classList.remove("show");
     $("done").classList.add("show");
