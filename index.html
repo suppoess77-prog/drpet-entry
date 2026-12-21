@@ -117,6 +117,22 @@
   .addsRow #addBtn{flex:.85}
   .addsRow #addSameBtn{flex:1.15}
 
+  .bulk-box{background:#F5FAF9;border:1.5px solid #B7CFCB;border-radius:14px;
+    padding:12px 12px 10px}
+  .bulk-label{display:block;font-size:15.5px;font-weight:700;color:var(--navy);
+    letter-spacing:-.2px;margin-bottom:4px;cursor:pointer}
+  .bulk-box .hint{margin:0 0 8px}
+  .bulk-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;
+    margin-top:8px;min-width:0}
+  .bulk-count{font-size:13.5px;font-weight:700;color:var(--mute);letter-spacing:-.1px;
+    line-height:1.35;min-width:0}
+  .bulk-count.on{color:var(--teal-d)}
+  button.bulk-done{font:inherit;font-size:12.5px;font-weight:700;color:var(--navy);
+    background:#FFFFFF;border:1.5px solid #B7CFCB;border-radius:999px;
+    padding:7px 11px;min-height:36px;cursor:pointer;white-space:nowrap;flex:0 0 auto;
+    letter-spacing:-.2px}
+  button.bulk-done:active{background:#E6F7F4}
+
   button.ghost{
     font:inherit;font-size:16px;border:1.5px dashed #B7CFCB;background:#F5FAF9;
     color:var(--teal-d);border-radius:12px;padding:14px;cursor:pointer;font-weight:600
@@ -131,9 +147,6 @@
   details summary::after{content:"▾";float:right;color:var(--mute)}
   details[open] summary::after{content:"▴"}
   details .inner{padding:0 16px 16px}
-  .exbox{background:#F1F6F5;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:13.5px;color:var(--ink);line-height:1.6}
-  .exbox b{display:block;font-size:14px;color:var(--navy);margin-bottom:4px}
-  .exbox p{margin:6px 0 0;color:var(--mute);font-size:12.5px}
 
   label.check{display:flex;gap:10px;align-items:flex-start;margin-top:12px;
     background:#FBFDFC;border:1.5px solid var(--line);border-radius:12px;
@@ -253,16 +266,13 @@
   <section>
     <h2 style="text-align:center;font-size:21px;line-height:1.35;letter-spacing:-.3px;color:#0E7490;font-weight:900">아는 동료 원장님·수의사를<br>적어 주시면 혜택이 커져요</h2>
     <p class="hint" style="margin-top:0">한 분만 적어도 되고, 많이 적을수록 혜택이 커져요. 적어 주시면 닥터펫이 직접 연락해 안내드려요.</p>
-    <div id="bulkBox" style="border:1px solid var(--line);border-radius:14px;background:#FBFDFC;padding:15px 16px 16px">
-      <p style="margin:0 0 10px;font-size:15.5px;font-weight:800;color:var(--navy)">카톡에 있는 명단을 그대로 붙여넣으세요</p>
-      <div class="inner" style="padding:0">
-        <div class="exbox">
-          <b>한 줄에 한 분씩 적어 주세요</b>
-          <div>김철수 원장. 사랑동물병원. 경기 광명. 01012345678</div>
-          <p>점(.)·슬래시(/)·쉼표(,) 아무거나 되고, 순서는 바뀌어도 괜찮아요. 전화번호는 짝대기(－) 없이 붙여 써도 돼요. 카톡·메모에서 복사해 그대로 붙여넣으세요.</p>
-        </div>
-        <textarea id="bulk" placeholder="여기에 붙여넣으세요"></textarea>
-        <button class="primary" id="parseBtn" type="button" style="width:100%;margin-top:12px">붙여넣은 분들 아래 명단에 담기</button>
+    <div class="bulk-box" id="bulkBox">
+      <label class="bulk-label" for="bulk">카톡 명단 한 번에 붙여넣기</label>
+      <p class="hint">한 줄에 한 분씩 <b>이름 · 병원명 · 지역 · 전화번호</b>를 적어 주세요. (카톡 명단 그대로 붙여넣기 가능 · 띄어쓰기·점(.)·슬래시(/)·하이픈(-) 모두 있어도 되고 없어도 됩니다)</p>
+      <textarea id="bulk" placeholder="예)&#10;홍길동 원장 사랑동물병원 서울 강남 01012345678&#10;김철수 수의사 행복동물병원 경기 성남 010-2222-3333&#10;(이름 · 병원명 · 지역 · 전화번호 순서 / 띄어쓰기·하이픈(-) 다 상관없음)"></textarea>
+      <div class="bulk-bar">
+        <span class="bulk-count" id="bulkCount" aria-live="polite">현재 0명 입력됨</span>
+        <button type="button" class="bulk-done" id="bulkDoneBtn">입력 완료 (키보드 내리기)</button>
       </div>
     </div>
 
@@ -448,7 +458,7 @@ function renderRows(){
     box.appendChild(el);
   });
 
-  $("cnt").textContent = filledCount();
+  updateBulkCount();
   refreshDupes();
   $("submitBtn").disabled = false;
 }
@@ -456,6 +466,19 @@ function renderRows(){
 /* 입력 중에는 줄을 다시 그리지 않고 중복 표시만 갱신 (모바일 키보드 유지) */
 function filledCount(){
   return state.rows.filter(r => (r.name || "").trim() || (r.phone || "").trim()).length;
+}
+function bulkLineCount(){
+  return (($("bulk") && $("bulk").value) || "").split(/\r?\n/).map(s => s.trim()).filter(Boolean).length;
+}
+/* 붙여넣기 칸에 적힌 줄 수까지 포함해 실시간 인원을 보여 준다 */
+function updateBulkCount(){
+  const n = bulkLineCount();
+  const bc = $("bulkCount");
+  if (bc){
+    if (n > 0){ bc.textContent = "✓ 현재 " + n + "명 입력됨"; bc.classList.add("on"); }
+    else { bc.textContent = "현재 0명 입력됨"; bc.classList.remove("on"); }
+  }
+  $("cnt").textContent = filledCount() + n;
 }
 
 function refreshDupes(){
@@ -495,11 +518,11 @@ document.addEventListener("input", (e)=>{
       }
       state.rows[i].phone = t.value;
       refreshDupes();
-      $("cnt").textContent = filledCount();
+      updateBulkCount();
       $("submitBtn").disabled = false;
     } else {
       state.rows[i][t.dataset.k] = t.value;
-      $("cnt").textContent = filledCount();
+      updateBulkCount();
       $("submitBtn").disabled = false;
     }
   }
@@ -590,21 +613,20 @@ function parseLine(line){
     if (ROLE_WORDS[tail]){ role = ROLE_WORDS[tail]; roleFound = true; nw.splice(-n); break; }
   }
   name = nw.join(" ");
-  if (tokens.length >= 4){ hospital = tokens[1]; area = tokens.slice(2, tokens.length-1).join(" "); }
+  if (tokens.length >= 4){ hospital = tokens[1]; area = tokens.slice(2).join(" "); }
   else if (tokens.length === 3){ hospital = tokens[1]; area = tokens[2]; }
   else if (tokens.length === 2){ hospital = tokens[1]; }
-  else if (tokens.length > 4){ hospital = tokens[1]; area = tokens.slice(2).join(" "); }
 
   if (!name && !phone) return null;
   return { name, role, hospital, area, phone };
 }
 
-$("parseBtn").onclick = ()=>{
-  const lines = $("bulk").value.split(/\n+/);
+/* 붙여넣은 명단을 아래 명단 칸으로 담는다 (빈 칸부터 채우고, 남으면 새 칸에 붙인다 · 1번부터 차례로) */
+function absorbBulk(){
+  const lines = ($("bulk").value || "").split(/\n+/);
   const parsed = lines.map(parseLine).filter(Boolean);
-  if (!parsed.length){ return; }
+  if (!parsed.length){ return 0; }
   compactRows();
-  /* 빈 칸부터 채우고, 남으면 새 칸에 붙인다 (1번부터 차례로) */
   let pi = 0;
   state.rows.forEach((r,idx)=>{
     if (pi < parsed.length && !rowFilled(r)){ state.rows[idx] = blankRow(parsed[pi++]); }
@@ -612,6 +634,33 @@ $("parseBtn").onclick = ()=>{
   while (pi < parsed.length){ state.rows.push(blankRow(parsed[pi++])); }
   $("bulk").value = "";
   renderRows();
+  return parsed.length;
+}
+
+$("bulk").addEventListener("input", ()=>{
+  updateBulkCount();
+  $("submitBtn").disabled = false;
+});
+
+$("bulkDoneBtn").onclick = ()=>{
+  const el = $("bulk");
+  const pasted = bulkLineCount();
+  /* 키보드 내리기 */
+  try{ el.blur(); }catch(e){}
+  const active = document.activeElement;
+  if (active && active !== document.body && typeof active.blur === "function"){
+    try{ active.blur(); }catch(e){}
+  }
+  if (pasted > 0){
+    const added = absorbBulk();
+    if (added > 0) toast("추천 " + added + "명 입력 확인! 아래 완료 버튼을 눌러 주세요.");
+    else toast("이름이나 전화번호가 있는 줄을 적어 주세요.");
+  } else if (filledCount() > 0){
+    toast("추천 " + filledCount() + "명 입력 확인! 아래 완료 버튼을 눌러 주세요.");
+  } else {
+    toast("추천 명단을 먼저 입력해 주세요.");
+  }
+  try{ $("submitBtn").scrollIntoView({behavior:"smooth", block:"nearest"}); }catch(e){}
 };
 
 /* ---------- 제출: 명당 1건씩, 순서대로 구글 폼 formResponse로 POST ---------- */
@@ -832,6 +881,8 @@ function flushPendingOnVisit(){
 let retryBatchId = null;
 
 $("submitBtn").onclick = async ()=>{
+  /* 붙여넣기 칸에 남은 명단은 제출 전에 명단으로 담는다 (입력 완료를 누르지 않았어도 누락 없게) */
+  if (bulkLineCount() > 0) absorbBulk();
   const owner = {
     name: $("ownerName").value.trim(),
     org: $("ownerOrg").value.trim(),
@@ -942,6 +993,7 @@ function resetForMore(){
   hideSendFail();
   retryBatchId = null;
   state.rows = [blankRow(), blankRow()];
+  $("bulk").value = "";
   renderRows();
 }
 $("againBtn").onclick = ()=> resetForMore();

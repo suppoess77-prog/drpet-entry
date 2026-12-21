@@ -244,7 +244,7 @@
     </div>
     <label class="f"><span>지역</span>
       <input id="area" type="text" placeholder="예: 서울 강남구"></label>
-    <label class="f"><span>휴대전화 <em class="req">*</em> <small>짝대기 있어도 없어도 가능</small></span>
+    <label class="f"><span>휴대전화 <em class="req">*</em> <small>하이픈(-) 있어도 없어도 가능</small></span>
       <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-1234-5678 또는 01012345678"></label>
 
     <label class="f" id="refField">
@@ -261,8 +261,8 @@
 
     <div class="bulk-box" id="bulkBox">
       <label class="bulk-label" for="bulk">카톡 명단 한 번에 붙여넣기</label>
-      <p class="hint">한 줄에 한 분씩 <b>이름 · 병원명 · 지역 · 전화번호</b>를 적어 주세요. (카톡 명단 그대로 붙여넣기 가능 · 띄어쓰기·점·슬러시·짝대기(-) 모두 있어도 되고 없어도 됩니다)</p>
-      <textarea id="bulk" placeholder="예)&#10;홍길동 원장 사랑동물병원 서울 강남 01012345678&#10;김철수 수의사 행복동물병원 경기 성남 010-2222-3333&#10;(이름 · 병원명 · 지역 · 전화번호 순서 / 띄어쓰기·짝대기 다 상관없음)"></textarea>
+      <p class="hint">한 줄에 한 분씩 <b>이름 · 병원명 · 지역 · 전화번호</b>를 적어 주세요. (카톡 명단 그대로 붙여넣기 가능 · 띄어쓰기·점(.)·슬래시(/)·하이픈(-) 모두 있어도 되고 없어도 됩니다)</p>
+      <textarea id="bulk" placeholder="예)&#10;홍길동 원장 사랑동물병원 서울 강남 01012345678&#10;김철수 수의사 행복동물병원 경기 성남 010-2222-3333&#10;(이름 · 병원명 · 지역 · 전화번호 순서 / 띄어쓰기·하이픈(-) 다 상관없음)"></textarea>
       <div class="bulk-bar">
         <span class="bulk-count" id="bulkCount" aria-live="polite">현재 0명 입력됨</span>
         <button type="button" class="bulk-done" id="bulkDoneBtn">입력 완료 (키보드 내리기)</button>
@@ -424,7 +424,7 @@ function addRow(){
     <div class="grid2">
       <label class="f"><span>지역</span>
         <input type="text" data-k="area" placeholder="예: 서울 강남구" autocomplete="off"></label>
-      <label class="f"><span>휴대전화 <small>(짝대기 있어도 없어도 가능)</small></span>
+      <label class="f"><span>휴대전화 <small>(하이픈(-) 있어도 없어도 가능)</small></span>
         <input type="tel" inputmode="numeric" data-k="phone" placeholder="01012345678" autocomplete="off"></label>
     </div>`;
   const seg = row.querySelector(".seg");
