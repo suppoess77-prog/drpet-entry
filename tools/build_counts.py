@@ -219,7 +219,7 @@ def aggregate(responses, ids, intro_responses=None, intro_ids=None):
     n = t1+t2+t3 (서로 다른 제출자), people = p1+p2+p3 (소개 명단 줄 수).
 
     intro 새 폼(2026-12-21~): 소개자(ref) → 본인(owner).
-      · 같은 본인(성함+연락처)이 다시 제출해도 본인은 1명으로 센다.
+      · 같은 본인(연락처, 없으면 성함)이 다시 제출해도 본인은 1명으로 센다.
       · 각 제출에 적힌 추천 명단 줄('직접 소개 없이 참여' 제외)은 모두 더한다.
       · kept = 기존 폼 유효 응답 수 + (새 폼 고유 본인 수 + 새 폼 명단 줄 수).
     """
@@ -261,7 +261,7 @@ def aggregate(responses, ids, intro_responses=None, intro_ids=None):
 
     intro_kept = 0
     if intro_responses and intro_ids:
-        intro_people = set()    # (성함, 연락처) 고유 본인
+        intro_people = set()    # 본인 1명 키: 연락처(있으면) 또는 성함 — 이름 오타 정정 재제출도 같은 본인으로 센다
         intro_lines = 0         # 추천 명단 줄 수 합
         for r in intro_responses:
             if intro_is_test(r, intro_ids):
@@ -275,7 +275,8 @@ def aggregate(responses, ids, intro_responses=None, intro_ids=None):
                 continue
             fn = normalize_name(ref) or "닥터펫"
             owner_key = on or ("tel:" + phone)
-            intro_people.add((owner_key, phone))
+            person_key = ("tel:" + phone) if len(phone) >= 10 else ("name:" + on)
+            intro_people.add(person_key)
             if on:
                 all_submitters.add(on)
             edges.setdefault(fn, set()).add(owner_key)
