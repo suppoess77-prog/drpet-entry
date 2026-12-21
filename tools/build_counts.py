@@ -4,6 +4,9 @@
 입력
   - 구글 폼 1fXwnWWJf1bTAEFHkAXwj5EnTa5DWFcEuRfpsoXoNW3s 응답 (gog --readonly forms responses list)
   - intro.html 새 구글 폼 1sxT7l5xY5dhDBF7A6RXS30XuQnxO1C6T4_uyVdjS9gI 응답도 함께 읽어 합산한다.
+  - 2026-12-18 구 11문항 폼 169-0INcvfjba9OXfjQ1xXextu4FJ0ZEr6UsA12tD5xQ 응답도 함께 읽는다(2026-12-22~).
+    기존 entry·intro 응답과 휴대전화 또는 성함이 같은 응답은 빼서 두 번 세지 않는다.
+    초대자(초대해 주신 분)가 비어 있으면 '닥터펫'으로 본다.
   - 또는 --fixture 파일 (테스트용: {"responses": [...]} 또는 응답 배열)
 
 출력 counts.json
@@ -38,6 +41,8 @@ from datetime import datetime, timedelta, timezone
 FORM_ID = "1fXwnWWJf1bTAEFHkAXwj5EnTa5DWFcEuRfpsoXoNW3s"
 # intro.html 이 쓰는 새 구글 폼 (2026-12-21~)
 INTRO_FORM_ID = "1sxT7l5xY5dhDBF7A6RXS30XuQnxO1C6T4_uyVdjS9gI"
+# 2026-12-18 구 11문항 폼. 12-21 15:05 김지순 원장님 1건이 여기로 들어와 2026-12-22부터 함께 집계한다.
+OLD_FORM_ID = "169-0INcvfjba9OXfjQ1xXextu4FJ0ZEr6UsA12tD5xQ"
 
 # gog forms get 으로 제목을 보고 다시 찾는다. 찾지 못하면 아래 기본값을 쓴다.
 QUESTION_IDS = {
@@ -89,6 +94,32 @@ INTRO_TITLE_RULES = (
 # 새 폼 초기 실측 테스트 5건 제외 기준 (이 시각 이전 응답 + 테스트 전화번호)
 INTRO_TEST_CUTOFF = "2026-12-21T03:20:00Z"
 INTRO_TEST_PHONES = {"01020449220", "01022223333", "01011116666"}
+
+# 구 11문항 폼(169-0IN…) questionId
+OLD_QUESTION_IDS = {
+    "role": "6dab37e5",      # 역할
+    "owner": "0b2fb026",     # 이름
+    "phone": "7e419278",     # 휴대전화
+    "email": "767468fd",     # 이메일
+    "org": "3b65291e",       # 병원명
+    "area": "080fb1d5",      # 병원 소재지
+    "license": "1bd2c826",   # 면허번호
+    "from": "19120f91",      # 초대해 주신 원장님·수의사 성함
+    "code": "3ff0ac38",      # 추천인 코드
+    "question": "38f5aa83",  # 궁금한 점·문의
+}
+OLD_TITLE_RULES = (
+    ("role", ("역할",)),
+    ("owner", ("이름",)),
+    ("phone", ("휴대전화",)),
+    ("email", ("이메일",)),
+    ("org", ("병원명",)),
+    ("area", ("소재지",)),
+    ("license", ("면허번호",)),
+    ("from", ("초대해",)),
+    ("code", ("추천인",)),
+    ("question", ("문의",)),
+)
 
 KST = timezone(timedelta(hours=9))
 
@@ -242,6 +273,84 @@ def intro_is_test(r, ids):
     if t and t < INTRO_TEST_CUTOFF:
         return True
     return False
+
+
+def collect_known_people(entry_responses, ids, intro_responses=None, intro_ids=None):
+    """기존 entry·intro 유효 응답에서 이미 집계된 분들의 휴대전화(숫자만)·성함 집합."""
+    phones, names = set(), set()
+    for r in entry_responses or []:
+        if str(r.get("responseId") or "") in EXCLUDE_RESPONSE_IDS:
+            continue
+        blob = " ".join([_answer(r, ids["owner"]), _answer(r, ids["org"]), _answer(r, ids["from"])]).lower()
+        if any(w in blob for w in TEST_WORDS):
+            continue
+        ph = _digits(_answer(r, ids.get("phone", "")))
+        if len(ph) >= 10:
+            phones.add(ph)
+        nm = normalize_name(_answer(r, ids["owner"]))
+        if nm:
+            names.add(nm)
+    if intro_responses and intro_ids:
+        for r in intro_responses:
+            if intro_is_test(r, intro_ids):
+                continue
+            ph = _digits(_answer(r, intro_ids.get("phone", "")))
+            if len(ph) >= 10:
+                phones.add(ph)
+            nm = normalize_name(_answer(r, intro_ids.get("owner", "")))
+            if nm:
+                names.add(nm)
+            for raw_line in _answer(r, intro_ids.get("people", "")).splitlines():
+                line = " ".join(raw_line.split())
+                if not line or line.replace(" ", "") == SELF_ONLY:
+                    continue
+                child = line_person_name(line)
+                if child:
+                    names.add(child)
+    return phones, names
+
+
+def merge_old_responses(old_responses, old_ids, entry_responses, ids, intro_responses=None, intro_ids=None):
+    """구 11문항 폼(169-0IN…) 응답을 entry 폼 응답 형식으로 바꿔 합친다.
+
+    · 테스트 응답(성함·소속·초대자에 테스트/test/dummy/확인용)은 뺀다.
+    · 이미 entry·intro 응답으로 집계된 분과 휴대전화(숫자만) 또는 성함이 같으면 빼서
+      두 번 세지 않는다.
+    · 초대자(초대해 주신 원장님·수의사 성함)가 비어 있으면 '닥터펫'으로 본다.
+    """
+    phones, names = collect_known_people(entry_responses, ids, intro_responses, intro_ids)
+    merged = []
+    for r in old_responses or []:
+        rid = str(r.get("responseId") or "")
+        if rid in EXCLUDE_RESPONSE_IDS:
+            continue
+        owner = _answer(r, old_ids["owner"]).strip()
+        org = _answer(r, old_ids["org"]).strip()
+        frm = _answer(r, old_ids["from"]).strip()
+        blob = " ".join([owner, org, frm]).lower()
+        if any(w in blob for w in TEST_WORDS):
+            continue
+        nm = normalize_name(owner)
+        if not nm:
+            continue
+        ph = _digits(_answer(r, old_ids.get("phone", "")))
+        if (len(ph) >= 10 and ph in phones) or nm in names:
+            continue
+        if len(ph) >= 10:
+            phones.add(ph)
+        names.add(nm)
+        merged.append({
+            "responseId": rid,
+            "createTime": r.get("createTime"),
+            "lastSubmittedTime": r.get("lastSubmittedTime"),
+            "answers": {
+                ids["owner"]: {"questionId": ids["owner"], "textAnswers": {"answers": [{"value": owner}]}},
+                ids["org"]: {"questionId": ids["org"], "textAnswers": {"answers": [{"value": org}] if org else []}},
+                ids["from"]: {"questionId": ids["from"], "textAnswers": {"answers": [{"value": frm or "닥터펫"}]}},
+                ids["people"]: {"questionId": ids["people"], "textAnswers": {"answers": []}},
+            },
+        })
+    return merged
 
 
 def aggregate(responses, ids, intro_responses=None, intro_ids=None):
@@ -413,8 +522,12 @@ def main():
             ids = resolve_questions()
             intro_responses = fetch_responses(INTRO_FORM_ID)
             intro_ids = resolve_questions(INTRO_FORM_ID, INTRO_QUESTION_IDS, INTRO_TITLE_RULES)
-            # 기준선(sig)은 테스트 제외 전, 두 폼의 전체 응답 ID로 만든다 (check.sh와 같은 규칙).
-            sig_pairs = [(FORM_ID, r) for r in responses] + [(INTRO_FORM_ID, r) for r in intro_responses]
+            old_responses = fetch_responses(OLD_FORM_ID)
+            old_ids = resolve_questions(OLD_FORM_ID, OLD_QUESTION_IDS, OLD_TITLE_RULES)
+            # 기준선(sig)은 테스트 제외 전, 세 폼의 전체 응답 ID로 만든다 (check.sh와 같은 규칙).
+            sig_pairs = ([(FORM_ID, r) for r in responses]
+                         + [(INTRO_FORM_ID, r) for r in intro_responses]
+                         + [(OLD_FORM_ID, r) for r in old_responses])
             # 테스트로 잘못 들어간 응답은 tools/excluded_responses.txt의 응답 ID로 뺀다.
             exfile = os.path.join(os.path.dirname(os.path.abspath(__file__)), "excluded_responses.txt")
             if os.path.exists(exfile):
@@ -422,6 +535,9 @@ def main():
                     excl = {ln.split("#")[0].strip() for ln in f if ln.strip() and not ln.startswith("#")}
                     excl = {e for e in excl if e}
                 responses = [r for r in responses if str(r.get("responseId") or "") not in excl]
+            # 구 11문항 폼 응답은 entry 응답 형식으로 바꿔 합치되 기존 참여자와 중복은 뺀다.
+            responses = responses + merge_old_responses(
+                old_responses, old_ids, responses, ids, intro_responses, intro_ids)
         counts, kept, total, intro_kept = aggregate(responses, ids, intro_responses, intro_ids)
     except Exception as e:
         print("집계 실패: %r" % (e,), file=sys.stderr)
