@@ -107,6 +107,9 @@
   .hint:empty{display:none}
   .hint:empty{display:none}
   .bad{font-size:13.5px;color:var(--warn);margin:8px 0 0;font-weight:600}
+  .totalpill{display:inline-flex;align-items:center;justify-content:center;gap:6px;max-width:100%;padding:5px 14px;border-radius:999px;
+    background:#FFFFFF;border:1.5px solid #67E8F9;color:#0E7490;font-size:14.5px;font-weight:800;letter-spacing:-.2px;line-height:1.3}
+  .totalpill b{color:#0F2744;font-size:18px;font-weight:900;margin:0 1px}
 
   .adds{background:#F5FAF9;border:1.5px dashed #B7CFCB;border-radius:14px;padding:12px}
   .addsCap{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--navy);line-height:1.3}
@@ -234,6 +237,9 @@
 
   <section id="fromSec">
     <div id="fromBox" style="padding:7px 12px;background:#ECFEFF;border-radius:10px;border:1px solid #A5F3FC">
+      <div id="totalBadge" style="display:none;text-align:center;margin:2px 0 8px">
+        <span class="totalpill"><span aria-hidden="true">🎉</span><span>지금까지 <b id="totalCountNum">513</b>명 참여 중</span></span>
+      </div>
       <label class="f" style="margin-bottom:0"><span id="fromLabel" style="color:#0E7490;font-weight:800">🎉 초대해 주신 분 (선택)</span>
         <input type="text" id="ownerFrom" placeholder="링크로 들어오면 자동으로 채워져요">
         <p class="hint" id="fromHint" style="display:none;color:#0E7490;font-weight:700;margin:6px 0 0"></p>
@@ -1213,7 +1219,8 @@ function getCounts(){
       .then(r => r.ok ? r.json() : null)
       .then(d => { try{ if (d) localStorage.setItem("drpetCounts", JSON.stringify({at:Date.now(), data:d})); }catch(e){} return d; }))
       .then(d => {
-        if (d && typeof d.rows === "number") TOTAL_ROWS = d.rows;
+        const kept = (d && typeof d.kept === "number") ? d.kept : (d && typeof d.rows === "number" ? d.rows : null);
+        if (kept !== null) TOTAL_ROWS = kept;   /* 기준선 209 + kept = 지금까지 참여 중인 수 */
         if (d && typeof d.total === "number") TOTAL_N = d.total;  /* 폼으로 참여한 서로 다른 제출자 수 */
         else if (d && d.counts){ let s = 0; for (const k in d.counts) s += (d.counts[k].n || 0); TOTAL_N = s; }
         return d;
@@ -1256,6 +1263,18 @@ async function updateMyCount(){
     : "아직 내 링크로 참여한 분이 없어요. 아래 버튼으로 링크를 보내 보세요.";
   box.hidden = false;
 }
+/* 기본 주소(?from= 없음)로 들어와도 상단에 '지금까지 N명 참여 중'을 항상 표시 */
+let totalCountReady = false;
+async function updateTotalCount(){
+  const badge = $("totalBadge");
+  if (!badge) return;
+  const d = await getCounts();
+  if (!d) return;
+  const totalShown = TOTAL_ROWS > 0 ? (209 + TOTAL_ROWS) : 0;
+  if (totalShown <= 0) return;
+  $("totalCountNum").textContent = String(totalShown);
+  if (!totalCountReady){ totalCountReady = true; badge.style.display = "block"; }
+}
 async function updateFromCount(fromName){
   const fh = $("fromHint");
   if (!fh || !fromName) return;
@@ -1263,13 +1282,17 @@ async function updateFromCount(fromName){
   const base = fromName.trim() === "닥터펫" ? 209 : 0;
   /* 개인 초대자는 해당 원장의 실제 집계 인원(c.n)으로 표시 (닥터펫은 base + 전체 줄 수) */
   const shown = base > 0 ? base + TOTAL_ROWS : (c ? (c.n || 0) : 0);
-  if (shown > 0 && fh.dataset.base){
+  const totalShown = TOTAL_ROWS > 0 ? (209 + TOTAL_ROWS) : 0;
+  if (!fh.dataset.base) return;
+  if (shown > 0){
     /* 지명 링크(?from=·?c=)로 들어온 경우에도, 초대자 누적 숫자 아래에 전체 누적 인원(기준선 209 + counts.json kept)을 작은 줄로 함께 보여 준다 */
-    const totalShown = TOTAL_ROWS > 0 ? (209 + TOTAL_ROWS) : 0;
     const totalLine = (base === 0 && totalShown > 0)
       ? '<span style="display:block;font-size:13px;font-weight:700;color:#0E7490;opacity:.78;margin-top:2px">전체 누적 ' + totalShown + '명 참여 중</span>'
       : '';
-    $("fromLabel").innerHTML = fh.dataset.base + '<span style="display:block;font-size:14px;font-weight:700;color:#0E7490;opacity:.85;margin-top:4px">지금까지 ' + shown + '명 참여</span>' + totalLine;
+    $("fromLabel").innerHTML = fh.dataset.base + '<span style="display:block;font-size:14px;font-weight:700;color:#0E7490;opacity:.85;margin-top:4px">지금까지 ' + shown + '명 참여' + (base > 0 ? ' 중' : '') + '</span>' + totalLine;
+  } else if (totalShown > 0){
+    /* 개인 초대자 본인 집계가 아직 0명이어도, 지금까지 전체 참여 수는 항상 보여 준다 */
+    $("fromLabel").innerHTML = fh.dataset.base + '<span style="display:block;font-size:14px;font-weight:700;color:#0E7490;opacity:.85;margin-top:4px">지금까지 ' + totalShown + '명 참여 중</span>';
   }
 }
 
@@ -1349,6 +1372,9 @@ function updateOrgLabel(){
       fh.style.display = "none";
       updateFromCount(from);
     }
+  } else {
+    /* 기본 주소(https://entry.drpet.kr/)로 들어온 경우: 초대해 주신 분 입력칸은 그대로 두고 상단에 전체 참여 수를 표시 */
+    updateTotalCount();
   }
   const pn = (q.get("name") || "").trim();
   const po = (q.get("org") || "").trim();

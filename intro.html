@@ -202,7 +202,7 @@
 <header>
   <div class="wrap">
     <h1>닥터펫 원장·수의사 사전 참여</h1>
-    <p class="countline"><span class="dot" aria-hidden="true"></span><span>지금까지 <b id="countNum">434</b>명 참여 중</span></p>
+    <p class="countline"><span class="dot" aria-hidden="true"></span><span>지금까지 <b id="countNum">513</b>명 참여 중</span></p>
     <div class="refbadge" id="refBadge" hidden></div>
     <ul class="perks">
       <li>가입비·이용료·수수료 <b>평생 0원</b></li>
@@ -373,9 +373,9 @@ if (SRC_REF){
   $("refField").hidden = true;
 }
 
-/* ---------- 지금까지 참여 중인 수 (기준선 209 + counts.json kept / 실패 시 434) ---------- */
+/* ---------- 지금까지 참여 중인 수 (기준선 209 + counts.json kept / 실패 시 513) ---------- */
 (function loadCount(){
-  const BASE = 209, FALLBACK = 434;
+  const BASE = 209, FALLBACK = 513;
   $("countNum").textContent = String(FALLBACK);
   if (typeof fetch !== "function") return;
   fetch("counts.json?t=" + (Date.now() / 60000 | 0), { cache: "default" })
