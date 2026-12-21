@@ -3,6 +3,7 @@
 
 입력
   - 구글 폼 1fXwnWWJf1bTAEFHkAXwj5EnTa5DWFcEuRfpsoXoNW3s 응답 (gog --readonly forms responses list)
+  - intro.html 새 구글 폼 1sxT7l5xY5dhDBF7A6RXS30XuQnxO1C6T4_uyVdjS9gI 응답도 함께 읽어 합산한다.
   - 또는 --fixture 파일 (테스트용: {"responses": [...]} 또는 응답 배열)
 
 출력 counts.json
@@ -26,11 +27,14 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
 
 FORM_ID = "1fXwnWWJf1bTAEFHkAXwj5EnTa5DWFcEuRfpsoXoNW3s"
+# intro.html 이 쓰는 새 구글 폼 (2026-12-21~)
+INTRO_FORM_ID = "1sxT7l5xY5dhDBF7A6RXS30XuQnxO1C6T4_uyVdjS9gI"
 
 # gog forms get 으로 제목을 보고 다시 찾는다. 찾지 못하면 아래 기본값을 쓴다.
 QUESTION_IDS = {
@@ -59,6 +63,29 @@ SELF_ONLY = "직접소개없이참여"  # 폼에 들어가는 '소개 없이 본
 # 지명 링크(?c=1~4)로 초대한 원장님들: 아직 한 명도 안 들어와도 본인 화면에 숫자가 뜨게 항상 넣는다.
 NAMED = ("최춘기", "오상혁", "곡경문", "강은미")
 TEST_WORDS = ("테스트", "test", "dummy", "확인용")
+
+# intro.html 새 폼 필드 (gog forms get 1sxT7l5x... 의 questionId)
+INTRO_QUESTION_IDS = {
+    "ref": "134e66d1",      # 소개자
+    "role": "17e7462a",     # 구분 (동물병원 원장 / 수의사)
+    "owner": "72ceab1e",    # 본인 성함
+    "org": "18853638",      # 병원명
+    "area": "7a0d8f96",     # 지역
+    "phone": "4398fe11",    # 연락처
+    "people": "697b1d77",   # 함께 추천·참여하는 원장·수의사 명단
+}
+INTRO_TITLE_RULES = (
+    ("ref", ("소개자",)),
+    ("role", ("구분",)),
+    ("owner", ("성함",)),
+    ("org", ("병원명",)),
+    ("area", ("지역",)),
+    ("phone", ("휴대전화",)),
+    ("people", ("추천",)),
+)
+# 새 폼 초기 실측 테스트 5건 제외 기준 (이 시각 이전 응답 + 테스트 전화번호)
+INTRO_TEST_CUTOFF = "2026-12-21T03:20:00Z"
+INTRO_TEST_PHONES = {"01020449220", "01022223333", "01011116666"}
 
 KST = timezone(timedelta(hours=9))
 
@@ -111,10 +138,14 @@ def _load_saved(data):
     return None
 
 
-def fetch_responses():
+def _digits(s):
+    return re.sub(r"\D", "", s or "")
+
+
+def fetch_responses(form_id=FORM_ID):
     responses, page = [], ""
     while True:
-        args = ["forms", "responses", "list", FORM_ID, "--json", "--max", "1000"]
+        args = ["forms", "responses", "list", form_id, "--json", "--max", "1000"]
         if page:
             args += ["--page", page]
         data = _run_gog(args).get("data") or {}
@@ -130,17 +161,18 @@ def fetch_responses():
     return responses
 
 
-def resolve_questions():
-    ids = dict(QUESTION_IDS)
+def resolve_questions(form_id=FORM_ID, defaults=None, rules=None):
+    ids = dict(defaults if defaults is not None else QUESTION_IDS)
+    rules = rules or TITLE_RULES
     try:
-        form = ((_run_gog(["forms", "get", FORM_ID, "--json"]).get("data") or {}).get("form") or {})
+        form = ((_run_gog(["forms", "get", form_id, "--json"]).get("data") or {}).get("form") or {})
         found = {}
         for it in form.get("items") or []:
             title = (it.get("title") or "").replace(" ", "")
             qid = ((it.get("questionItem") or {}).get("question") or {}).get("questionId")
             if not qid:
                 continue
-            for key, words in TITLE_RULES:
+            for key, words in rules:
                 if key not in found and any(w in title for w in words):
                     found[key] = qid
         ids.update(found)
@@ -161,14 +193,35 @@ def _answer(resp, qid):
     return "\n".join(vals)
 
 
-def aggregate(responses, ids):
+def intro_is_test(r, ids):
+    """intro 새 폼의 테스트 응답인지 판정한다 (초기 실측 5건·테스트 전화번호·테스트 문구)."""
+    name = _answer(r, ids["owner"]).strip()
+    org = _answer(r, ids["org"]).strip()
+    ref = _answer(r, ids["ref"]).strip()
+    blob = " ".join([name, org, ref]).lower()
+    if any(w in blob for w in TEST_WORDS):
+        return True
+    if _digits(_answer(r, ids["phone"])) in INTRO_TEST_PHONES:
+        return True
+    t = str(r.get("createTime") or r.get("lastSubmittedTime") or "")
+    if t and t < INTRO_TEST_CUTOFF:
+        return True
+    return False
+
+
+def aggregate(responses, ids, intro_responses=None, intro_ids=None):
     """초대자별로 1·2·3차 추천 계보를 따라가며 제출자 수와 명단 인원을 센다.
 
-    연담: 응답의 "링크를 보내주신 분"(from) → 제출자(owner).
+    연담(기존 폼): 응답의 "링크를 보내주신 분"(from) → 제출자(owner).
       t1 = 내 링크로 직접 들어온 제출자
       t2 = 그 t1 사람의 링크로 들어온 제출자
       t3 = 그 t2 사람의 링크로 들어온 제출자
     n = t1+t2+t3 (서로 다른 제출자), people = p1+p2+p3 (소개 명단 줄 수).
+
+    intro 새 폼(2026-12-21~): 소개자(ref) → 본인(owner).
+      · 같은 본인(성함+연락처)이 다시 제출해도 본인은 1명으로 센다.
+      · 각 제출에 적힌 추천 명단 줄('직접 소개 없이 참여' 제외)은 모두 더한다.
+      · kept = 기존 폼 유효 응답 수 + (새 폼 고유 본인 수 + 새 폼 명단 줄 수).
     """
     edges = {}          # 초대자 -> set(제출자)
     lines_by = {}       # 초대자 -> set((제출자, 명단 줄))
@@ -206,6 +259,40 @@ def aggregate(responses, ids):
             lines_by.setdefault(fn, set()).add((on, line))
             lines_owner.setdefault(on, set()).add(line)
 
+    intro_kept = 0
+    if intro_responses and intro_ids:
+        intro_people = set()    # (성함, 연락처) 고유 본인
+        intro_lines = 0         # 추천 명단 줄 수 합
+        for r in intro_responses:
+            if intro_is_test(r, intro_ids):
+                continue
+            owner = _answer(r, intro_ids["owner"]).strip()
+            phone = _digits(_answer(r, intro_ids["phone"]))
+            ref = _answer(r, intro_ids["ref"]).strip()
+            ppl = _answer(r, intro_ids["people"]).strip()
+            on = normalize_name(owner)
+            if not on and not phone:
+                continue
+            fn = normalize_name(ref) or "닥터펫"
+            owner_key = on or ("tel:" + phone)
+            intro_people.add((owner_key, phone))
+            if on:
+                all_submitters.add(on)
+            edges.setdefault(fn, set()).add(owner_key)
+            rows_by[fn] = rows_by.get(fn, 0) + 1
+            rows_by_owner[owner_key] = rows_by_owner.get(owner_key, 0) + 1
+            for raw_line in ppl.splitlines():
+                line = " ".join(raw_line.split())
+                if not line:
+                    continue
+                if line.replace(" ", "") == SELF_ONLY:
+                    continue
+                intro_lines += 1
+                lines_by.setdefault(fn, set()).add((owner_key, line))
+                lines_owner.setdefault(owner_key, set()).add(line)
+        intro_kept = len(intro_people) + intro_lines
+        kept += intro_kept
+
     counts = {}
     for nm in NAMED:
         counts[name_hash(nm)] = {"rows": 0, "n": 0, "people": 0, "t1": 0, "t2": 0, "t3": 0, "p1": 0, "p2": 0, "p3": 0}
@@ -233,11 +320,13 @@ def aggregate(responses, ids):
             "t1": n1, "t2": len(t2), "t3": len(t3),
             "p1": p1, "p2": p2, "p3": p3,
         }
-    return counts, kept, len(all_submitters)
+    return counts, kept, len(all_submitters), intro_kept
 
 
-def response_sig(responses):
-    ids = sorted(str(r.get("responseId") or r.get("lastSubmittedTime") or "") for r in responses)
+def response_sig(pairs):
+    """(form_id, response) 목록의 응답 ID 기준선 sig. check.sh 와 같은 규칙(formId:responseId)."""
+    ids = sorted("%s:%s" % (fid, (r.get("responseId") or r.get("lastSubmittedTime") or "") if isinstance(r, dict) else r)
+                 for fid, r in pairs)
     return hashlib.sha256("\n".join(ids).encode("utf-8")).hexdigest()[:16]
 
 
@@ -250,6 +339,7 @@ def main():
     args = ap.parse_args()
 
     try:
+        intro_responses, intro_ids = [], None
         if args.fixture:
             with open(args.fixture, encoding="utf-8") as f:
                 raw = json.load(f)
@@ -257,9 +347,14 @@ def main():
             if not isinstance(responses, list):
                 raise RuntimeError("fixture에 응답 배열이 없습니다")
             ids = dict(QUESTION_IDS)
+            sig_pairs = [(FORM_ID, r) for r in responses]
         else:
-            responses = fetch_responses()
+            responses = fetch_responses(FORM_ID)
             ids = resolve_questions()
+            intro_responses = fetch_responses(INTRO_FORM_ID)
+            intro_ids = resolve_questions(INTRO_FORM_ID, INTRO_QUESTION_IDS, INTRO_TITLE_RULES)
+            # 기준선(sig)은 테스트 제외 전, 두 폼의 전체 응답 ID로 만든다 (check.sh와 같은 규칙).
+            sig_pairs = [(FORM_ID, r) for r in responses] + [(INTRO_FORM_ID, r) for r in intro_responses]
             # 테스트로 잘못 들어간 응답은 tools/excluded_responses.txt의 응답 ID로 뺀다.
             exfile = os.path.join(os.path.dirname(os.path.abspath(__file__)), "excluded_responses.txt")
             if os.path.exists(exfile):
@@ -267,7 +362,7 @@ def main():
                     excl = {ln.split("#")[0].strip() for ln in f if ln.strip() and not ln.startswith("#")}
                     excl = {e for e in excl if e}
                 responses = [r for r in responses if str(r.get("responseId") or "") not in excl]
-        counts, kept, total = aggregate(responses, ids)
+        counts, kept, total, intro_kept = aggregate(responses, ids, intro_responses, intro_ids)
     except Exception as e:
         print("집계 실패: %r" % (e,), file=sys.stderr)
         return 1
@@ -290,16 +385,16 @@ def main():
         f.write("\n")
     os.replace(tmp, args.out)
 
-    sig = response_sig(responses)
+    sig = response_sig(sig_pairs)
     if args.state:
         st_tmp = args.state + ".tmp"
         with open(st_tmp, "w", encoding="utf-8") as f:
-            json.dump({"sig": sig, "count": len(responses), "at": now}, f, ensure_ascii=False)
+            json.dump({"sig": sig, "count": len(sig_pairs), "at": now}, f, ensure_ascii=False)
             f.write("\n")
         os.replace(st_tmp, args.state)
 
     print(json.dumps({
-        "ok": True, "responses": len(responses), "kept": kept,
+        "ok": True, "responses": len(sig_pairs), "kept": kept, "intro_kept": intro_kept,
         "total": total, "inviters": len(counts), "sig": sig, "updated": now,
     }, ensure_ascii=False))
     return 0

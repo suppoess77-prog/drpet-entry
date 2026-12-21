@@ -1212,7 +1212,12 @@ async function updateFromCount(fromName){
   /* 개인 초대자는 해당 원장의 실제 집계 인원(c.n)으로 표시 (닥터펫은 base + 전체 줄 수) */
   const shown = base > 0 ? base + TOTAL_ROWS : (c ? (c.n || 0) : 0);
   if (shown > 0 && fh.dataset.base){
-    $("fromLabel").innerHTML = fh.dataset.base + '<span style="display:block;font-size:14px;font-weight:700;color:#0E7490;opacity:.85;margin-top:4px">지금까지 ' + shown + '명 참여</span>';
+    /* 지명 링크(?from=·?c=)로 들어온 경우에도, 초대자 누적 숫자 아래에 전체 누적 인원(기준선 209 + counts.json kept)을 작은 줄로 함께 보여 준다 */
+    const totalShown = TOTAL_ROWS > 0 ? (209 + TOTAL_ROWS) : 0;
+    const totalLine = (base === 0 && totalShown > 0)
+      ? '<span style="display:block;font-size:13px;font-weight:700;color:#0E7490;opacity:.78;margin-top:2px">전체 누적 ' + totalShown + '명 참여 중</span>'
+      : '';
+    $("fromLabel").innerHTML = fh.dataset.base + '<span style="display:block;font-size:14px;font-weight:700;color:#0E7490;opacity:.85;margin-top:4px">지금까지 ' + shown + '명 참여</span>' + totalLine;
   }
 }
 
