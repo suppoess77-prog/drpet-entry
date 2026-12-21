@@ -841,7 +841,16 @@
   function refreshMyLink(){
     const nm = $("vetName").value.trim();
     const sec = $("myLink");
-    if (!nm){ sec.hidden = true; return; }
+    if (!nm){
+      sec.hidden = true;
+      $("myShareUrl").textContent = ""; $("myShareUrl").dataset.url = "";
+      $("myVetBizLink").textContent = ""; $("myVetBizLink").dataset.url = "";
+      $("myBizPreviewLink").setAttribute("href", "?type=biz");
+      $("myShareHint").textContent = "";
+      $("myPreview").innerHTML = "";
+      renderMyCnt($("myLinkCnt"), "");
+      return;
+    }
     const oc = ownerCode(nm);
     setLink($("myShareUrl"), DEMO_BASE + "?" + oc.disp, DEMO_BASE + "?" + oc.enc);
     setLink($("myVetBizLink"), DEMO_BASE + "?" + oc.disp + "&type=biz", DEMO_BASE + "?" + oc.enc + "&type=biz");
@@ -858,7 +867,11 @@
     const nm = $("bizName").value.trim();
     const title = $("bizTitle").value.trim();
     const sec = $("bizMyLink");
-    if (!nm){ sec.hidden = true; return; }
+    if (!nm){
+      sec.hidden = true;
+      $("bizMyUrl").textContent = ""; $("bizMyUrl").dataset.url = "";
+      return;
+    }
     const dispQ = "from=" + nm + "&r=" + title;
     const encQ  = "from=" + encodeURIComponent(nm) + "&r=" + encodeURIComponent(title);
     setLink($("bizMyUrl"), DEMO_BASE + "?" + dispQ + "&type=biz", DEMO_BASE + "?" + encQ + "&type=biz");
