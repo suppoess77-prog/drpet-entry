@@ -29,13 +29,9 @@
     background:var(--navy); color:#fff;
     padding:calc(18px + env(safe-area-inset-top)) 18px 18px;
   }
-  .trust{
-    display:inline-block;margin:0 0 10px;padding:5px 12px;border-radius:999px;
-    background:#0E8F83;color:#FFFFFF;font-size:13px;font-weight:700;
-    letter-spacing:-.2px;line-height:1.4;max-width:100%;overflow-wrap:anywhere;
-  }
   header h1{margin:0;font-size:22px;letter-spacing:-.4px;line-height:1.3}
-  .countline{display:flex;align-items:center;gap:7px;margin:10px 0 0;font-size:15px;color:#D6E2EE}
+  .countline{display:inline-flex;align-items:center;gap:7px;margin:10px 0 0;padding:4px 12px 4px 11px;border-radius:999px;
+    background:#1B3A5C;border:1px solid #2F6090;font-size:14.5px;color:#D6E2EE;letter-spacing:-.1px;max-width:100%}
   .countline b{color:#FFFFFF;font-size:17px;font-weight:800}
   .countline .dot{width:8px;height:8px;border-radius:50%;background:#34D399;box-shadow:0 0 0 4px rgba(52,211,153,.18);flex:0 0 auto}
   .refbadge{
@@ -169,7 +165,6 @@
 
 <header>
   <div class="wrap">
-    <div class="trust">대한수의사회 수의사장터 공식 출범 제휴 · 무료 사전 혜택</div>
     <h1>닥터펫 원장·수의사 사전 참여</h1>
     <p class="countline"><span class="dot" aria-hidden="true"></span><span>지금까지 <b id="countNum">434</b>명 참여 중</span></p>
     <div class="refbadge" id="refBadge" hidden></div>
