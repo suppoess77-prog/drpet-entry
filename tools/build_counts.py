@@ -20,6 +20,9 @@
   - 초대자 = 응답의 "링크를 보내주신 분 성함" 값을 normalize_name 한 것.
     n      = 그 링크로 들어와 제출한 서로 다른 사람(소개자(파트너) 성함) 수
     people = 그 링크를 통해 제출된 소개 명단에 적힌 사람 수('직접 소개 없이 참여' 제외)
+  - intro 새 폼(1sxT7l5x…)은 소개자(ref) 링크로 직접 들어온 본인(연락처 기준 고유 인원)을
+    초대자의 1차(t1·p1)로, 그 1차 분이 추천 명단에 적은 사람들을 초대자의 2차(t2·p2)로 센다.
+    추천 명단에 적힌 사람은 추천한 본인의 1차(t1·p1)로도 잡힌다(예: 김동후의 16명).
   - 테스트 응답 제외: 소개자 성함·소속·링크를 보내주신 분에 테스트/test/dummy/확인용이 들어간 응답
   - 중복 제거: 같은 사람이 같은 명단 줄을 다시 보낸 경우 1명으로 센다.
 """
@@ -105,6 +108,38 @@ def normalize_name(s):
 
 def name_hash(name):
     return hashlib.sha256(name.encode("utf-8")).hexdigest()
+
+
+# 추천 명단 한 줄에서 직함 토큰은 사람 이름이 아니므로 건너뛴다.
+ROLE_TOKENS = {"원장", "원장님", "부원장", "수의사", "선생님", "직원", "대표", "님"}
+
+
+def line_person_name(line):
+    """intro 추천 명단 한 줄에서 사람 이름을 뽑아 normalize_name 한다. 못 뽑으면 ''.
+
+    형식이 제각각이라(예: '원장 / 송경준 / 엘로이동물병원 / …', '서영진원장 에스동물병원 …',
+    '권오훈 동행동물병원 …') 첫 토큰이 직함이면 두 번째 토큰을, 아니면 첫 토큰을 이름으로 본다.
+    """
+    s = " ".join((line or "").split())
+    if not s:
+        return ""
+    parts = [p.strip() for p in s.split("/") if p.strip()]
+    if not parts:
+        return ""
+    first = parts[0].replace(" ", "")
+    if first in ROLE_TOKENS:
+        cand = parts[1] if len(parts) > 1 else ""
+    else:
+        cand = parts[0]
+    if "/" not in s:
+        toks = cand.split()
+        cand = toks[0] if toks else cand
+    nm = normalize_name(cand)
+    if not nm or nm in ROLE_TOKENS or len(nm) > 8:
+        return ""
+    if not re.fullmatch(r"[가-힣A-Za-z·.]{1,8}", nm):
+        return ""
+    return nm
 
 
 def _run_gog(args, timeout=60):
@@ -220,11 +255,14 @@ def aggregate(responses, ids, intro_responses=None, intro_ids=None):
 
     intro 새 폼(2026-12-21~): 소개자(ref) → 본인(owner).
       · 같은 본인(연락처, 없으면 성함)이 다시 제출해도 본인은 1명으로 센다.
-      · 각 제출에 적힌 추천 명단 줄('직접 소개 없이 참여' 제외)은 모두 더한다.
+        (이름 오타를 고쳐 다시 낸 경우 가장 최근 제출의 성함을 대표 이름으로 쓴다.)
+      · ref 링크로 직접 들어온 본인은 초대자의 1차(t1·p1)에 들어간다.
+      · 그 본인이 추천 명단에 적은 사람('직접 소개 없이 참여' 제외)은
+        추천한 본인의 1차(t1·p1)이자 초대자의 2차(t2·p2)다(계보를 따라 3차까지 이어진다).
       · kept = 기존 폼 유효 응답 수 + (새 폼 고유 본인 수 + 새 폼 명단 줄 수).
     """
-    edges = {}          # 초대자 -> set(제출자)
-    lines_by = {}       # 초대자 -> set((제출자, 명단 줄))
+    edges = {}          # 초대자 -> set(초대받은 사람: 제출자 또는 intro 추천 명단 사람)
+    lines_by = {}       # 기존 폼: 초대자 -> set((제출자, 명단 줄))
     all_submitters = set()  # 폼으로 참여한 서로 다른 제출자 (초대자 무관, 전체 고유 수)
     kept = 0
     rows_by = {}        # 초대자 -> 그 링크로 들어온 제출 줄 수 (중복 포함)
@@ -260,9 +298,9 @@ def aggregate(responses, ids, intro_responses=None, intro_ids=None):
             lines_owner.setdefault(on, set()).add(line)
 
     intro_kept = 0
+    reco_nodes = set()      # intro 추천 명단에 적혀 계보 노드가 된 사람들
     if intro_responses and intro_ids:
-        intro_people = set()    # 본인 1명 키: 연락처(있으면) 또는 성함 — 이름 오타 정정 재제출도 같은 본인으로 센다
-        intro_lines = 0         # 추천 명단 줄 수 합
+        items = []              # 테스트 아닌 intro 응답을 시간순으로 다룰 준비
         for r in intro_responses:
             if intro_is_test(r, intro_ids):
                 continue
@@ -274,23 +312,43 @@ def aggregate(responses, ids, intro_responses=None, intro_ids=None):
             if not on and not phone:
                 continue
             fn = normalize_name(ref) or "닥터펫"
-            owner_key = on or ("tel:" + phone)
             person_key = ("tel:" + phone) if len(phone) >= 10 else ("name:" + on)
-            intro_people.add(person_key)
-            if on:
-                all_submitters.add(on)
-            edges.setdefault(fn, set()).add(owner_key)
-            rows_by[fn] = rows_by.get(fn, 0) + 1
-            rows_by_owner[owner_key] = rows_by_owner.get(owner_key, 0) + 1
+            lines = []
             for raw_line in ppl.splitlines():
                 line = " ".join(raw_line.split())
                 if not line:
                     continue
                 if line.replace(" ", "") == SELF_ONLY:
                     continue
+                lines.append(line)
+            items.append({
+                "fn": fn, "on": on, "person_key": person_key, "lines": lines,
+                "t": str(r.get("createTime") or r.get("lastSubmittedTime") or ""),
+            })
+        # 같은 사람(연락처)이 이름을 잘못 적어 다시 제출한 경우 가장 최근 제출의 성함을 대표 이름으로 쓴다.
+        canon = {}
+        for it in sorted(items, key=lambda x: x["t"]):
+            if it["on"]:
+                canon[it["person_key"]] = it["on"]
+        intro_people = set()    # 본인 1명 키: 연락처(있으면) 또는 성함 — 이름 오타 정정 재제출도 같은 본인으로 센다
+        intro_lines = 0         # 추천 명단 줄 수 합
+        for it in items:
+            fn = it["fn"]
+            pkey = it["person_key"]
+            name = canon.get(pkey) or pkey
+            intro_people.add(pkey)
+            if it["on"]:
+                all_submitters.add(name)
+            # ref 링크로 직접 들어온 본인 → 초대자의 1차
+            edges.setdefault(fn, set()).add(name)
+            rows_by[fn] = rows_by.get(fn, 0) + 1
+            rows_by_owner[name] = rows_by_owner.get(name, 0) + 1
+            # 그 본인이 추천 명단에 적은 사람 → 본인의 1차이자 초대자의 2차
+            for line in it["lines"]:
                 intro_lines += 1
-                lines_by.setdefault(fn, set()).add((owner_key, line))
-                lines_owner.setdefault(owner_key, set()).add(line)
+                child = line_person_name(line) or ("line:" + line)
+                reco_nodes.add(child)
+                edges.setdefault(name, set()).add(child)
         intro_kept = len(intro_people) + intro_lines
         kept += intro_kept
 
@@ -310,9 +368,10 @@ def aggregate(responses, ids, intro_responses=None, intro_ids=None):
         # 지명 링크(?c=번호)로 들어와 그 이름으로 제출된 줄과 명단은 그 원장님 것도 함께 센다
         # → 원장님이 본인 링크 화면에서 자기 숫자를 볼 수 있게.
         o_lines = len(lines_owner.get(root, ()))
-        p1 = len(lines_by.get(root, ())) + o_lines
-        p2 = sum(len(lines_by.get(a, ())) for a in t1)
-        p3 = sum(len(lines_by.get(a, ())) for a in t2)
+        # intro 추천 명단 사람은 계보 단계(1·2·3차)의 명단 인원으로 센다.
+        p1 = len(lines_by.get(root, ())) + o_lines + len(t1 & reco_nodes)
+        p2 = sum(len(lines_by.get(a, ())) for a in t1) + len(t2 & reco_nodes)
+        p3 = sum(len(lines_by.get(a, ())) for a in t2) + len(t3 & reco_nodes)
         n1 = len(t1) + o_lines
         counts[name_hash(root)] = {
             "rows": rows_by.get(root, 0) + rows_by_owner.get(root, 0),
