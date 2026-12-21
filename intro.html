@@ -287,13 +287,21 @@ function normPhone(v){
   return (v || "").trim();
 }
 
-/* ---------- 소개자(?ref=) ---------- */
+/* ---------- 소개자(?ref=) · 내부 추적 코드(?src=) ---------- */
+const SRC_MAP = { "1": "최춘기", "2": "오상혁", "3": "곡경문", "4": "강은미" };
 let REF = "";
+let SRC_REF = "";
 try{
   const q = new URLSearchParams(location.search);
   REF = (q.get("ref") || "").trim().slice(0, 40);
-}catch(e){ REF = ""; }
-if (REF){
+  const src = (q.get("src") || "").trim();
+  if (Object.prototype.hasOwnProperty.call(SRC_MAP, src)) SRC_REF = SRC_MAP[src];
+}catch(e){ REF = ""; SRC_REF = ""; }
+if (SRC_REF){
+  /* 내부 추적 코드: 화면에는 실명을 띄우지 않고, 제출 시 소개자 칸에만 자동 전송 */
+  $("refBadge").hidden = true;
+  $("refField").hidden = true;
+} else if (REF){
   const who = (REF === "닥터펫" || /(님|원장|대표|선생)$/.test(REF)) ? REF : REF + " 원장님";
   $("refBadge").textContent = "소개해 주신 분: " + who;
   $("refBadge").hidden = false;
@@ -400,7 +408,7 @@ function buildFields(){
   const hospital = $("hospital").value.trim();
   const area = $("area").value.trim();
   const phone = normPhone($("phone").value);
-  const ref = REF || $("refInput").value.trim();
+  const ref = SRC_REF || REF || $("refInput").value.trim();
 
   const lines = [];
   rowsBox.querySelectorAll(".row").forEach(row=>{
