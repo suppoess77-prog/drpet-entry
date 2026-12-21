@@ -42,6 +42,11 @@
     background:rgba(255,212,0,.12); border:1px solid rgba(255,212,0,.35);
   }
   .resetrow{display:flex; justify-content:flex-end; margin:6px 0 0}
+  .restoren{
+    margin:12px 0 0; padding:9px 12px; border-radius:12px; text-align:center;
+    background:#E6F7F4; border:1px solid #BFE9E1; color:var(--teal-d);
+    font-size:13px; font-weight:700; line-height:1.45;
+  }
   .resetbtn{
     font:inherit; font-size:11.5px; font-weight:700; line-height:1.3; color:#FFE9A8;
     background:rgba(15,39,68,.25); border:1px solid rgba(255,212,0,.45); border-radius:999px;
@@ -269,6 +274,7 @@
 
 <!-- ① 첫 화면: 동물병원·수의사 참여 (기존 index.html 흐름 그대로) -->
 <main class="wrap" id="screenVet">
+  <p class="restoren" id="restoreNoteVet" hidden>이미 참여하신 정보가 복원되었어요 · 추가 동료를 적거나 바로 초대하세요.</p>
   <div class="topline"><span class="mini-invite" id="miniInviteVet"></span></div>
 
   <section class="sec" style="padding:12px 14px">
@@ -336,6 +342,13 @@
     <button class="ghost" id="myShareBtn" type="button">카톡으로 초대하기</button>
     <p class="hint" id="myShareHint"></p>
     <div id="myPreview"></div>
+    <div class="share bizinv" id="myBizInvite" style="margin:12px 0 0">
+      <h3>🏢 거래처·아는 기업 초대하기</h3>
+      <p class="hint">거래처나 아는 기업에 이 링크를 보내면, <b>원장님 초대 코드 그대로</b> 기업 전용 참여 화면이 열려요.</p>
+      <div class="url" id="myVetBizLink"></div>
+      <button class="primary copybtn" id="myVetBizCopyBtn" type="button">복사</button>
+      <a class="ghost" id="myBizPreviewLink" href="?type=biz">기업 화면 미리보기 ›</a>
+    </div>
   </section>
 
   <p class="demo-note">이 화면은 예시(데모)입니다. 테스트 전용 저장 공간에 실제 저장됩니다 (운영 명단과 분리)</p>
@@ -343,6 +356,7 @@
 
 <!-- ② 기업 전용 참여 화면 (?type=biz 또는 #biz 로 바로 열림) -->
 <main class="wrap" id="screenBiz" hidden>
+  <p class="restoren" id="restoreNoteBiz" hidden>이미 참여하신 기업 정보가 복원되었어요 · 기업용 초대 링크로 바로 초대하세요.</p>
   <div class="topline"><span class="mini-invite" id="miniInviteBiz"></span></div>
 
   <div class="invite" id="inviteBiz"></div>
@@ -376,6 +390,13 @@
     <label class="f" style="margin-bottom:0"><span>휴대전화 *</span>
       <input type="tel" inputmode="numeric" id="bizPhone" placeholder="01012345678" autocomplete="off">
     </label>
+  </section>
+
+  <section class="sec" id="bizMyLink" hidden>
+    <h2>기업용 내 초대 링크</h2>
+    <p class="hint">이 링크를 거래처·협력 기업에 보내면, 그 기업들도 기업 화면으로 바로 참여합니다.</p>
+    <div class="url" id="bizMyUrl"></div>
+    <button class="primary copybtn" id="bizMyCopyBtn" type="button">복사</button>
   </section>
 
   <p class="demo-note">이 화면은 예시(데모)입니다. 테스트 전용 저장 공간에 실제 저장됩니다 (운영 명단과 분리)</p>
@@ -508,6 +529,7 @@
     memo:    "entry.483218812"    /* 소개 명단 / 비고 */
   };
   const RECORDS_KEY = "drpetMultiDemoRecordsV1";
+  const OWNER_KEY = "drpetMultiDemoOwnerV1";
 
   function loadRecords(){
     try{
@@ -528,6 +550,17 @@
     return rec;
   }
   function inviterName(){ return inv ? inv.name : "닥터펫"; }
+
+  /* 재방문 시 본인 정보 자동 복원용 저장 (마지막으로 사전 참여한 내 정보 1건) */
+  function loadOwner(){
+    try{
+      const o = JSON.parse(localStorage.getItem(OWNER_KEY) || "null");
+      return (o && typeof o === "object") ? o : null;
+    }catch(e){ return null; }
+  }
+  function saveOwner(o){
+    try{ localStorage.setItem(OWNER_KEY, JSON.stringify(o)); return true; }catch(e){ return false; }
+  }
 
   /* 숨은 iframe POST → 테스트 전용 구글 폼 formResponse */
   function postToTestForm(values){
@@ -811,12 +844,28 @@
     if (!nm){ sec.hidden = true; return; }
     const oc = ownerCode(nm);
     setLink($("myShareUrl"), DEMO_BASE + "?" + oc.disp, DEMO_BASE + "?" + oc.enc);
+    setLink($("myVetBizLink"), DEMO_BASE + "?" + oc.disp + "&type=biz", DEMO_BASE + "?" + oc.enc + "&type=biz");
+    $("myBizPreviewLink").setAttribute("href", "?" + oc.enc + "&type=biz");
     renderMyCnt($("myLinkCnt"), nm);
     $("myPreview").innerHTML = previewHTML(nm, $("vetOrg").value.trim());
     sec.hidden = false;
   }
   $("vetName").addEventListener("input", refreshMyLink);
   $("vetOrg").addEventListener("input", refreshMyLink);
+
+  /* 기업 화면의 기업용 내 초대 링크 (복원 시 바로 표시) */
+  function refreshBizLink(){
+    const nm = $("bizName").value.trim();
+    const title = $("bizTitle").value.trim();
+    const sec = $("bizMyLink");
+    if (!nm){ sec.hidden = true; return; }
+    const dispQ = "from=" + nm + "&r=" + title;
+    const encQ  = "from=" + encodeURIComponent(nm) + "&r=" + encodeURIComponent(title);
+    setLink($("bizMyUrl"), DEMO_BASE + "?" + dispQ + "&type=biz", DEMO_BASE + "?" + encQ + "&type=biz");
+    sec.hidden = false;
+  }
+  $("bizName").addEventListener("input", refreshBizLink);
+  $("bizTitle").addEventListener("input", refreshBizLink);
 
   /* ---------------- 예시로 채우기 ---------------- */
   function fillVet(silent){
@@ -870,6 +919,7 @@
 
     /* 테스트 전용 저장: 테스트 구글 폼 POST + localStorage 기록 (해시로 바로 여는 미리보기는 저장하지 않음) */
     if (!auto){
+      saveOwner({ kind: "vet", name: name, phone: phone, org: org, role: vetRole || "" });
       addRecord({
         kind: "vet", inviter: inviterName(), inviterFull: invFull(), code: codeLabel,
         name: name, org: org, role: vetRole || "", lines: n
@@ -915,6 +965,7 @@
 
     /* 테스트 전용 저장: 테스트 구글 폼 POST + localStorage 기록 */
     if (!auto){
+      saveOwner({ kind: "biz", company: company, name: name, title: title, field: field, phone: phone });
       addRecord({
         kind: "biz", inviter: inviterName(), inviterFull: invFull(), code: codeLabel,
         name: name, org: company, role: field, title: title || ""
@@ -981,6 +1032,8 @@
     toast(ok ? "초대 링크가 복사되었습니다." : "복사가 안 됐어요. 링크를 길게 눌러 복사해 주세요.");
   }
   $("myCopyLinkBtn").addEventListener("click", function(){ copyLink($("myShareUrl")); });
+  $("myVetBizCopyBtn").addEventListener("click", function(){ copyLink($("myVetBizLink")); });
+  $("bizMyCopyBtn").addEventListener("click", function(){ copyLink($("bizMyUrl")); });
   $("vetCopyBtn").addEventListener("click", function(){ copyLink($("vetLink")); });
   $("vetBizCopyBtn").addEventListener("click", function(){ copyLink($("vetBizLink")); });
   $("bizCopyBtn").addEventListener("click", function(){ copyLink($("bizLink")); });
@@ -1059,18 +1112,71 @@
     shareInvite(vetShareMessage(ownerState.name, ownerState.org), $("vetLink").dataset.url, $("vetShareBtn"), $("vetShareHint"));
   });
 
+  /* ---------------- 재방문 시 본인 정보 복원 ---------------- */
+  function restoreOwner(){
+    const o = loadOwner();
+    if (!o) return false;
+    if (current === "vet" && o.kind === "vet"){
+      $("vetName").value = o.name || "";
+      $("vetPhone").value = o.phone || "";
+      $("vetOrg").value = o.org || "";
+      vetRole = o.role || "";
+      $$("#vetRoleSeg button").forEach(function(x){
+        x.setAttribute("aria-pressed", x.dataset.role === vetRole ? "true" : "false");
+      });
+      ownerState = { name: $("vetName").value.trim(), org: $("vetOrg").value.trim(), role: vetRole };
+      $("restoreNoteVet").hidden = false;
+      renderAll();
+      return true;
+    }
+    if (current === "biz" && o.kind === "biz"){
+      $("bizCompany").value = o.company || "";
+      $("bizName").value = o.name || "";
+      $("bizTitle").value = o.title || "";
+      $("bizField").value = o.field || "";
+      $("bizPhone").value = o.phone || "";
+      $("restoreNoteBiz").hidden = false;
+      refreshBizLink();
+      return true;
+    }
+    return false;
+  }
+
+  /* ---------------- 초기화 도우미 ---------------- */
+  function clearOwnerInputs(){
+    $("vetName").value = "";
+    $("vetPhone").value = "";
+    $("vetOrg").value = "";
+    $("vetBulk").value = "";
+    vetRole = "";
+    $$("#vetRoleSeg button").forEach(function(x){ x.setAttribute("aria-pressed", "false"); });
+    $("bizCompany").value = "";
+    $("bizName").value = "";
+    $("bizTitle").value = "";
+    $("bizField").value = "";
+    $("bizPhone").value = "";
+    $("restoreNoteVet").hidden = true;
+    $("restoreNoteBiz").hidden = true;
+    ownerState = { name: "", org: "", role: "" };
+    clearBad($("screenVet"));
+    clearBad($("screenBiz"));
+    updateVetCount();
+    refreshMyLink();
+    refreshBizLink();
+  }
+
   /* ---------------- 데모용 바로가기 해시 ----------------
      ?type=biz 또는 #biz → 기업 전용 화면, 그 밖에는 병원·수의사 참여 화면이 첫 화면.
      #vet, #biz, #vet-done, #biz-done 으로 특정 화면을 바로 열 수 있다. */
   function applyRoute(){
     const h = decodeURIComponent((location.hash || "").replace(/^#\/?/, "")).trim().toLowerCase();
     closeDone();
-    if (h === "biz"){ show("biz"); }
+    if (h === "biz"){ show("biz"); restoreOwner(); }
     else if (h === "biz-done"){ fillBiz(true); show("biz"); submitBiz(true); }
     else if (h === "vet-done"){ fillVet(true); show("vet"); submitVet(true); }
-    else if (h === "vet"){ show("vet"); }
-    else if (typeRaw === "biz"){ show("biz"); }
-    else { show("vet"); }
+    else if (h === "vet"){ show("vet"); restoreOwner(); }
+    else if (typeRaw === "biz"){ show("biz"); restoreOwner(); }
+    else { show("vet"); restoreOwner(); }
   }
   window.addEventListener("hashchange", applyRoute);
 
@@ -1078,15 +1184,30 @@
   $$("[data-reset-demo]").forEach(function(b){
     b.addEventListener("click", function(){
       if (!window.confirm("테스트 기록을 모두 지울까요?\n(이 브라우저에 저장된 테스트 기록만 지워지고, 테스트 구글 폼에 이미 저장된 응답은 남습니다.)")) return;
-      try{ localStorage.removeItem(RECORDS_KEY); }catch(e){}
+      try{ localStorage.removeItem(RECORDS_KEY); localStorage.removeItem(OWNER_KEY); }catch(e){}
+      clearOwnerInputs();
+      closeDone();
       renderAll();
       toast("테스트 기록을 초기화했습니다.");
     });
   });
 
+  /* ?reset=1 : 열자마자 테스트 기록·본인 정보 삭제 후 입력칸 비우기 (주소에서 reset 파라미터는 제거) */
+  (function handleResetParam(){
+    const rv = (q.get("reset") || "").trim().toLowerCase();
+    if (rv !== "1" && rv !== "true") return;
+    try{ localStorage.removeItem(RECORDS_KEY); localStorage.removeItem(OWNER_KEY); }catch(e){}
+    clearOwnerInputs();
+    try{
+      const u = new URL(location.href);
+      u.searchParams.delete("reset");
+      history.replaceState(null, "", u.pathname + (u.search || "") + (u.hash || ""));
+    }catch(e){}
+  })();
+
   updateVetCount();
-  renderAll();
   applyRoute();
+  renderAll();
 })();
 </script>
 </body>
