@@ -162,6 +162,27 @@
     border-radius:12px;padding:12px 14px;color:var(--teal-d);font-size:14.5px;
     font-weight:600;line-height:1.45;word-break:keep-all}
 
+  .saved-banner{margin:0 0 14px;padding:12px 13px;border-radius:14px;
+    background:#E6F7F4;border:1.5px solid #8FDCD2}
+  .saved-top{display:flex;align-items:flex-start;justify-content:space-between;
+    gap:8px;flex-wrap:wrap}
+  .saved-title{flex:1 1 200px;min-width:0;font-size:14.5px;font-weight:800;
+    color:var(--teal-d);letter-spacing:-.2px;line-height:1.4;word-break:keep-all}
+  button.saved-reset{font:inherit;font-size:12.5px;font-weight:700;color:var(--navy);
+    background:#FFFFFF;border:1.5px solid #B7CFCB;border-radius:999px;
+    padding:6px 11px;min-height:34px;cursor:pointer;white-space:nowrap;flex:0 0 auto;
+    letter-spacing:-.2px}
+  button.saved-reset:active{background:#D9F3EF}
+  .saved-sub{margin:6px 0 0;font-size:13px;line-height:1.45;color:#2C5A55;
+    word-break:keep-all}
+  .saved-people{margin-top:10px;background:#FFFFFF;border:1px solid #BFE9E2;
+    border-radius:10px;padding:8px 11px}
+  .saved-people summary{font-size:13px;font-weight:700;color:var(--teal-d);
+    cursor:pointer;line-height:1.4;letter-spacing:-.1px;word-break:keep-all}
+  .saved-people ul{margin:6px 0 0;padding:0 0 0 17px}
+  .saved-people li{font-size:13px;line-height:1.45;color:var(--ink);
+    padding:2px 0;overflow-wrap:anywhere}
+
   .toast{position:fixed;left:50%;bottom:calc(156px + env(safe-area-inset-bottom));
     transform:translateX(-50%) translateY(16px);background:var(--navy);color:#fff;
     padding:12px 18px;border-radius:12px;font-size:14.5px;line-height:1.4;
@@ -200,6 +221,18 @@
 <main class="wrap">
   <section>
     <h2>내 정보</h2>
+
+    <div class="saved-banner" id="savedBanner" hidden>
+      <div class="saved-top">
+        <div class="saved-title">✓ 참여 완료됨 · 이미 접수하신 정보가 불러와졌어요</div>
+        <button type="button" class="saved-reset" id="resetOwnerBtn">다른 분 새로 입력</button>
+      </div>
+      <p class="saved-sub">추가로 추천하실 원장님·수의사님이 있으면 아래에 더 적어 업데이트하실 수 있어요.</p>
+      <details class="saved-people" id="savedPeopleBox" hidden>
+        <summary id="savedPeopleSummary">이미 접수된 추천 명단 (0명)</summary>
+        <ul id="savedPeopleList"></ul>
+      </details>
+    </div>
 
     <div class="field">
       <span class="flabel">구분 <em class="req">*</em></span>
@@ -300,6 +333,30 @@ function normPhone(v){
   if (d.length === 10) return d.slice(0,3) + "-" + d.slice(3,6) + "-" + d.slice(6);
   return (v || "").trim();
 }
+
+/* ---------- 재방문 시 내 정보·참여 완료 상태 복원 (localStorage) ---------- */
+const OWNER_KEY = "drpetIntroOwnerV1";
+function readSavedOwner(){
+  try{
+    const d = JSON.parse(localStorage.getItem(OWNER_KEY) || "null");
+    if (d && typeof d === "object"){
+      return {
+        role: typeof d.role === "string" ? d.role : "",
+        name: typeof d.name === "string" ? d.name : "",
+        hospital: typeof d.hospital === "string" ? d.hospital : "",
+        area: typeof d.area === "string" ? d.area : "",
+        phone: typeof d.phone === "string" ? d.phone : "",
+        ref: typeof d.ref === "string" ? d.ref : "",
+        submittedPeople: Array.isArray(d.submittedPeople) ? d.submittedPeople.filter(x=> typeof x === "string" && x.trim()) : [],
+        updatedAt: typeof d.updatedAt === "string" ? d.updatedAt : ""
+      };
+    }
+  }catch(e){}
+  return null;
+}
+function writeSavedOwner(d){ try{ localStorage.setItem(OWNER_KEY, JSON.stringify(d)); }catch(e){} }
+function clearSavedOwner(){ try{ localStorage.removeItem(OWNER_KEY); }catch(e){} }
+let SAVED_OWNER = readSavedOwner();
 
 /* ---------- 소개자(?ref=) · 내부 추적 코드(?src=) ---------- */
 const SRC_MAP = { "1": "최춘기", "2": "오상혁", "3": "곡경문", "4": "강은미" };
@@ -447,7 +504,11 @@ function updateCount(){
   }
   const btn = $("submitBtn");
   if (!btn.disabled){
-    btn.textContent = total > 0 ? "추천 " + total + "명 · 사전 참여 완료하기" : "사전 참여 완료하기";
+    if (SAVED_OWNER){
+      btn.textContent = total > 0 ? "추가 " + total + "명 · 업데이트하기" : "내 정보·명단 업데이트하기";
+    }else{
+      btn.textContent = total > 0 ? "추천 " + total + "명 · 사전 참여 완료하기" : "사전 참여 완료하기";
+    }
   }
 }
 $("bulk").addEventListener("input", updateCount);
@@ -465,6 +526,16 @@ $("bulkDoneBtn").addEventListener("click", ()=>{
 });
 
 /* ---------- 제출 ---------- */
+function collectPeopleLines(){
+  const lines = [];
+  rowsBox.querySelectorAll(".row").forEach(row=>{
+    const line = rowLine(row);
+    if (line) lines.push(line);
+  });
+  const bulk = ($("bulk").value || "").split(/\r?\n/).map(s=> s.trim()).filter(Boolean);
+  bulk.forEach(s=> lines.push(s));
+  return lines;
+}
 function buildFields(){
   const role = OWNER_ROLE;
   const name = $("name").value.trim();
@@ -473,19 +544,83 @@ function buildFields(){
   const phone = normPhone($("phone").value);
   const ref = SRC_REF || REF || $("refInput").value.trim();
 
-  const lines = [];
-  rowsBox.querySelectorAll(".row").forEach(row=>{
-    const line = rowLine(row);
-    if (line) lines.push(line);
-  });
-  const bulk = ($("bulk").value || "").split(/\r?\n/).map(s=> s.trim()).filter(Boolean);
-  bulk.forEach(s=> lines.push(s));
+  const lines = collectPeopleLines();
   const people = lines.length ? lines.join("\n") : "직접 소개 없이 참여";
 
   return {
     ref: ref, role: role, name: name, hospital: hospital, area: area, phone: phone, people: people
   };
 }
+
+/* ---------- 재방문 복원 · 저장 배너 ---------- */
+function renderSavedBanner(){
+  const box = $("savedBanner");
+  if (!SAVED_OWNER){ box.hidden = true; return; }
+  box.hidden = false;
+  const people = SAVED_OWNER.submittedPeople || [];
+  const pbox = $("savedPeopleBox");
+  const list = $("savedPeopleList");
+  list.innerHTML = "";
+  if (people.length){
+    $("savedPeopleSummary").textContent = "이미 접수된 추천 명단 (" + people.length + "명)";
+    people.forEach(line=>{
+      const li = document.createElement("li");
+      li.textContent = line;
+      list.appendChild(li);
+    });
+    pbox.hidden = false;
+    pbox.open = people.length <= 5;   /* 적으면 펼쳐 보여 주고, 많으면 접어 둔다 */
+  }else{
+    pbox.hidden = true;
+  }
+}
+function restoreSavedOwner(){
+  const saved = SAVED_OWNER;
+  if (!saved) return;
+  if (saved.role){
+    OWNER_ROLE = saved.role;
+    roleSeg.querySelectorAll("button").forEach(b=>{
+      b.setAttribute("aria-pressed", b.dataset.v === saved.role ? "true" : "false");
+    });
+  }
+  if (saved.name) $("name").value = saved.name;
+  if (saved.hospital) $("hospital").value = saved.hospital;
+  if (saved.area) $("area").value = saved.area;
+  if (saved.phone) $("phone").value = saved.phone;
+  /* URL의 ?ref= / ?src= 가 있을 때는 그 링크의 소개자를 우선하고, 없을 때만 입력칸 복원 */
+  if (!REF && !SRC_REF && saved.ref) $("refInput").value = saved.ref;
+  renderSavedBanner();
+  updateCount();
+}
+function clearPeopleInputs(){
+  $("bulk").value = "";
+  rowsBox.innerHTML = "";
+  addRow();
+  $("bulkCount").textContent = "현재 0명 입력됨";
+  $("bulkCount").classList.remove("on");
+  updateCount();
+}
+function resetOwnerForm(){
+  clearSavedOwner();
+  SAVED_OWNER = null;
+  OWNER_ROLE = "";
+  roleSeg.querySelectorAll("button").forEach(b=> b.setAttribute("aria-pressed", "false"));
+  roleSeg.classList.remove("err");
+  ["name","hospital","area","phone","refInput"].forEach(id=>{
+    $(id).value = "";
+    $(id).classList.remove("err");
+  });
+  $("ownErr").hidden = true;
+  clearPeopleInputs();
+  renderSavedBanner();
+  updateCount();
+  try{ $("name").scrollIntoView({behavior:"smooth", block:"center"}); }catch(e){}
+}
+$("resetOwnerBtn").addEventListener("click", ()=>{
+  if (!confirm("이 기기에 저장된 내 정보와 참여 완료 표시를 지우고, 다른 분 정보를 새로 입력할까요?")) return;
+  resetOwnerForm();
+  toast("초기화했습니다. 다른 분 정보를 새로 입력해 주세요.");
+});
 function formFields(d){
   const f = {};
   if (d.ref) f[ENTRY.ref] = d.ref;
@@ -587,19 +722,42 @@ $("submitBtn").addEventListener("click", async ()=>{
   const btn = $("submitBtn");
   btn.disabled = true;
   btn.textContent = "전송 중…";
+  const data = buildFields();
+  const lines = collectPeopleLines();
   let ok = false;
-  try{ ok = await sendViaIframe(formFields(buildFields())); }catch(e){ ok = false; }
+  try{ ok = await sendViaIframe(formFields(data)); }catch(e){ ok = false; }
   sending = false;
   btn.disabled = false;
-  updateCount();
   if (ok){
+    /* 이번에 입력한 동료 명단 줄을 기존 저장분에 누적해 내 정보와 함께 보관 */
+    const prev = readSavedOwner();
+    const prevPeople = prev ? prev.submittedPeople : [];
+    const saved = {
+      role: data.role,
+      name: data.name,
+      hospital: data.hospital,
+      area: data.area,
+      phone: data.phone,
+      ref: data.ref,
+      submittedPeople: prevPeople.concat(lines),
+      updatedAt: new Date().toISOString()
+    };
+    writeSavedOwner(saved);
+    SAVED_OWNER = saved;
+    clearPeopleInputs();   /* 방금 입력한 동료 칸은 비워 재진입 시 추가 명단만 새로 적게 */
+    renderSavedBanner();
+    updateCount();
     $("toast").classList.remove("show");
     $("done").classList.add("show");
     try{ $("done").scrollTop = 0; window.scrollTo(0, 0); }catch(e){}
   }else{
+    updateCount();
     toast("전송이 확인되지 않았습니다. 잠시 후 다시 시도해 주세요.");
   }
 });
+
+/* ---------- 시작: 저장된 내 정보가 있으면 자동 복원 ---------- */
+restoreSavedOwner();
 </script>
 </body>
 </html>
