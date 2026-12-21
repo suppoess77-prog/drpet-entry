@@ -207,12 +207,12 @@
     </div>
     <label class="f"><span>지역</span>
       <input id="area" type="text" placeholder="예: 서울 강남구"></label>
-    <label class="f"><span>휴대전화 <em class="req">*</em> <small>짝대기 없이 숫자만 가능</small></span>
-      <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01012345678 (짝대기 없이 입력 가능)"></label>
+    <label class="f"><span>휴대전화 <em class="req">*</em> <small>짝대기 있어도 없어도 가능</small></span>
+      <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-1234-5678 또는 01012345678"></label>
 
     <label class="f" id="refField">
       <span>소개해 주신 분(선택)</span>
-      <input id="refInput" type="text" placeholder="예: 최춘기">
+      <input id="refInput" type="text" placeholder="예: 홍길동">
     </label>
 
     <p class="bad" id="ownErr" hidden></p>
@@ -224,8 +224,8 @@
 
     <div class="bulk-box" id="bulkBox">
       <label class="bulk-label" for="bulk">카톡 명단 한 번에 붙여넣기</label>
-      <p class="hint">형식 상관없이 한 줄에 한 분씩 편하게 적어 주세요. (카톡 명단 그대로 붙여넣기 가능 · 휴대전화는 짝대기 없이 숫자만 적어도 됩니다)</p>
-      <textarea id="bulk" placeholder="예)&#10;홍석희 사랑동물병원 서울 01012345678&#10;김동우 원장 경기 성남 (형식 무관 · 짝대기 없이 가능)"></textarea>
+      <p class="hint">형식 상관없이 한 줄에 한 분씩 편하게 적어 주세요. (카톡 명단 그대로 붙여넣기 가능 · 띄어쓰기·점·슬러시·짝대기(-) 모두 있어도 되고 없어도 됩니다)</p>
+      <textarea id="bulk" placeholder="예)&#10;홍길동 사랑동물병원 서울 01012345678&#10;김철수 원장 경기 성남 010-2222-3333&#10;(띄어쓰기·짝대기·형식 모두 상관없음)"></textarea>
     </div>
 
     <h3 class="subhead">또는 한 명씩 직접 적기</h3>
@@ -351,7 +351,7 @@ function addRow(){
     <div class="grid2">
       <label class="f"><span>지역</span>
         <input type="text" data-k="area" placeholder="예: 서울 강남구" autocomplete="off"></label>
-      <label class="f"><span>휴대전화 <small>(짝대기 없이 가능)</small></span>
+      <label class="f"><span>휴대전화 <small>(짝대기 있어도 없어도 가능)</small></span>
         <input type="tel" inputmode="numeric" data-k="phone" placeholder="01012345678" autocomplete="off"></label>
     </div>`;
   const seg = row.querySelector(".seg");
