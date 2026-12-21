@@ -21,7 +21,7 @@
     background:var(--bg); color:var(--ink);
     font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Malgun Gothic",sans-serif;
     font-size:17px; line-height:1.5;
-    padding-bottom:calc(92px + env(safe-area-inset-bottom));
+    padding-bottom:calc(140px + env(safe-area-inset-bottom));
     -webkit-text-size-adjust:100%;
   }
   .wrap{max-width:560px;margin:0 auto}
@@ -59,6 +59,7 @@
   em.req{font-style:normal;color:var(--teal-d);font-weight:700}
   label.f{display:block;margin-bottom:10px;min-width:0}
   label.f > span{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+  label.f > span small{font-size:12.5px;color:var(--mute);font-weight:400;word-break:keep-all}
   input[type=text],input[type=tel],textarea{
     display:block;width:100%;max-width:100%;font:inherit;font-size:17px;color:var(--ink);
     background:#FBFDFC;border:1.5px solid var(--line);border-radius:12px;
@@ -70,9 +71,9 @@
   }
   input::placeholder,textarea::placeholder{color:#9DB0C0}
   input.err{border-color:#E5A9A2;background:var(--warn-bg)}
-  textarea{min-height:110px;resize:vertical;line-height:1.55;font-size:16px}
+  textarea{min-height:110px;resize:vertical;line-height:1.55;font-size:16px;word-break:keep-all;overflow-wrap:anywhere}
 
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
   .grid2 label.f{margin-bottom:10px}
   .grid2 input{padding:11px 12px;font-size:16px;min-height:48px}
   @media (max-width:330px){.grid2{grid-template-columns:1fr}}
@@ -88,7 +89,7 @@
   }
   .seg.err button{border-color:#E5A9A2}
 
-  .hint{font-size:13.5px;color:var(--mute);margin:0 0 10px;line-height:1.45}
+  .hint{font-size:13.5px;color:var(--mute);margin:0 0 10px;line-height:1.45;word-break:keep-all}
   .bad{font-size:13.5px;color:var(--warn);margin:8px 0 0;font-weight:600}
 
   .row{background:#FBFDFC;border:1.5px solid var(--line);border-radius:14px;
@@ -108,15 +109,14 @@
   }
   button.ghost:active{background:#E6F7F4}
 
-  details{border:1px solid var(--line);border-radius:14px;background:#FBFDFC;
-    margin-top:12px;overflow:hidden}
-  details summary{cursor:pointer;padding:14px 16px;font-size:15px;color:var(--navy);
-    font-weight:600;list-style:none;min-height:48px;display:flex;align-items:center}
-  details summary::-webkit-details-marker{display:none}
-  details summary::after{content:"▾";margin-left:auto;color:var(--mute)}
-  details[open] summary::after{content:"▴"}
-  details .inner{padding:0 14px 14px}
-  details .inner .hint{margin-bottom:8px}
+  .bulk-box{background:#F5FAF9;border:1.5px solid #B7CFCB;border-radius:14px;
+    padding:12px 12px 10px}
+  .bulk-label{display:block;font-size:15.5px;font-weight:700;color:var(--navy);
+    letter-spacing:-.2px;margin-bottom:4px;cursor:pointer}
+  .bulk-box .hint{margin-bottom:8px}
+  h3.subhead{display:flex;align-items:center;gap:10px;margin:16px 0 10px;
+    font-size:14.5px;font-weight:700;color:var(--navy);letter-spacing:-.2px}
+  h3.subhead::after{content:"";flex:1;height:1px;background:var(--line)}
 
   footer.bar{
     position:fixed;left:0;right:0;bottom:0;z-index:10;
@@ -124,6 +124,8 @@
     padding:12px 16px calc(12px + env(safe-area-inset-bottom));
     backdrop-filter:blur(8px)
   }
+  .submit-note{margin:0 0 8px;text-align:center;font-size:13px;line-height:1.4;
+    color:var(--teal-d);font-weight:600;letter-spacing:-.1px;word-break:keep-all}
   button.primary{
     display:block;width:100%;font:inherit;font-size:17px;font-weight:700;
     background:#0E8F83;color:#FFFFFF;border:0;border-radius:14px;
@@ -141,8 +143,11 @@
     display:flex;align-items:center;justify-content:center;font-size:32px;margin-bottom:18px}
   .done h2{font-size:24px;margin:0 0 10px;line-height:1.3}
   .done p{color:var(--mute);font-size:16px;margin:0}
+  .done .save-note{margin-top:16px;background:#E6F7F4;border:1px solid #BFE9E2;
+    border-radius:12px;padding:12px 14px;color:var(--teal-d);font-size:14.5px;
+    font-weight:600;line-height:1.45;word-break:keep-all}
 
-  .toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));
+  .toast{position:fixed;left:50%;bottom:calc(156px + env(safe-area-inset-bottom));
     transform:translateX(-50%) translateY(16px);background:var(--navy);color:#fff;
     padding:12px 18px;border-radius:12px;font-size:14.5px;line-height:1.4;
     max-width:88vw;width:max-content;text-align:center;opacity:0;pointer-events:none;
@@ -194,12 +199,10 @@
       <label class="f"><span>병원명</span>
         <input id="hospital" type="text" autocomplete="organization" placeholder="행복동물병원"></label>
     </div>
-    <div class="grid2">
-      <label class="f"><span>지역</span>
-        <input id="area" type="text" placeholder="예: 서울 강남구"></label>
-      <label class="f"><span>휴대전화 <em class="req">*</em></span>
-        <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"></label>
-    </div>
+    <label class="f"><span>지역</span>
+      <input id="area" type="text" placeholder="예: 서울 강남구"></label>
+    <label class="f"><span>휴대전화 <em class="req">*</em> <small>짝대기 없이 숫자만 가능</small></span>
+      <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01012345678 (짝대기 없이 입력 가능)"></label>
 
     <label class="f" id="refField">
       <span>소개해 주신 분(선택)</span>
@@ -212,20 +215,22 @@
   <section>
     <h2>동료 원장님·수의사님 함께 적기 <small>선택</small></h2>
     <p class="hint">아시는 분을 적어 주시면 닥터펫이 직접 연락해 안내드려요.</p>
+
+    <div class="bulk-box" id="bulkBox">
+      <label class="bulk-label" for="bulk">카톡 명단 한 번에 붙여넣기</label>
+      <p class="hint">형식 상관없이 한 줄에 한 분씩 편하게 적어 주세요. (카톡 명단 그대로 붙여넣기 가능 · 휴대전화는 짝대기 없이 숫자만 적어도 됩니다)</p>
+      <textarea id="bulk" placeholder="예)&#10;홍석희 사랑동물병원 서울 01012345678&#10;김동우 원장 경기 성남 (형식 무관 · 짝대기 없이 가능)"></textarea>
+    </div>
+
+    <h3 class="subhead">또는 한 명씩 직접 적기</h3>
     <div id="rows"></div>
     <button type="button" class="ghost" id="addRow">+ 한 분 더 추가</button>
-    <details id="bulkBox">
-      <summary>명단 붙여넣기</summary>
-      <div class="inner">
-        <p class="hint">카톡 등에 적어 두신 명단이 있으면 통째로 붙여넣어 주세요.</p>
-        <textarea id="bulk" placeholder="예)&#10;김철수 원장 / 행복동물병원 / 서울 강남구 / 010-1234-5678&#10;이영희 수의사 / 행복동물병원 / 서울 강남구 / 010-9876-5432"></textarea>
-      </div>
-    </details>
   </section>
 </main>
 
 <footer class="bar">
   <div class="wrap">
+    <p class="submit-note">작성하신 명단은 카톡으로 따로 보내지 않으셔도 바로 자동 저장·접수됩니다.</p>
     <button type="button" class="primary" id="submitBtn">사전 참여 완료하기</button>
   </div>
 </footer>
@@ -235,6 +240,7 @@
     <div class="badge" aria-hidden="true">✓</div>
     <h2 id="doneTitle">사전 참여가 완료되었습니다.</h2>
     <p>순차적으로 안내드리겠습니다.</p>
+    <p class="save-note">작성하신 명단은 카톡으로 따로 보내지 않으셔도 바로 자동 저장·접수됩니다.</p>
   </div>
 </div>
 
@@ -339,8 +345,8 @@ function addRow(){
     <div class="grid2">
       <label class="f"><span>지역</span>
         <input type="text" data-k="area" placeholder="예: 서울 강남구" autocomplete="off"></label>
-      <label class="f"><span>휴대전화</span>
-        <input type="tel" inputmode="numeric" data-k="phone" placeholder="010-0000-0000" autocomplete="off"></label>
+      <label class="f"><span>휴대전화 <small>(짝대기 없이 가능)</small></span>
+        <input type="tel" inputmode="numeric" data-k="phone" placeholder="01012345678" autocomplete="off"></label>
     </div>`;
   const seg = row.querySelector(".seg");
   bindSeg(seg);
