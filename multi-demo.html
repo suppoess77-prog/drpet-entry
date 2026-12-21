@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>닥터펫 사전 참여 (예시 화면)</title>
+<style>
+  :root{
+    --navy:#0F2744; --navy-2:#17395f; --teal:#14B8A6; --teal-d:#0E8F83;
+    --bg:#F1F6F5; --card:#FFFFFF; --line:#D7E5E2; --ink:#12263A;
+    --mute:#5B7186; --warn:#B4453A; --warn-bg:#FDECEA;
+    --cyan-bg:#ECFEFF; --cyan-line:#A5F3FC; --cyan-ink:#0E7490;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  html,body{margin:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+    font-size:17px; line-height:1.5; word-break:keep-all;
+    padding-bottom:calc(96px + env(safe-area-inset-bottom));
+  }
+  body.no-footer{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+  body.no-footer footer.bar{display:none}
+  body.modal-open{overflow:hidden}
+  header{
+    background:var(--navy); color:#fff;
+    padding:calc(18px + env(safe-area-inset-top)) 18px 18px;
+  }
+  .wrap{max-width:720px; margin:0 auto}
+  main.wrap{padding:0 16px}
+  .hrow{display:flex; align-items:center; justify-content:space-between; gap:10px}
+  header h1{margin:0; font-size:23px; letter-spacing:-.4px}
+  .demo-badge{
+    flex:0 0 auto; font-size:12px; font-weight:800; color:#0F2744; background:#FFD400;
+    padding:4px 10px; border-radius:999px; letter-spacing:-.1px;
+  }
+  .tagline{margin:6px 0 0; font-size:15px; line-height:1.45; color:#C9D9E8; letter-spacing:-.2px}
+  .tagline b{color:#fff}
+
+  /* 초대 배너 */
+  .invite{
+    margin:12px 0 0; background:var(--cyan-bg); border:1px solid var(--cyan-line);
+    border-radius:16px; padding:13px 16px 14px;
+  }
+  .in-kicker{font-size:12.5px; font-weight:800; color:var(--cyan-ink); letter-spacing:-.1px}
+  .in-title{margin:2px 0 0; font-size:19px; font-weight:900; color:#0B4F63; letter-spacing:-.3px; line-height:1.35}
+  .in-sub{margin:4px 0 0; font-size:13.5px; color:#155E75; line-height:1.45}
+  .in-sub b{color:#0B4F63}
+  .invite.plain{background:#F5FAF9; border-color:#B7CFCB}
+  .invite.plain .in-kicker{color:var(--mute)}
+  .invite.plain .in-title{color:var(--navy)}
+  .invite.plain .in-sub{color:var(--mute)}
+
+  /* 카드 섹션 */
+  section.sec{background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:16px; margin:12px 0}
+  h2{margin:0 0 10px; font-size:16px; color:var(--navy); letter-spacing:-.2px}
+  .sec-h{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px}
+  .sec-h h2{margin:0}
+  .fillbtn{
+    font:inherit; font-size:12.5px; font-weight:700; color:var(--teal-d);
+    background:#F0FBF8; border:1px solid #BFE9E1; border-radius:999px;
+    padding:6px 10px; cursor:pointer; white-space:nowrap;
+  }
+  .fillbtn:active{background:#E6F7F4}
+
+  /* 시작 화면: 갈래 선택 */
+  .choice-h{font-size:18px; font-weight:900; text-align:center; margin:2px 0 12px;
+    color:var(--navy); letter-spacing:-.3px}
+  .choices{display:grid; grid-template-columns:1fr; gap:10px}
+  @media (min-width:480px){ .choices{grid-template-columns:1fr 1fr} }
+  .choice{
+    display:flex; align-items:center; gap:12px; width:100%; text-align:left;
+    font:inherit; color:var(--ink); background:#FBFDFC;
+    border:1.5px solid var(--line); border-radius:16px; padding:13px 14px;
+    min-height:78px; cursor:pointer; transition:border-color .15s, background .15s;
+  }
+  .choice:hover{border-color:#8FD8D0; background:#F4FCFA}
+  .choice:active{transform:translateY(1px)}
+  .choice:focus-visible{outline:3px solid rgba(20,184,166,.35); outline-offset:2px}
+  .ci{flex:0 0 auto; width:46px; height:46px; border-radius:14px; display:flex;
+    align-items:center; justify-content:center; font-size:24px; line-height:1}
+  .ci-vet{background:#E6F7F4}
+  .ci-biz{background:#E8EFF8}
+  .ct{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px}
+  .ct b{font-size:18px; color:var(--navy); letter-spacing:-.3px}
+  .ct span{font-size:13px; color:var(--mute); line-height:1.4}
+  .arrow{flex:0 0 auto; font-size:26px; color:#9FB3C8; line-height:1; margin-top:-3px}
+  .same-line{margin:10px 0 0; font-size:13px; color:var(--mute); line-height:1.5; text-align:center}
+  .same-line b{color:var(--teal-d)}
+
+  /* 원장 화면 미리보기 카드 */
+  .pv{margin:12px 0 0; background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px 16px}
+  .pv-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .pv-kicker{font-size:12.5px; font-weight:800; color:var(--mute); letter-spacing:.1px}
+  .pv-tag{font-size:11.5px; font-weight:800; color:#8A5A00; background:#FFF4CC;
+    border:1px solid #F2DE9B; border-radius:999px; padding:1px 8px}
+  .pv-owner{display:flex; align-items:center; gap:10px; margin-top:10px}
+  .pv-av{width:38px; height:38px; border-radius:50%; background:var(--navy); color:#fff;
+    font-weight:800; font-size:16px; display:flex; align-items:center; justify-content:center; flex:0 0 auto}
+  .pv-owner-t{display:flex; flex-direction:column; line-height:1.3}
+  .pv-owner-t b{font-size:15.5px; color:var(--navy)}
+  .pv-owner-t small{font-size:12.5px; color:var(--mute)}
+  .pv-stat{margin-top:10px; background:#F0FBF8; border:1px solid #BFE9E1; border-radius:12px;
+    padding:11px 12px; text-align:center}
+  .pv-stat .big{font-size:15px; font-weight:800; color:var(--teal-d)}
+  .pv-stat .big b{font-size:30px; font-weight:900; color:var(--navy); vertical-align:-3px; margin:0 3px}
+  .pv-stat .cap{font-size:12.5px; color:var(--mute); margin-top:1px}
+  .pv-list{list-style:none; margin:10px 0 0; padding:0}
+  .pv-list li{display:flex; align-items:center; justify-content:space-between; gap:8px;
+    padding:8px 2px; border-top:1px dashed #DCE9E6; font-size:14px}
+  .pv-list li:first-child{border-top:0}
+  .pv-list em{font-style:normal; font-size:11.5px; font-weight:700; color:var(--teal-d);
+    background:#E6F7F4; border-radius:999px; padding:2px 8px; flex:0 0 auto}
+  .pv-foot{margin:8px 0 0; font-size:12.5px; color:var(--mute); line-height:1.45}
+
+  .demo-note{margin:14px 4px 0; font-size:12px; color:#8A9AAE; text-align:center; line-height:1.5}
+
+  /* 폼 */
+  label.f{display:block; margin-bottom:10px}
+  label.f > span, .lbl{display:block; font-size:14px; color:var(--mute); margin-bottom:6px}
+  input[type=text], input[type=tel], textarea, select{
+    width:100%; font:inherit; font-size:17px; color:var(--ink);
+    background:#FBFDFC; border:1.5px solid var(--line); border-radius:12px;
+    padding:13px 14px; min-height:50px;
+  }
+  input:focus, textarea:focus, select:focus{
+    outline:none; border-color:var(--teal); background:#fff;
+    box-shadow:0 0 0 3px rgba(20,184,166,.16);
+  }
+  textarea{min-height:110px; resize:vertical; line-height:1.55; font-size:16px}
+  label.bad input, label.bad select{border-color:#E5A9A2; background:var(--warn-bg)}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .grid2 input{padding:11px 12px; font-size:16px}
+  @media (max-width:330px){ .grid2{grid-template-columns:1fr} }
+  .seg{display:flex; gap:8px; margin:0}
+  .seg button{
+    flex:1; font:inherit; font-size:14px; padding:12px 4px; border-radius:11px;
+    border:1.5px solid var(--line); background:#FBFDFC; color:var(--mute);
+    min-height:46px; cursor:pointer; white-space:nowrap;
+  }
+  .seg button[aria-pressed=true]{border-color:var(--teal); background:#E6F7F4; color:var(--teal-d); font-weight:700}
+
+  /* 뒤로가기 + 미니 초대칩 */
+  .backrow{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:12px 0 0}
+  .backbtn{
+    font:inherit; font-size:14px; font-weight:700; color:var(--teal-d); background:#fff;
+    border:1px solid var(--line); border-radius:999px; padding:8px 12px; cursor:pointer; white-space:nowrap;
+  }
+  .backbtn:active{background:#F0FBF8}
+  .mini-invite{font-size:12.5px; font-weight:700; color:var(--mute); text-align:right; line-height:1.35;
+    min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .mini-invite code{font:inherit; font-size:11.5px; color:var(--cyan-ink); background:var(--cyan-bg);
+    border:1px solid var(--cyan-line); border-radius:6px; padding:1px 5px; margin-left:3px}
+
+  .frombox{padding:8px 12px; background:var(--cyan-bg); border-radius:12px; border:1px solid var(--cyan-line)}
+  .frombox.plain{background:#F5FAF9; border-color:#B7CFCB}
+  .fromlab{font-size:13px; color:var(--cyan-ink); font-weight:800}
+  .frombox.plain .fromlab{color:var(--mute)}
+  .fromval{margin-top:2px; font-size:16px; font-weight:800; color:var(--navy)}
+
+  /* 병원 갈래: 동료 명단 */
+  .h2-teal{text-align:center; font-size:20px; line-height:1.35; letter-spacing:-.3px;
+    color:var(--cyan-ink); font-weight:900; margin:0 0 6px}
+  .hint{font-size:13px; color:var(--mute); margin:0 0 10px; line-height:1.45}
+  .bulkbox{border:1px solid var(--line); border-radius:14px; background:#FBFDFC; padding:14px}
+  .bulkcap{margin:0 0 10px; font-size:15px; font-weight:800; color:var(--navy)}
+  .exbox{background:#F1F6F5; border:1px solid var(--line); border-radius:12px; padding:10px 12px;
+    margin-bottom:10px; font-size:13px; line-height:1.55}
+  .exbox b{display:block; font-size:13.5px; color:var(--navy); margin-bottom:2px}
+  .exbox p{margin:4px 0 0; color:var(--mute); font-size:12px}
+
+  /* 하단 고정 바 */
+  footer.bar{
+    position:fixed; left:0; right:0; bottom:0; background:rgba(255,255,255,.96);
+    border-top:1px solid var(--line); padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+    backdrop-filter:blur(8px); z-index:10;
+  }
+  footer.bar .wrap{display:flex; align-items:center; gap:12px}
+  .count{font-size:16px; font-weight:700; color:var(--navy); flex:1; min-width:0; line-height:1.3}
+  .count b{color:var(--teal-d); font-size:26px; font-weight:800; vertical-align:-2px}
+  .count small{display:block; font-size:12px; color:var(--mute); font-weight:600; margin-top:1px}
+  button.primary{
+    font:inherit; font-size:17px; font-weight:700; background:var(--teal-d); color:#fff;
+    border:0; border-radius:14px; padding:16px 22px; min-height:54px; min-width:150px;
+    cursor:pointer; box-shadow:0 4px 14px rgba(14,143,131,.28);
+  }
+  button.primary:active{transform:translateY(1px)}
+  button.ghost{
+    width:100%; font:inherit; font-size:15.5px; border:1.5px dashed #B7CFCB; background:#F5FAF9;
+    color:var(--teal-d); border-radius:12px; padding:13px; cursor:pointer; font-weight:700; margin-top:12px;
+  }
+  button.ghost:active{background:#E6F7F4}
+
+  /* 완료 화면 (전체 덮는 오버레이) */
+  .done{
+    position:fixed; inset:0; background:var(--bg); z-index:20; overflow:auto;
+    padding:calc(28px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom)); display:none;
+  }
+  .done.show{display:block}
+  .done .badge{
+    width:60px; height:60px; border-radius:50%; background:#E6F7F4; color:var(--teal-d);
+    display:flex; align-items:center; justify-content:center; font-size:30px; font-weight:800; margin-bottom:14px;
+  }
+  .done h2{font-size:24px; margin:0 0 10px; color:var(--navy)}
+  .lead-p{color:var(--mute); font-size:15.5px; margin:0 0 14px; line-height:1.5}
+  .linebox{
+    background:#fff; border:1.5px solid #BFE9E1; border-radius:14px; padding:13px 14px;
+    margin:0 0 10px; font-size:16px; font-weight:800; color:var(--navy); line-height:1.45;
+  }
+  .linebox b{color:var(--teal-d)}
+  .linebox small{display:block; font-size:12.5px; font-weight:600; color:var(--mute); margin-top:3px}
+  .summarybox{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px}
+  .summarybox span{font-size:13px; font-weight:700; color:var(--navy); background:#fff;
+    border:1px solid var(--line); border-radius:999px; padding:5px 10px}
+  .share{background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px 16px; margin-bottom:12px}
+  .share h3{margin:0; font-size:16px; color:var(--navy)}
+  .share .hint{margin:6px 0 0}
+  .share .hint b{color:var(--navy)}
+  .url{font-size:14.5px; font-weight:700; color:var(--navy); word-break:break-all; overflow-wrap:anywhere;
+    background:#F5FAF9; border:1px solid var(--line); border-radius:10px; padding:11px 12px; margin-top:8px}
+  .copybtn{width:100%; margin-top:10px; font-size:16px; min-height:50px; padding:12px 16px}
+  .done .pv{margin-top:0; margin-bottom:0}
+
+  .toast{
+    position:fixed; left:50%; bottom:calc(104px + env(safe-area-inset-bottom));
+    transform:translateX(-50%) translateY(16px); background:var(--navy); color:#fff;
+    padding:12px 18px; border-radius:12px; font-size:14px; line-height:1.4;
+    max-width:88vw; text-align:center; opacity:0; pointer-events:none;
+    transition:opacity .18s, transform .18s; z-index:40;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+
+  /* PC 넓은 화면: 휴대폰처럼 좁게 */
+  @media (min-width:900px){
+    body{font-size:15px; background:#E7EFEE}
+    .wrap{max-width:560px}
+    header{padding:22px 24px 20px}
+    header h1{font-size:20px}
+    .tagline{font-size:13.5px}
+    section.sec{padding:14px}
+    h2{font-size:15px}
+    label.f > span, .lbl{font-size:13px}
+    input[type=text], input[type=tel], textarea, select{font-size:15.5px}
+    .choice-h{font-size:16.5px}
+    .ct b{font-size:16px}
+    .pv-foot, .pv-stat .cap{font-size:12px}
+  }
+</style>
+</head>
+<body class="no-footer">
+
+<header>
+  <div class="wrap">
+    <div class="hrow">
+      <h1>닥터펫 사전 참여</h1>
+      <span class="demo-badge">예시 화면</span>
+    </div>
+    <p class="tagline">원장님이 받은 <b>링크 하나</b>로 <b>병원도 기업도</b> 참여</p>
+  </div>
+</header>
+
+<!-- ① 시작 화면: 두 갈래 선택 -->
+<main class="wrap" id="screenChoose">
+  <div class="invite" id="inviteChoose"></div>
+
+  <section class="sec">
+    <h2 class="choice-h">어떤 자격으로 참여하시나요?</h2>
+    <div class="choices">
+      <button type="button" class="choice" data-go="vet" id="goVet">
+        <span class="ci ci-vet" aria-hidden="true">🏥</span>
+        <span class="ct">
+          <b>동물병원·수의사</b>
+          <span>병원·원장님·수의사로 사전 혜택 참여</span>
+        </span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="choice" data-go="biz" id="goBiz">
+        <span class="ci ci-biz" aria-hidden="true">🏢</span>
+        <span class="ct">
+          <b>기업</b>
+          <span>사료·영양제·의료기기·의약품 기업으로 참여</span>
+        </span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </button>
+    </div>
+    <p class="same-line" id="sameLine"></p>
+  </section>
+
+  <div data-preview></div>
+
+  <p class="demo-note">이 화면은 예시(데모)입니다. 실제 폼 제출·집계는 연결되어 있지 않습니다.</p>
+</main>
+
+<!-- ② 동물병원·수의사 갈래 -->
+<main class="wrap" id="screenVet" hidden>
+  <div class="backrow">
+    <button type="button" class="backbtn" data-back>‹ 처음 선택으로</button>
+    <span class="mini-invite" id="miniInviteVet"></span>
+  </div>
+
+  <section class="sec" style="padding:12px 14px">
+    <div class="frombox" id="vetFromBox">
+      <div class="fromlab" id="vetFromLab">🎉 초대해 주신 분</div>
+      <div class="fromval" id="vetFromVal"></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h">
+      <h2>내 정보</h2>
+      <button type="button" class="fillbtn" data-fill="vet">예시로 채우기</button>
+    </div>
+    <div class="grid2">
+      <label class="f"><span>내 성함 *</span>
+        <input type="text" id="vetName" placeholder="예) 홍길동" autocomplete="name">
+      </label>
+      <label class="f"><span>내 휴대전화 *</span>
+        <input type="tel" inputmode="numeric" id="vetPhone" placeholder="01012345678" autocomplete="off">
+      </label>
+    </div>
+    <label class="f"><span>병원명 *</span>
+      <input type="text" id="vetOrg" placeholder="예) 사랑동물병원">
+    </label>
+    <div class="f">
+      <span class="lbl">내 직함</span>
+      <div class="seg" role="group" id="vetRoleSeg" aria-label="내 직함">
+        <button type="button" data-role="원장" aria-pressed="false">원장</button>
+        <button type="button" data-role="수의사" aria-pressed="false">수의사</button>
+        <button type="button" data-role="직원" aria-pressed="false">동물병원 직원</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2 class="h2-teal">아는 동료 원장님·수의사를<br>적어 주시면 혜택이 커져요</h2>
+    <p class="hint" style="text-align:center">한 분만 적어도 되고, 많이 적을수록 혜택이 커져요. (예시 화면이라 실제로 전송되지 않아요)</p>
+    <div class="bulkbox">
+      <p class="bulkcap">카톡에 있는 명단을 그대로 붙여넣으세요</p>
+      <div class="exbox">
+        <b>한 줄에 한 분씩 적어 주세요</b>
+        <div>김철수 원장. 사랑동물병원. 경기 광명. 01012345678</div>
+        <p>점(.)·슬래시(/)·쉼표(,) 아무거나 되고, 순서는 바뀌어도 괜찮아요. 카톡·메모에서 복사해 그대로 붙여넣으세요.</p>
+      </div>
+      <textarea id="vetBulk" placeholder="여기에 붙여넣으세요"></textarea>
+    </div>
+  </section>
+
+  <p class="demo-note">이 화면은 예시(데모)입니다. 실제 폼 제출·집계는 연결되어 있지 않습니다.</p>
+</main>
+
+<!-- ③ 기업 갈래 -->
+<main class="wrap" id="screenBiz" hidden>
+  <div class="backrow">
+    <button type="button" class="backbtn" data-back>‹ 처음 선택으로</button>
+    <span class="mini-invite" id="miniInviteBiz"></span>
+  </div>
+
+  <div class="invite" id="inviteBiz"></div>
+
+  <section class="sec">
+    <div class="sec-h">
+      <h2>기업 정보</h2>
+      <button type="button" class="fillbtn" data-fill="biz">예시로 채우기</button>
+    </div>
+    <label class="f"><span>회사명 *</span>
+      <input type="text" id="bizCompany" placeholder="예) 한국펫사료 주식회사" autocomplete="organization">
+    </label>
+    <div class="grid2">
+      <label class="f"><span>담당자 성함 *</span>
+        <input type="text" id="bizName" placeholder="예) 김민수" autocomplete="name">
+      </label>
+      <label class="f"><span>직함</span>
+        <input type="text" id="bizTitle" placeholder="예) 영업팀장">
+      </label>
+    </div>
+    <label class="f"><span>분야 *</span>
+      <select id="bizField">
+        <option value="">선택해 주세요</option>
+        <option value="사료">사료</option>
+        <option value="영양제">영양제</option>
+        <option value="의료기기">의료기기</option>
+        <option value="의약품">의약품</option>
+        <option value="기타">기타</option>
+      </select>
+    </label>
+    <label class="f" style="margin-bottom:0"><span>휴대전화 *</span>
+      <input type="tel" inputmode="numeric" id="bizPhone" placeholder="01012345678" autocomplete="off">
+    </label>
+  </section>
+
+  <p class="demo-note">이 화면은 예시(데모)입니다. 실제 폼 제출·집계는 연결되어 있지 않습니다.</p>
+</main>
+
+<footer class="bar" id="bar">
+  <div class="wrap">
+    <div class="count" id="barVet">적은 사람 <b id="vetCount">0</b>명</div>
+    <div class="count" id="barBiz" hidden><span>기업 사전 참여</span><small>30초면 끝나요</small></div>
+    <button class="primary" id="barBtn" type="button">사전 참여하기</button>
+  </div>
+</footer>
+
+<!-- 완료: 동물병원·수의사 -->
+<div class="done" id="doneVet" role="dialog" aria-modal="true" aria-labelledby="doneVetTitle">
+  <div class="wrap">
+    <div class="badge" aria-hidden="true">✓</div>
+    <h2 id="doneVetTitle">참여 완료되었습니다</h2>
+    <p class="lead-p" id="doneVetMsg"></p>
+
+    <div class="share">
+      <h3>내 초대 링크</h3>
+      <p class="hint">이 링크를 동료 원장님·수의사에게 보내면 내 라인으로 참여해요.<br>같은 링크로 <b>기업</b>도 참여할 수 있어요.</p>
+      <div class="url" id="vetLink"></div>
+      <button class="primary copybtn" id="vetCopyBtn" type="button">복사</button>
+    </div>
+
+    <div data-preview></div>
+
+    <button class="ghost" id="vetAgainBtn" type="button">처음으로 돌아가기</button>
+    <p class="demo-note">이 화면은 예시(데모)입니다. 실제 폼 제출·집계는 연결되어 있지 않습니다.</p>
+  </div>
+</div>
+
+<!-- 완료: 기업 -->
+<div class="done" id="doneBiz" role="dialog" aria-modal="true" aria-labelledby="doneBizTitle">
+  <div class="wrap">
+    <div class="badge" aria-hidden="true">✓</div>
+    <h2 id="doneBizTitle">참여 완료되었습니다</h2>
+    <div class="linebox" id="bizDoneLine"></div>
+    <div class="summarybox" id="bizSummary"></div>
+
+    <div class="share">
+      <h3>내 초대 링크</h3>
+      <p class="hint">이 링크를 거래처·협력 기업에 보내면, 그 기업들도 같은 라인으로 참여합니다.</p>
+      <div class="url" id="bizLink">https://entry.drpet.kr/?c=DEMO123</div>
+      <button class="primary copybtn" id="bizCopyBtn" type="button">복사</button>
+      <p class="hint" style="margin-top:6px">데모용 예시 주소입니다.</p>
+    </div>
+
+    <div data-preview></div>
+
+    <button class="ghost" id="bizAgainBtn" type="button">처음으로 돌아가기</button>
+    <p class="demo-note">이 화면은 예시(데모)입니다. 실제 폼 제출·집계는 연결되어 있지 않습니다.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- 공통 ---------------- */
+  const $  = (id) => document.getElementById(id);
+  const $$ = (sel, root) => Array.prototype.slice.call((root || document).querySelectorAll(sel));
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => (
+    {"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"}[c]
+  ));
+  const digits = (v) => (v || "").replace(/\D/g, "");
+  const SHARE_BASE = "https://entry.drpet.kr/";
+  const BIZ_DEMO_LINK = SHARE_BASE + "?c=DEMO123";
+
+  let toastTimer = null;
+  function toast(msg){
+    const el = $("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2600);
+  }
+
+  /* ---------------- 초대 코드 해석 (?c= / ?from=) ----------------
+     기존 index.html의 지명 링크와 같은 규칙을 쓴다.
+     두 갈래(병원·기업) 모두 이 초대 라인을 그대로 유지한다. */
+  const DEMO_SHORT = {
+    "1": {name:"최춘기", role:"원장", org:""},
+    "2": {name:"오상혁", role:"원장", org:"25시동물병원"},
+    "3": {name:"곡경문", role:"원장", org:"앙리동물병원"},
+    "4": {name:"강은미", role:"원장", org:"이지동물의료센터"}
+  };
+  const DEMO_ORG = {"오상혁":"25시동물병원", "곡경문":"앙리동물병원", "강은미":"이지동물의료센터"};
+  const DEMO_DEFAULT = {name:"오상혁", role:"원장", org:"25시동물병원"};
+
+  const q = new URLSearchParams(location.search);
+  const cRaw = (q.get("c") || "").trim();
+  const fromRaw = (q.get("from") || "").trim();
+  const codeLabel = cRaw ? ("?c=" + cRaw) : (fromRaw ? ("?from=" + fromRaw) : "");
+
+  function parseInviter(){
+    if (fromRaw === "닥터펫") return null;         /* 전체 공개 링크(?from=닥터펫) */
+    if (fromRaw){
+      let who = fromRaw, org = "", role = "원장";
+      const m = fromRaw.match(/^(.*?)\s*\(([^)]+)\)\s*$/);   /* "오상혁 원장 (25시동물병원)" */
+      if (m){ who = m[1].trim(); org = m[2].trim(); }
+      const rm = who.match(/^(.*?)\s*(원장|수의사|대표|실장|팀장|과장|담당)$/);  /* "오상혁 원장" */
+      if (rm && rm[1]){ who = rm[1].trim(); role = rm[2]; }
+      if (!org) org = DEMO_ORG[who] || "";
+      return {name: who, role: role, org: org};
+    }
+    if (cRaw){
+      const hit = DEMO_SHORT[cRaw] || DEMO_DEFAULT;   /* 모르는 코드는 데모 기본값 */
+      return {name: hit.name, role: hit.role, org: hit.org || ""};
+    }
+    return null;
+  }
+  const inv = parseInviter();   /* null이면 '닥터펫 초대' */
+
+  function invLine(){ return inv ? (inv.name + " " + inv.role) : "닥터펫"; }             /* 오상혁 원장 */
+  function invFull(){ return inv ? (invLine() + (inv.org ? " (" + inv.org + ")" : "")) : "닥터펫"; }
+
+  function inviteCardHTML(subLine){
+    if (inv){
+      const org = inv.org ? "<b>" + esc(inv.org) + "</b> · " : "";
+      return '<div class="in-kicker">🎉 초대 링크로 들어오셨어요</div>' +
+             '<div class="in-title">' + esc(inv.name) + ' ' + esc(inv.role) + '님의 초대입니다</div>' +
+             '<div class="in-sub">' + org + esc(subLine) + '</div>';
+    }
+    return '<div class="in-kicker">닥터펫 사전 참여</div>' +
+           '<div class="in-title">닥터펫 초대</div>' +
+           '<div class="in-sub">' + esc(subLine) + '</div>';
+  }
+  function miniInviteHTML(){
+    let h = inv ? (esc(inv.name) + " " + esc(inv.role) + "님 초대") : "닥터펫 초대";
+    if (codeLabel) h += ' <code>' + esc(codeLabel) + '</code>';
+    return h;
+  }
+
+  /* ---------------- 원장 화면 미리보기 카드 (예시 숫자) ---------------- */
+  function previewHTML(){
+    const owner = inv ? invLine() : "닥터펫";
+    const org = inv ? (inv.org || "원내 라인") : "닥터펫 운영팀";
+    const av = inv ? inv.name.charAt(0) : "닥";
+    const kicker = inv ? "원장 화면 미리보기" : "닥터펫 화면 미리보기";
+    const cap = inv ? (invLine() + "님이 소개한 기업 3곳") : "닥터펫이 소개한 기업 3곳";
+    return '' +
+      '<div class="pv">' +
+        '<div class="pv-top"><span class="pv-kicker">' + esc(kicker) + '</span><span class="pv-tag">예시</span></div>' +
+        '<div class="pv-owner">' +
+          '<span class="pv-av" aria-hidden="true">' + esc(av) + '</span>' +
+          '<span class="pv-owner-t"><b>' + esc(owner) + '</b><small>' + esc(org) + '</small></span>' +
+        '</div>' +
+        '<div class="pv-stat">' +
+          '<div class="big">소개한 기업<b>3</b>곳</div>' +
+          '<div class="cap">' + esc(cap) + '</div>' +
+        '</div>' +
+        '<ul class="pv-list" aria-label="소개한 기업 예시">' +
+          '<li><span>한국펫사료 주식회사</span><em>사료</em></li>' +
+          '<li><span>펫영양연구소</span><em>영양제</em></li>' +
+          '<li><span>메디벳코리아</span><em>의료기기</em></li>' +
+        '</ul>' +
+        '<p class="pv-foot">기업이 내 초대 링크로 참여할 때마다 숫자가 올라가요.</p>' +
+      '</div>';
+  }
+
+  /* ---------------- 초대 배너·미리보기 그리기 ---------------- */
+  $("inviteChoose").innerHTML = inviteCardHTML(
+    inv ? "이 링크 하나로 병원도 기업도 같은 라인으로 참여해요"
+        : "이 링크 하나로 병원도 기업도 참여할 수 있어요"
+  );
+  $("inviteBiz").innerHTML = inviteCardHTML(
+    inv ? "아래 정보를 적어 주시면 같은 라인으로 참여합니다"
+        : "아래 정보를 적어 주시면 참여가 완료됩니다"
+  );
+  if (!inv){
+    $("inviteChoose").classList.add("plain");
+    $("inviteBiz").classList.add("plain");
+  }
+  $("sameLine").innerHTML = inv
+    ? '두 갈래 모두 <b>' + esc(invLine()) + '님</b> 라인으로 이어져요 — 기업이 참여해도 같은 라인으로 붙어요.'
+    : '두 갈래 모두 <b>닥터펫</b> 라인으로 이어져요.';
+
+  $("miniInviteVet").innerHTML = miniInviteHTML();
+  $("miniInviteBiz").innerHTML = miniInviteHTML();
+
+  $("vetFromVal").textContent = invFull();
+  if (!inv){
+    $("vetFromBox").classList.add("plain");
+    $("vetFromLab").textContent = "닥터펫 초대";
+  }
+
+  $$("[data-preview]").forEach(function(slot){ slot.innerHTML = previewHTML(); });
+
+  /* ---------------- 화면 전환 ---------------- */
+  const screens = { choose: $("screenChoose"), vet: $("screenVet"), biz: $("screenBiz") };
+  const dones = { vet: $("doneVet"), biz: $("doneBiz") };
+  let current = "choose";
+
+  function show(name){
+    current = name;
+    Object.keys(screens).forEach(function(k){ screens[k].hidden = (k !== name); });
+    document.body.classList.toggle("no-footer", name === "choose");
+    $("barVet").hidden = (name !== "vet");
+    $("barBiz").hidden = (name !== "biz");
+    window.scrollTo(0, 0);
+  }
+  function openDone(which){
+    Object.keys(dones).forEach(function(k){ dones[k].classList.toggle("show", k === which); });
+    document.body.classList.add("modal-open");
+    dones[which].scrollTop = 0;
+  }
+  function closeDone(){
+    Object.keys(dones).forEach(function(k){ dones[k].classList.remove("show"); });
+    document.body.classList.remove("modal-open");
+  }
+
+  $$(".choice").forEach(function(btn){
+    btn.addEventListener("click", function(){ closeDone(); show(btn.dataset.go); });
+  });
+  $$("[data-back]").forEach(function(btn){
+    btn.addEventListener("click", function(){ closeDone(); show("choose"); });
+  });
+  $("vetAgainBtn").addEventListener("click", function(){ closeDone(); show("choose"); });
+  $("bizAgainBtn").addEventListener("click", function(){ closeDone(); show("choose"); });
+
+  /* ---------------- 병원 갈래: 입력 ---------------- */
+  let vetRole = "";
+  $$("#vetRoleSeg button").forEach(function(b){
+    b.addEventListener("click", function(){
+      vetRole = (vetRole === b.dataset.role) ? "" : b.dataset.role;
+      $$("#vetRoleSeg button").forEach(function(x){
+        x.setAttribute("aria-pressed", x.dataset.role === vetRole ? "true" : "false");
+      });
+    });
+  });
+
+  function countLines(){
+    return $("vetBulk").value.split(/\n+/).map(function(s){ return s.trim(); }).filter(Boolean).length;
+  }
+  function updateVetCount(){ $("vetCount").textContent = String(countLines()); }
+  $("vetBulk").addEventListener("input", updateVetCount);
+
+  /* ---------------- 검증 도우미 ---------------- */
+  function clearBad(scope){ $$("label.f.bad", scope).forEach(function(l){ l.classList.remove("bad"); }); }
+  function markBad(el){
+    const l = el.closest ? el.closest("label.f") : null;
+    if (l) l.classList.add("bad");
+    try{ el.focus(); }catch(e){}
+  }
+
+  /* ---------------- 예시로 채우기 ---------------- */
+  function fillVet(silent){
+    $("vetName").value = "홍길동";
+    $("vetPhone").value = "01012345678";
+    $("vetOrg").value = "사랑동물병원";
+    vetRole = "원장";
+    $$("#vetRoleSeg button").forEach(function(x){
+      x.setAttribute("aria-pressed", x.dataset.role === vetRole ? "true" : "false");
+    });
+    $("vetBulk").value = "김철수 원장. 사랑동물병원. 경기 광명. 01012345678\n이영희 수의사. 사랑동물병원. 01023456789";
+    updateVetCount();
+    clearBad($("screenVet"));
+    if (!silent) toast("예시 값을 채웠습니다.");
+  }
+  function fillBiz(silent){
+    $("bizCompany").value = "한국펫사료 주식회사";
+    $("bizName").value = "김민수";
+    $("bizTitle").value = "영업팀장";
+    $("bizField").value = "사료";
+    $("bizPhone").value = "01012345678";
+    clearBad($("screenBiz"));
+    if (!silent) toast("예시 값을 채웠습니다.");
+  }
+  $$("[data-fill]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if (btn.dataset.fill === "vet") fillVet(false);
+      else fillBiz(false);
+    });
+  });
+
+  /* ---------------- 참여 완료: 병원 갈래 ---------------- */
+  function submitVet(){
+    clearBad($("screenVet"));
+    const name = $("vetName").value.trim();
+    const org = $("vetOrg").value.trim();
+    const phone = digits($("vetPhone").value);
+    if (!name){ toast("성함을 적어 주세요."); markBad($("vetName")); return; }
+    if (!org){ toast("병원명을 적어 주세요."); markBad($("vetOrg")); return; }
+    if (phone.length !== 10 && phone.length !== 11){
+      toast("휴대전화 번호를 정확히 적어 주세요. (예: 01012345678)"); markBad($("vetPhone")); return;
+    }
+    const n = countLines();
+    $("doneVetMsg").textContent = (n > 0 ? n + "명 명단이 잘 적혔어요. " : "") +
+      "신청하신 닥터펫 사전 혜택은 순차적으로 안내드려요. 이제 동료분들께 링크를 보내 주세요.";
+    const linkEl = $("vetLink");
+    linkEl.textContent = SHARE_BASE + "?from=" + name;
+    linkEl.dataset.url = SHARE_BASE + "?from=" + encodeURIComponent(name);
+    openDone("vet");
+  }
+
+  /* ---------------- 참여 완료: 기업 갈래 ---------------- */
+  function submitBiz(){
+    clearBad($("screenBiz"));
+    const company = $("bizCompany").value.trim();
+    const name = $("bizName").value.trim();
+    const title = $("bizTitle").value.trim();
+    const field = $("bizField").value;
+    const phone = digits($("bizPhone").value);
+    if (!company){ toast("회사명을 적어 주세요."); markBad($("bizCompany")); return; }
+    if (!name){ toast("담당자 성함을 적어 주세요."); markBad($("bizName")); return; }
+    if (!field){ toast("분야를 선택해 주세요."); markBad($("bizField")); return; }
+    if (phone.length !== 10 && phone.length !== 11){
+      toast("휴대전화 번호를 정확히 적어 주세요. (예: 01012345678)"); markBad($("bizPhone")); return;
+    }
+    const line = $("bizDoneLine");
+    if (inv){
+      const orgTxt = inv.org ? " (" + inv.org + ")" : "";
+      line.innerHTML = "소개해 주신 <b>" + esc(invLine()) + "</b>님" + esc(orgTxt) +
+        " 라인으로 참여 완료" +
+        "<small>원장님이 받은 링크(" + esc(codeLabel || "초대 링크") + ") 그대로 기업도 같은 라인에 붙습니다.</small>";
+    } else {
+      line.innerHTML = "<b>닥터펫</b> 라인으로 참여 완료<small>닥터펫이 직접 안내하는 사전 참여입니다.</small>";
+    }
+    const chips = [company, name + (title ? " " + title : ""), field];
+    $("bizSummary").innerHTML = chips.map(function(t){ return "<span>" + esc(t) + "</span>"; }).join("");
+    $("bizLink").dataset.url = BIZ_DEMO_LINK;
+    openDone("biz");
+  }
+
+  $("barBtn").addEventListener("click", function(){
+    if (current === "vet") submitVet();
+    else if (current === "biz") submitBiz();
+  });
+
+  /* ---------------- 복사 버튼 ---------------- */
+  async function copyText(txt){
+    try{
+      if (navigator.clipboard && window.isSecureContext){
+        await navigator.clipboard.writeText(txt);
+        return true;
+      }
+    }catch(e){}
+    try{
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e){ return false; }
+  }
+  async function copyLink(el){
+    const url = el.dataset.url || el.textContent.trim();
+    const ok = await copyText(url);
+    toast(ok ? "초대 링크가 복사되었습니다." : "복사가 안 됐어요. 링크를 길게 눌러 복사해 주세요.");
+  }
+  $("vetCopyBtn").addEventListener("click", function(){ copyLink($("vetLink")); });
+  $("bizCopyBtn").addEventListener("click", function(){ copyLink($("bizLink")); });
+
+  /* ---------------- 데모용 바로가기 해시 ----------------
+     #vet, #biz, #vet-done, #biz-done 으로 특정 화면을 바로 열 수 있다. */
+  function applyHash(){
+    const h = decodeURIComponent((location.hash || "").replace(/^#\/?/, "")).trim().toLowerCase();
+    closeDone();
+    if (h === "vet"){ show("vet"); }
+    else if (h === "biz"){ show("biz"); }
+    else if (h === "vet-done"){ fillVet(true); show("vet"); submitVet(); }
+    else if (h === "biz-done"){ fillBiz(true); show("biz"); submitBiz(); }
+    else { show("choose"); }
+  }
+  window.addEventListener("hashchange", applyHash);
+
+  updateVetCount();
+  applyHash();
+})();
+</script>
+</body>
+</html>
