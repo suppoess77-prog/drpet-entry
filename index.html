@@ -94,11 +94,11 @@
 
   .row label.f{margin-bottom:9px}
   .row label.f > span{margin-bottom:4px;font-size:13px}
-  .seg{display:flex;gap:8px;margin:0 0 9px}
+  .seg{display:grid;grid-template-columns:.85fr .95fr 2.2fr;gap:8px;margin:0 0 9px}
   .seg button{
-    flex:1;font:inherit;font-size:15px;padding:12px 6px;border-radius:11px;
+    min-width:0;font:inherit;font-size:clamp(11px,3.7vw,14px);padding:12px 4px;border-radius:11px;
     border:1.5px solid var(--line);background:#FBFDFC;color:var(--mute);
-    min-height:48px;cursor:pointer
+    min-height:48px;cursor:pointer;white-space:nowrap;line-height:1.2
   }
   .seg button[aria-pressed=true]{
     border-color:var(--teal);background:#E6F7F4;color:var(--teal-d);font-weight:700
@@ -257,14 +257,19 @@
         <input type="tel" inputmode="numeric" id="ownerPhone" placeholder="01012345678" autocomplete="off">
       </label>
     </div>
-    <label class="f"><span id="ownerOrgLabel">병원명 *</span>
-      <input type="text" id="ownerOrg" placeholder="예) 사랑동물병원">
-    </label>
+    <div class="grid2">
+      <label class="f"><span id="ownerOrgLabel">병원명 *</span>
+        <input type="text" id="ownerOrg" placeholder="예) 사랑동물병원">
+      </label>
+      <label class="f"><span>지역 *</span>
+        <input type="text" id="ownerArea" placeholder="예) 서울 강남" autocomplete="off">
+      </label>
+    </div>
     <div class="f" style="margin-bottom:0"><span style="display:block;font-size:13px;color:var(--mute);margin-bottom:4px">내 직함</span>
       <div class="seg" role="group" id="ownerRoleSeg" aria-label="내 직함" style="margin:0">
         <button type="button" data-owner-role="원장" aria-pressed="false">원장</button>
         <button type="button" data-owner-role="수의사" aria-pressed="false">수의사</button>
-        <button type="button" data-owner-role="직원" aria-pressed="false">동물병원 직원</button>
+        <button type="button" data-owner-role="직원/기타" aria-pressed="false">동물병원 직원/기타</button>
       </div>
     </div>
   </section>
@@ -378,7 +383,7 @@ const ENTRY = {
   owner:   "entry.700407072", // 소개자(파트너) 성함 (필수)
   org:     "entry.1943355691", // 제출자 소속 (병원명 또는 단체) (필수)
   from:    "entry.275952956",  // 링크를 보내주신 분 성함 (선택)
-  role:    "entry.1455994796", // 제출자 직함 (원장·수의사·직원, 선택)
+  role:    "entry.1455994796", // 제출자 직함 (원장·수의사·직원/기타, 선택 · 단답형)
   phone:   "entry.1019958569",  // 제출자 휴대전화 (선택)
   people:  "entry.269342772"  // 소개해 주실 분들 — 한 줄에 한 명 (필수 문단)
 };
@@ -444,7 +449,7 @@ function renderRows(){
           <input type="tel" inputmode="numeric" data-i="${i}" data-k="phone" value="${esc(r.phone)}" placeholder="010-1234-5678" autocomplete="off"></label>
       </div>
       <div class="seg" role="group">
-        ${[["원장","원장"],["수의사","수의사"],["직원","동물병원 직원"]].map(([v,label])=>`<button type="button" data-i="${i}" data-role="${v}" aria-pressed="${r.role===v}">${label}</button>`).join("")}
+        ${[["원장","원장"],["수의사","수의사"],["직원","동물병원 직원/기타"]].map(([v,label])=>`<button type="button" data-i="${i}" data-role="${v}" aria-pressed="${r.role===v}">${label}</button>`).join("")}
       </div>
       ${r.role==="수의사" ? `
       <label class="f"><span>병원명·소속 (선택)</span>
@@ -593,7 +598,8 @@ $("addSameBtn").onclick = ()=>{
 const ROLE_WORDS = { "원장":"원장", "대표원장":"원장", "병원장":"원장",
   "봉직":"수의사", "봉직수의사":"수의사", "수의사":"수의사",
   "선생님":"수의사", "직원":"직원", "병원직원":"직원", "간호사":"직원",
-  "간호조무사":"직원", "테크니션":"직원", "실장":"직원" };
+  "간호조무사":"직원", "테크니션":"직원", "실장":"직원",
+  "직원/기타":"직원", "기타":"직원" };
 
 function parseLine(line){
   const raw = line.trim();
@@ -687,7 +693,7 @@ function personLine(r){
 function formParams(r, owner){
   const p = new URLSearchParams();
   p.set(ENTRY.owner, owner.name);
-  p.set(ENTRY.org, owner.org);
+  p.set(ENTRY.org, owner.area ? `${owner.org} (${owner.area})` : owner.org);
   if (owner.from) p.set(ENTRY.from, owner.from);
   if (owner.role) p.set(ENTRY.role, owner.role);
   if (owner.phone) p.set(ENTRY.phone, normPhone(owner.phone));
@@ -894,12 +900,14 @@ $("submitBtn").onclick = async ()=>{
   const owner = {
     name: $("ownerName").value.trim(),
     org: $("ownerOrg").value.trim(),
+    area: ($("ownerArea").value || "").trim(),
     from: ANON_MODE ? ANON_FROM : $("ownerFrom").value.trim(),
     role: state.ownerRole || "",
     phone: ($("ownerPhone").value || "").trim()
   };
   if (!owner.name){ toast("성함을 적어 주세요."); $("ownerName").focus(); return; }
   if (!owner.org){ toast((state.ownerRole && state.ownerRole !== "원장" ? "병원명 또는 개인" : "병원명") + "을 적어 주세요."); $("ownerOrg").focus(); return; }
+  if (!owner.area){ toast("지역을 적어 주세요. (예: 서울 강남)"); $("ownerArea").focus(); return; }
   const opd = digits(owner.phone);
   if (opd.length !== 10 && opd.length !== 11){ toast("휴대전화 번호를 정확히 적어 주세요. (예: 01012345678)"); if ($("ownerPhone")) $("ownerPhone").focus(); return; }
   const rows = state.rows.filter(r => (r.name || r.phone));
@@ -1413,11 +1421,12 @@ function updateOrgLabel(){
     if (saved && saved.name){
       if (!$("ownerName").value) $("ownerName").value = saved.name;
       if (!$("ownerOrg").value && saved.org) $("ownerOrg").value = saved.org;
+      if (!$("ownerArea").value && saved.area) $("ownerArea").value = saved.area;
       if (saved.phone && $("ownerPhone") && !$("ownerPhone").value) $("ownerPhone").value = saved.phone;
       if (saved.role){
-        state.ownerRole = saved.role;
+        state.ownerRole = saved.role === "직원" ? "직원/기타" : saved.role;   /* 예전 저장값 '직원' 호환 */
         document.querySelectorAll("#ownerRoleSeg button").forEach(b=>{
-          b.setAttribute("aria-pressed", b.dataset.ownerRole === saved.role ? "true" : "false");
+          b.setAttribute("aria-pressed", b.dataset.ownerRole === state.ownerRole ? "true" : "false");
         });
       }
       showMyLink(saved.name);
