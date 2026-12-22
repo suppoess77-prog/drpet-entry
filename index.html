@@ -387,6 +387,8 @@ const ENTRY = {
 const SHARE_PERKS = "병원에 필요한 건 다 챙겼습니다 — 닥터펫 사전 혜택\n\n✔ 동물병원·수의사는 돈 안 냅니다 — 가입비·이용료·수수료 0원, 서비스 20가지 이상 평생 무료\n✔ 동물병원 홈페이지·병원 운영 기능, AI 전용 비서까지 전부 무료\n✔ 펫큐어레이 레이저 치료기 체험용 1병원 1대 무상 제공 (선착순 1,000대·반납 없음 / 소진 시 타 기업 혜택 대체)\n✔ 원장님·수의사를 초대하실수록 혜택이 커져요 (추천 1·2·3차 + 기업 협찬·제품 샘플·데모 체험 우선순위, 비용 없이)\n\n아시는 원장님·수의사를 적어 주시면 닥터펫이 직접 연락해 안내드려요.\n아래 링크에서 30초면 끝나요!";
 let TOTAL_N = 0;    /* 폼 제출자 고유 수 */
 let TOTAL_ROWS = 0; /* 명단 포함 전체 줄 수 (중복 포함) */ /* 지금까지 참여한 분 수 (counts.json의 total: 폼으로 참여한 고유 제출자 수) */
+let ANON_MODE = false; /* ?c=3a처럼 초대자 이름을 화면·DOM에 전혀 드러내지 않는 익명 링크 */
+let ANON_FROM = "";    /* 익명 링크에서 폼 제출 때만 쓰는 초대자 성함 */
 function shareText(name, org){
   const nm = (name || "").trim();
   const og = (org || "").trim();
@@ -892,7 +894,7 @@ $("submitBtn").onclick = async ()=>{
   const owner = {
     name: $("ownerName").value.trim(),
     org: $("ownerOrg").value.trim(),
-    from: $("ownerFrom").value.trim(),
+    from: ANON_MODE ? ANON_FROM : $("ownerFrom").value.trim(),
     role: state.ownerRole || "",
     phone: ($("ownerPhone").value || "").trim()
   };
@@ -1010,7 +1012,14 @@ function myName(){ return ($("ownerName").value || "").trim(); }
 function myOrg(){ return ($("ownerOrg").value || "").trim(); }
 function inviteUrl(){
   const n = myName();
-  return SHARE_BASE + (n ? "?from=" + encodeURIComponent(n) : "");
+  if (n) return SHARE_BASE + "?from=" + encodeURIComponent(n);
+  /* 익명 링크(?c=3a): 이름을 적지 않고 공유하면 초대자 이름이 드러나지 않는 ?c=3a 링크가 나간다 */
+  return ANON_MODE ? SHARE_BASE + "?c=3a" : SHARE_BASE;
+}
+function directInviteUrl(){
+  const n = myName();
+  if (n) return DIRECT_BASE + "?from=" + encodeURIComponent(n);
+  return ANON_MODE ? DIRECT_BASE + "?c=3a" : DIRECT_BASE + "?from=";
 }
 function inviteMessage(){ return shareText(myName(), myOrg()) + "\n" + inviteUrl(); }
 
@@ -1061,8 +1070,8 @@ async function shareToKakao(text, btn, hint){
   initKakao();
   if (isMobile && KAKAO_JS_KEY && window.Kakao && Kakao.isInitialized() && Kakao.Share){   /* PC는 카톡 로그인 창이 떠서 제외 */
     try{
-      const myLink = { mobileWebUrl: DIRECT_BASE + "?from=" + encodeURIComponent(myName() || ""),
-                       webUrl: DIRECT_BASE + "?from=" + encodeURIComponent(myName() || "") };
+      const dUrl = directInviteUrl();
+      const myLink = { mobileWebUrl: dUrl, webUrl: dUrl };
       /* 카카오는 등록된 도메인만 링크로 허용: 짧은주소(tinyurl) 말고 사이트 주소를 쓴다 */
       Kakao.Share.sendDefault({
         objectType: "text",
@@ -1180,7 +1189,7 @@ async function copyInvite(btn, hint){
   if (!btn) return;
   btn.onclick = async ()=>{
     const n = myName();
-    const link = SHARE_BASE + (n ? "?from=" + encodeURIComponent(n) : "");
+    const link = inviteUrl();
     await shareToKakao(shareText(n, myOrg()) + "\n" + link, btn, null);
   };
 })();
@@ -1354,12 +1363,24 @@ function updateOrgLabel(){
   if (q.get("reset") === "1"){   /* 테스트로 남은 내 정보 지우기: ?reset=1 */
     try{ localStorage.removeItem("drpetOwner"); }catch(e){}
   }
-  /* 짧은 주소: ?c=번호 하나로 지명 링크가 된다 (예: ?c=1 → 최춘기 원장님 링크, 내 정보 자동입력 없음) */
-  const SHORT = {"1": {"from": "최춘기"}, "2": {"from": "오상혁"}, "3": {"from": "곡경문"}, "4": {"from": "닥터펫", "name": "강은미", "org": "이지동물의료센터"}, "5": {"from": "김동후"}};
+  /* 짧은 주소: ?c=번호 하나로 지명 링크가 된다 (예: ?c=1 → 최춘기 원장님 링크, 내 정보 자동입력 없음)
+     · ?c=3a는 익명 게시판용 링크: 화면·페이지 소스 어디에도 초대자 성함이 드러나지 않도록 지명 성함은 유니코드 이스케이프로 둔다(JS 값은 동일). */
+  const SHORT = {"1": {"from": "최춘기"}, "2": {"from": "오상혁"}, "3": {"from": "\uACE1\uACBD\uBB38"}, "3a": {"from": "\uACE1\uACBD\uBB38", "anon": true}, "4": {"from": "닥터펫", "name": "강은미", "org": "이지동물의료센터"}, "5": {"from": "김동후"}};
   const sc = SHORT[(q.get("c") || "").trim()];
-  if (sc){ for (const k in sc){ if (!q.get(k)) q.set(k, sc[k]); } }
+  ANON_MODE = !!(sc && sc.anon);
+  if (sc){ for (const k in sc){ if (k === "anon") continue; if (!q.get(k)) q.set(k, sc[k]); } }
   const from = (q.get("from") || "").trim();
-  if (from){
+  if (ANON_MODE){
+    /* 익명 링크(?c=3a): 초대자 이름은 화면·DOM 어디에도 남기지 않고, 폼 제출 때만 지명 초대자(3번 링크와 같은 성함)로 보낸다.
+       상단에는 전체 누적 배지만 표시한다. */
+    ANON_FROM = (sc && sc.from) || "";
+    $("ownerFrom").value = "";
+    const fl = $("fromLabel") && $("fromLabel").closest("label");
+    if (fl) fl.style.display = "none";
+    $("fromBox").style.padding = "10px 12px";
+    $("totalBadge").style.margin = "0";
+    updateTotalCount();
+  } else if (from){
     $("ownerFrom").value = from;   /* ?from=홍길동 → '초대해 주신 분' 자동 입력 */
     $("ownerFrom").style.display = "none";   /* 링크로 들어오면 입력칸 대신 한 줄 안내만 */
     const fh = $("fromHint");
@@ -1383,7 +1404,7 @@ function updateOrgLabel(){
   if (po) $("ownerOrg").value = po;    /* ?org=이지동물의료센터 → 소속 자동 입력 */
   if (pp && $("ownerPhone")) $("ownerPhone").value = pp;   /* ?phone=010-9223-5276 → 휴대전화 자동 입력 */
   /* ?phone= 없이 ?name=만 있으면 여기 등록된 번호로 자동 입력 (지명 원장님 전용) */
-  const PHONEBOOK = {"오상혁":"01063470075", "곡경문":"01075179300", "강은미":"01092840463"};
+  const PHONEBOOK = {"오상혁":"01063470075", "\uACE1\uACBD\uBB38":"01075179300", "강은미":"01092840463"};
   if (!pp && pn && PHONEBOOK[pn] && $("ownerPhone") && !$("ownerPhone").value) $("ownerPhone").value = PHONEBOOK[pn];
   /* 초대 링크(?from=)로 다시 들어와도 이 기기에 저장된 내 정보는 그대로 불러온다
      → 내 이름으로 초대하기·내 링크 참여 수가 계속 이어지게 */
