@@ -1355,7 +1355,7 @@ function updateOrgLabel(){
     try{ localStorage.removeItem("drpetOwner"); }catch(e){}
   }
   /* 짧은 주소: ?c=번호 하나로 지명 링크가 된다 (예: ?c=1 → 최춘기 원장님 링크, 내 정보 자동입력 없음) */
-  const SHORT = {"1": {"from": "최춘기"}, "2": {"from": "닥터펫", "name": "오상혁", "org": "25시동물병원"}, "3": {"from": "곡경문"}, "4": {"from": "닥터펫", "name": "강은미", "org": "이지동물의료센터"}};
+  const SHORT = {"1": {"from": "최춘기"}, "2": {"from": "오상혁"}, "3": {"from": "곡경문"}, "4": {"from": "닥터펫", "name": "강은미", "org": "이지동물의료센터"}};
   const sc = SHORT[(q.get("c") || "").trim()];
   if (sc){ for (const k in sc){ if (!q.get(k)) q.set(k, sc[k]); } }
   const from = (q.get("from") || "").trim();
