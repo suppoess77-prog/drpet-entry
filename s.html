@@ -73,7 +73,17 @@
     background:#D1FAE5;color:#065F46;font-size:14px;font-weight:800;margin-bottom:12px;
   }
   .done-box h2{margin:0 0 8px;font-size:23px;color:var(--navy)}
-  .done-box p{margin:0 0 20px;font-size:16px;color:var(--mute)}
+  .done-box p{margin:0 0 16px;font-size:16px;color:var(--mute)}
+  .copy-preview{
+    text-align:left;background:#F8FAFC;border:1.5px solid var(--line);border-radius:12px;
+    padding:12px 14px;font-size:14.5px;color:var(--ink);white-space:pre-wrap;
+    margin:0 0 14px;line-height:1.5;
+  }
+  .btn-copy{
+    width:100%;padding:15px;border-radius:12px;background:#059669;color:#fff;
+    border:0;font-size:18px;font-weight:800;cursor:pointer;
+    box-shadow:0 4px 12px rgba(5,150,105,.25);
+  }
   .btn-row{display:flex;flex-direction:column;gap:10px}
   .btn-primary{
     display:block;padding:14px;border-radius:12px;background:var(--navy);color:#fff;
@@ -147,8 +157,10 @@
   <section class="card done-box" id="doneCard" hidden>
     <div class="done-badge">✓ 접수 완료</div>
     <h2>사전 참여 신청이 완료되었습니다!</h2>
-    <p>남겨 주신 내용은 닥터펫에 정상 접수되었습니다.<br>오픈 및 혜택 안내는 순차적으로 연락드리겠습니다.</p>
+    <p>닥터펫에 정상 접수되었습니다. 아래 버튼을 눌러 카톡으로 바로 전달하실 수도 있어요.</p>
+    <pre class="copy-preview" id="copyPreview"></pre>
     <div class="btn-row">
+      <button type="button" class="btn-copy" id="copyDoneBtn">📋 방금 입력한 내용 복사해서 전달하기</button>
       <a class="btn-primary" href="https://drpet.kr/" target="_blank" rel="noopener">닥터펫 홈페이지 구경하기 (drpet.kr)</a>
       <button type="button" class="btn-sub" id="againBtn">추가 명단 더 입력하기</button>
     </div>
@@ -245,6 +257,18 @@
 
       await Promise.all([postForm(BULK_FORM, p1), postForm(MAIN_FORM, p2)]);
 
+      const summaryLines = [
+        "[닥터펫 사전 참여 신청]",
+        `성함: ${name} (${selectedRole})`,
+        `병원명: ${org}`,
+        `지역: ${area}`,
+        `연락처: ${phone}`
+      ];
+      if (bulk) summaryLines.push(`함께 등록 명단:\n${bulk}`);
+      lastSummaryText = summaryLines.join("\n");
+      document.getElementById("copyPreview").textContent = lastSummaryText;
+      document.getElementById("copyDoneBtn").textContent = "📋 방금 입력한 내용 복사해서 전달하기";
+
       formCard.hidden = true;
       doneCard.hidden = false;
       window.scrollTo({top: 0, behavior: "smooth"});
@@ -253,6 +277,23 @@
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = "무료 혜택 사전 참여 제출하기";
+    }
+  });
+
+  let lastSummaryText = "";
+  document.getElementById("copyDoneBtn").addEventListener("click", async () => {
+    const btn = document.getElementById("copyDoneBtn");
+    try {
+      await navigator.clipboard.writeText(lastSummaryText);
+      btn.textContent = "✓ 복사 완료! 카톡에 붙여넣기 하세요";
+    } catch (_) {
+      const ta = document.createElement("textarea");
+      ta.value = lastSummaryText;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      btn.textContent = "✓ 복사 완료! 카톡에 붙여넣기 하세요";
     }
   });
 
