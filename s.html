@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#091E34">
+<title>닥터펫 · 동물병원 무료 혜택 사전 참여</title>
+<meta property="og:title" content="닥터펫 · 동물병원 무료 혜택 사전 참여">
+<meta property="og:description" content="가입비·이용료 평생 0원! 무료 홈페이지·24시 건강관리실·기업 제품/세미나/포인트 지원·체험용 레이저(선착순 1,000대)까지 10초 만에 신청하세요.">
+<meta property="og:image" content="https://entry.drpet.kr/benefits-v3.png">
+<link rel="dns-prefetch" href="//docs.google.com">
+<link rel="preconnect" href="https://docs.google.com" crossorigin>
+<style>
+  :root{
+    --navy:#091E34; --navy2:#133454; --amber:#D97706; --green:#059669;
+    --bg:#F1F5F9; --card:#FFFFFF; --line:#CBD5E1; --ink:#0F172A; --mute:#475569;
+    --warn:#B91C1C; --warn-bg:#FEF2F2;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  html,body{margin:0;max-width:100%;overflow-x:hidden}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Malgun Gothic",sans-serif;
+    font-size:18px; line-height:1.5;
+    padding-bottom:60px; -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:600px;margin:0 auto;padding:0 14px}
+  .hero{background:var(--navy);padding:16px 0 18px;border-bottom:4px solid #F59E0B}
+  .hero-in{max-width:600px;margin:0 auto;padding:0 14px}
+  .hero h1{margin:0;color:#fff;font-size:22px;font-weight:800;letter-spacing:-.4px;line-height:1.35}
+  .hero p{margin:6px 0 0;color:#E2E8F0;font-size:15px}
+  .poster{margin:16px 0 0;border-radius:16px;overflow:hidden;border:2px solid #CBD5E1;background:#fff;box-shadow:0 4px 14px rgba(15,23,42,.08)}
+  .poster img{display:block;width:100%;height:auto}
+  .card{margin-top:16px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:20px 18px;box-shadow:0 2px 8px rgba(15,23,42,.05)}
+  .card-title{margin:0 0 4px;font-size:20px;font-weight:800;color:var(--navy)}
+  .card-sub{margin:0 0 18px;font-size:15px;color:var(--mute)}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:16px;font-weight:700;color:var(--ink);margin-bottom:6px}
+  .req{color:#DC2626;margin-left:3px}
+  .hint{display:block;font-size:13.5px;color:var(--mute);margin-bottom:6px}
+  input[type="text"],input[type="tel"],textarea{
+    width:100%;padding:13px 14px;font-size:17px;font-family:inherit;
+    border:1.5px solid #94A3B8;border-radius:12px;background:#fff;color:var(--ink);
+    outline:none;transition:border-color .15s,box-shadow .15s;
+  }
+  input:focus,textarea:focus{border-color:#0F2942;box-shadow:0 0 0 3px rgba(15,41,66,.12)}
+  textarea{min-height:130px;resize:vertical;line-height:1.55}
+  .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .role-btn{
+    padding:12px 6px;border:1.5px solid #94A3B8;border-radius:12px;
+    background:#F8FAFC;color:var(--ink);font-size:16px;font-weight:700;
+    cursor:pointer;text-align:center;transition:all .15s;
+  }
+  .role-btn[aria-pressed="true"]{
+    background:var(--navy);border-color:var(--navy);color:#fff;
+    box-shadow:0 2px 6px rgba(9,30,52,.25);
+  }
+  .err{
+    margin:12px 0 0;padding:12px 14px;border-radius:12px;
+    background:var(--warn-bg);color:var(--warn);font-size:15px;font-weight:700;
+  }
+  .submit-btn{
+    width:100%;margin-top:8px;padding:16px;border:0;border-radius:14px;
+    background:#059669;color:#fff;font-size:19px;font-weight:800;
+    cursor:pointer;box-shadow:0 4px 12px rgba(5,150,105,.28);
+  }
+  .submit-btn:disabled{opacity:.65;cursor:wait}
+  .done-box{text-align:center;padding:28px 18px}
+  .done-badge{
+    display:inline-block;padding:6px 14px;border-radius:999px;
+    background:#D1FAE5;color:#065F46;font-size:14px;font-weight:800;margin-bottom:12px;
+  }
+  .done-box h2{margin:0 0 8px;font-size:23px;color:var(--navy)}
+  .done-box p{margin:0 0 20px;font-size:16px;color:var(--mute)}
+  .btn-row{display:flex;flex-direction:column;gap:10px}
+  .btn-primary{
+    display:block;padding:14px;border-radius:12px;background:var(--navy);color:#fff;
+    text-decoration:none;font-size:17px;font-weight:700;
+  }
+  .btn-sub{
+    display:block;padding:13px;border-radius:12px;background:#E2E8F0;color:var(--ink);
+    border:0;font-size:16px;font-weight:700;cursor:pointer;
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <h1>🐾 닥터펫 동물병원 · 수의사 무료 혜택 신청</h1>
+    <p>가입비·이용료 평생 0원 · 10초 만에 신청 완료</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="poster">
+    <img src="./benefits-v3.png" alt="닥터펫 동물병원·수의사 무료 혜택 총정리">
+  </div>
+
+  <section class="card" id="formCard">
+    <h2 class="card-title">사전 참여 신청서</h2>
+    <p class="card-sub">아래 5가지 항목만 적으시면 완료되며, 여러 명 명단도 한 번에 붙여 넣으실 수 있습니다.</p>
+
+    <form id="joinForm" novalidate>
+      <div class="field">
+        <label for="fName">성함 <span class="req">*</span></label>
+        <input id="fName" type="text" placeholder="예: 홍길동" autocomplete="name" required>
+      </div>
+
+      <div class="field">
+        <label for="fPhone">전화번호 <span class="req">*</span></label>
+        <input id="fPhone" type="tel" placeholder="예: 010-1234-5678" autocomplete="tel" required>
+      </div>
+
+      <div class="field">
+        <label for="fOrg">동물병원명 <span class="req">*</span></label>
+        <span class="hint">소속이 없으시면 '없음' 또는 '개인'으로 적어 주세요.</span>
+        <input id="fOrg" type="text" placeholder="예: 행복동물병원" required>
+      </div>
+
+      <div class="field">
+        <label for="fArea">지역 <span class="req">*</span></label>
+        <input id="fArea" type="text" placeholder="예: 서울시, 경기도 성남시 등" required>
+      </div>
+
+      <div class="field">
+        <label>직함 <span class="req">*</span></label>
+        <div class="roles" role="group" aria-label="직함 선택">
+          <button type="button" class="role-btn" data-role="원장" aria-pressed="true">원장</button>
+          <button type="button" class="role-btn" data-role="수의사" aria-pressed="false">수의사</button>
+          <button type="button" class="role-btn" data-role="동물병원 직원/기타" aria-pressed="false">직원/기타</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="fBulk">함께 등록하실 원장님 · 수의사 명단 <span style="font-weight:500;color:#64748B">(여러 명 한 번에 붙여넣기 · 선택)</span></label>
+        <span class="hint">아시는 원장님·수의사분들을 한 번에 여러 명 등록하실 때는 성함·병원명·연락처·지역을 한 줄씩 편하게 붙여 넣어 주세요.</span>
+        <textarea id="fBulk" placeholder="예)&#10;김철수 / 사랑동물병원 / 010-1111-2222 / 서울&#10;이영희 / 튼튼동물병원 / 010-3333-4444 / 경기"></textarea>
+      </div>
+
+      <div id="errBox" class="err" hidden></div>
+      <button type="submit" id="submitBtn" class="submit-btn">무료 혜택 사전 참여 제출하기</button>
+    </form>
+  </section>
+
+  <section class="card done-box" id="doneCard" hidden>
+    <div class="done-badge">✓ 접수 완료</div>
+    <h2>사전 참여 신청이 완료되었습니다!</h2>
+    <p>남겨 주신 내용은 닥터펫에 정상 접수되었습니다.<br>오픈 및 혜택 안내는 순차적으로 연락드리겠습니다.</p>
+    <div class="btn-row">
+      <a class="btn-primary" href="https://drpet.kr/" target="_blank" rel="noopener">닥터펫 홈페이지 구경하기 (drpet.kr)</a>
+      <button type="button" class="btn-sub" id="againBtn">추가 명단 더 입력하기</button>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  const BULK_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSemojd3wa2hNiYfZh-C0TMSh9FEgmS8A_KSVeN2IFwBXa2j6w/formResponse";
+  const BULK_ENTRY = {
+    name:  "entry.340110415",
+    phone: "entry.1714344853",
+    org:   "entry.607144005",
+    area:  "entry.1131193608",
+    role:  "entry.1406785812",
+    bulk:  "entry.1148964963"
+  };
+
+  const MAIN_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfcpjVC9JLVlcGbkJJ07O_6m5JmsXymM8pz03hn1fYKb2vMOQ/formResponse";
+  const MAIN_ENTRY = {
+    owner:  "entry.700407072",
+    org:    "entry.1943355691",
+    from:   "entry.275952956",
+    role:   "entry.1455994796",
+    phone:  "entry.1019958569",
+    people: "entry.269342772"
+  };
+
+  let selectedRole = "원장";
+  const roleBtns = document.querySelectorAll(".role-btn");
+  roleBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      selectedRole = btn.dataset.role;
+      roleBtns.forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+    });
+  });
+
+  function normPhone(v){
+    const d = (v || "").replace(/\D/g, "");
+    if (d.length === 11) return d.slice(0,3) + "-" + d.slice(3,7) + "-" + d.slice(7);
+    if (d.length === 10) return d.slice(0,3) + "-" + d.slice(3,6) + "-" + d.slice(6);
+    return (v || "").trim();
+  }
+
+  function postForm(url, params){
+    return fetch(url, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {"Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"},
+      body: params.toString()
+    });
+  }
+
+  const form = document.getElementById("joinForm");
+  const errBox = document.getElementById("errBox");
+  const submitBtn = document.getElementById("submitBtn");
+  const formCard = document.getElementById("formCard");
+  const doneCard = document.getElementById("doneCard");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    errBox.hidden = true;
+
+    const name = document.getElementById("fName").value.trim();
+    const phone = normPhone(document.getElementById("fPhone").value);
+    const org = document.getElementById("fOrg").value.trim();
+    const area = document.getElementById("fArea").value.trim();
+    const bulk = document.getElementById("fBulk").value.trim();
+
+    if (!name) return showErr("성함을 입력해 주세요.");
+    if (phone.replace(/\D/g, "").length < 9) return showErr("올바른 전화번호를 입력해 주세요.");
+    if (!org) return showErr("동물병원명을 입력해 주세요. (없으시면 '없음')");
+    if (!area) return showErr("지역을 입력해 주세요. (예: 서울시)");
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "제출 중...";
+
+    try {
+      const p1 = new URLSearchParams();
+      p1.set(BULK_ENTRY.name, name);
+      p1.set(BULK_ENTRY.phone, phone);
+      p1.set(BULK_ENTRY.org, org);
+      p1.set(BULK_ENTRY.area, area);
+      p1.set(BULK_ENTRY.role, selectedRole);
+      if (bulk) p1.set(BULK_ENTRY.bulk, bulk);
+
+      const p2 = new URLSearchParams();
+      p2.set(MAIN_ENTRY.owner, name);
+      p2.set(MAIN_ENTRY.org, `${org} (${area})`);
+      p2.set(MAIN_ENTRY.from, "닥터펫");
+      p2.set(MAIN_ENTRY.role, selectedRole);
+      p2.set(MAIN_ENTRY.phone, phone);
+      p2.set(MAIN_ENTRY.people, bulk ? bulk : "직접 소개 없이 참여");
+
+      await Promise.all([postForm(BULK_FORM, p1), postForm(MAIN_FORM, p2)]);
+
+      formCard.hidden = true;
+      doneCard.hidden = false;
+      window.scrollTo({top: 0, behavior: "smooth"});
+    } catch (err) {
+      showErr("전송 중 일시적인 오류가 발생했습니다. 잠시 후 다시 눌러 주세요.");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "무료 혜택 사전 참여 제출하기";
+    }
+  });
+
+  document.getElementById("againBtn").addEventListener("click", () => {
+    form.reset();
+    selectedRole = "원장";
+    roleBtns.forEach(b => b.setAttribute("aria-pressed", b.dataset.role === "원장" ? "true" : "false"));
+    doneCard.hidden = true;
+    formCard.hidden = false;
+    window.scrollTo({top: 0, behavior: "smooth"});
+  });
+
+  function showErr(msg){
+    errBox.textContent = msg;
+    errBox.hidden = false;
+  }
+})();
+</script>
+</body>
+</html>
