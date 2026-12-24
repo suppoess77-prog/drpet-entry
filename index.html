@@ -1254,9 +1254,16 @@ async function lookupCount(name){
   try{
     const c = data.counts[await sha256Hex(nm)];
     return c
-      ? {n: c.n || 0, people: c.people || 0, t1: c.t1 || 0, t2: c.t2 || 0, t3: c.t3 || 0}
-      : {n: 0, people: 0, t1: 0, t2: 0, t3: 0};
+      ? {n: c.n || 0, nu: (typeof c.nu === "number" ? c.nu : (c.n || 0)), people: c.people || 0, t1: c.t1 || 0, t2: c.t2 || 0, t3: c.t3 || 0}
+      : {n: 0, nu: 0, people: 0, t1: 0, t2: 0, t3: 0};
   }catch(e){ return null; }
+}
+/* 화면에 보여 줄 참여 인원: 최춘기 원장님 라인은 휴대전화 기준 중복을 뺀 고유 인원(nu)으로 표시 (2026-12-24 지시) */
+const DEDUPE_LINES = ["최춘기"];
+function shownCount(c, name){
+  if (!c) return 0;
+  if (DEDUPE_LINES.indexOf(normName(name)) >= 0 && typeof c.nu === "number") return c.nu;
+  return c.n || 0;
 }
 let countSeq = 0;
 async function updateMyCount(){
@@ -1268,14 +1275,15 @@ async function updateMyCount(){
   const c = await lookupCount(nm);
   if (seq !== countSeq) return;
   if (!c){ box.hidden = true; return; }
-  $("myCntN").textContent = c.n;
+  const dn = shownCount(c, myName());
+  $("myCntN").textContent = dn;
   $("myT1").textContent = c.t1 || 0;
   $("myT2").textContent = c.t2 || 0;
   $("myT3").textContent = c.t3 || 0;
-  $("myCntBenefit").textContent = c.n > 0
-    ? ("초대 혜택 " + c.n + "개가 쌓였어요")
+  $("myCntBenefit").textContent = dn > 0
+    ? ("초대 혜택 " + dn + "개가 쌓였어요")
     : "아직 쌓인 초대 혜택이 없어요";
-  $("myCntSub").textContent = c.n > 0
+  $("myCntSub").textContent = dn > 0
     ? ("소개 명단에 적힌 분 " + (c.people || 0) + "명")
     : "아직 내 링크로 참여한 분이 없어요. 아래 버튼으로 링크를 보내 보세요.";
   box.hidden = false;
@@ -1297,8 +1305,9 @@ async function updateFromCount(fromName){
   if (!fh || !fromName) return;
   const c = await lookupCount(fromName);
   const base = fromName.trim() === "닥터펫" ? 209 : 0;
-  /* 개인 초대자는 해당 원장의 실제 집계 인원(c.n)으로 표시 (닥터펫은 base + 전체 줄 수) */
-  const shown = base > 0 ? base + TOTAL_ROWS : (c ? (c.n || 0) : 0);
+  /* 개인 초대자는 해당 원장의 실제 집계 인원으로 표시 (닥터펫은 base + 전체 줄 수).
+     최춘기 원장님 라인은 휴대전화 기준 중복을 뺀 고유 인원(nu)으로 표시. */
+  const shown = base > 0 ? base + TOTAL_ROWS : shownCount(c, fromName);
   const totalShown = TOTAL_ROWS > 0 ? (209 + TOTAL_ROWS) : 0;
   if (!fh.dataset.base) return;
   if (shown > 0){

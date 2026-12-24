@@ -13,7 +13,7 @@
   {"updated": "2026-12-19T14:20:00+09:00",
    "total": 폼으로 참여한 서로 다른 제출자 수(전체 고유, 초대자 무관),
    "counts": {"<sha256(정규화한 초대자 성함)>": {
-       "n": 제출자 수(1·2·3차 합), "people": 명단 인원,
+       "n": 제출자 수(1·2·3차 합), "nu": 휴대전화 기준 중복 제거 고유 인원(1·2·3차 합), "people": 명단 인원,
        "t1": 1차 제출자 수, "t2": 2차, "t3": 3차,
        "p1": 1차 명단 인원, "p2": 2차, "p3": 3차}}}
 
@@ -22,6 +22,8 @@
     전화번호·면허번호·소개 명단 내용·소속·제출자 성함은 파일에 쓰지 않는다.
   - 초대자 = 응답의 "링크를 보내주신 분 성함" 값을 normalize_name 한 것.
     n      = 그 링크로 들어와 제출한 서로 다른 사람(소개자(파트너) 성함) 수
+    nu     = 그 라인(t1·t2·t3) 인원을 휴대전화 번호 기준으로 중복 제거한 고유 인원
+             (번호가 없는 사람은 성함으로 1명씩. 번호는 파일에 쓰지 않고 수만 낸다)
     people = 그 링크를 통해 제출된 소개 명단에 적힌 사람 수('직접 소개 없이 참여' 제외)
   - intro 새 폼(1sxT7l5x…)은 소개자(ref) 링크로 직접 들어온 본인(연락처 기준 고유 인원)을
     초대자의 1차 제출자(t1)로, 그 1차 분이 추천 명단에 적은 사람들을 초대자의 2차(t2·p2)로 센다.
@@ -209,6 +211,27 @@ def _digits(s):
     return re.sub(r"\D", "", s or "")
 
 
+PHONE_RE = re.compile(r"0?\d{2,3}[-.\s]?\d{3,4}[-.\s]?\d{4}")
+
+
+def primary_phone(s):
+    """휴대전화 칸 글에서 대표 번호 하나를 뽑는다(숫자만).
+
+    '010-1234-5678, 032-654-3210'처럼 여러 번호가 적혀 있으면 휴대폰(01[016789])을 먼저,
+    없으면 첫 번호를 쓴다. '1099998888'처럼 맨 앞 0이 빠진 10자리는 0을 붙인다.
+    """
+    found = []
+    for m in PHONE_RE.findall(s or ""):
+        d = re.sub(r"\D", "", m)
+        if len(d) == 10 and d.startswith("10"):
+            d = "0" + d
+        found.append(d)
+    for p in found:
+        if re.fullmatch(r"01[016789]\d{7,8}", p):
+            return p
+    return found[0] if found else ""
+
+
 def fetch_responses(form_id=FORM_ID):
     responses, page = [], ""
     while True:
@@ -372,6 +395,7 @@ def aggregate(responses, ids, intro_responses=None, intro_ids=None):
       · kept = 기존 폼 유효 응답 수 + (새 폼 고유 본인 수 + 새 폼 명단 줄 수).
     """
     edges = {}          # 초대자 -> set(초대받은 사람: 제출자 또는 intro 추천 명단 사람)
+    phones_by_node = {} # 제출자(정규화 성함) -> set(휴대전화 숫자)  ※ nu 계산용, 파일에 번호는 쓰지 않음
     lines_by = {}       # 기존 폼: 초대자 -> set((제출자, 명단 줄))
     all_submitters = set()  # 폼으로 참여한 서로 다른 제출자 (초대자 무관, 전체 고유 수)
     kept = 0
@@ -399,6 +423,9 @@ def aggregate(responses, ids, intro_responses=None, intro_ids=None):
         kept += 1
         rows_by[fn] = rows_by.get(fn, 0) + 1
         edges.setdefault(fn, set()).add(on)
+        ph = primary_phone(_answer(r, ids.get("phone", "")))
+        if len(ph) >= 10:
+            phones_by_node.setdefault(on, set()).add(ph)
 
         rows_by_owner[on] = rows_by_owner.get(on, 0) + 1
 
@@ -416,6 +443,8 @@ def aggregate(responses, ids, intro_responses=None, intro_ids=None):
                 continue
             owner = _answer(r, intro_ids["owner"]).strip()
             phone = _digits(_answer(r, intro_ids["phone"]))
+            if len(phone) == 10 and phone.startswith("10"):
+                phone = "0" + phone
             ref = _answer(r, intro_ids["ref"]).strip()
             ppl = _answer(r, intro_ids["people"]).strip()
             on = normalize_name(owner)
@@ -432,7 +461,7 @@ def aggregate(responses, ids, intro_responses=None, intro_ids=None):
                     continue
                 lines.append(line)
             items.append({
-                "fn": fn, "on": on, "person_key": person_key, "lines": lines,
+                "fn": fn, "on": on, "person_key": person_key, "phone": phone, "lines": lines,
                 "t": str(r.get("createTime") or r.get("lastSubmittedTime") or ""),
             })
         # 같은 사람(연락처)이 이름을 잘못 적어 다시 제출한 경우 가장 최근 제출의 성함을 대표 이름으로 쓴다.
@@ -447,6 +476,8 @@ def aggregate(responses, ids, intro_responses=None, intro_ids=None):
             pkey = it["person_key"]
             name = canon.get(pkey) or pkey
             intro_people.add(pkey)
+            if len(it.get("phone") or "") >= 10:
+                phones_by_node.setdefault(name, set()).add(it["phone"])
             if it["on"]:
                 all_submitters.add(name)
             # ref 링크로 직접 들어온 본인 → 초대자의 1차
@@ -464,7 +495,7 @@ def aggregate(responses, ids, intro_responses=None, intro_ids=None):
 
     counts = {}
     for nm in NAMED:
-        counts[name_hash(nm)] = {"rows": 0, "n": 0, "people": 0, "t1": 0, "t2": 0, "t3": 0, "p1": 0, "p2": 0, "p3": 0}
+        counts[name_hash(nm)] = {"rows": 0, "n": 0, "nu": 0, "people": 0, "t1": 0, "t2": 0, "t3": 0, "p1": 0, "p2": 0, "p3": 0}
     for root in sorted(set(edges) | set(lines_by) | set(lines_owner) | set(rows_by_owner)):
         t1 = set(edges.get(root, ())) - {root}
         t2 = set()
@@ -483,9 +514,24 @@ def aggregate(responses, ids, intro_responses=None, intro_ids=None):
         p2 = sum(len(lines_by.get(a, ())) for a in t1) + len(t2 & reco_nodes)
         p3 = sum(len(lines_by.get(a, ())) for a in t2) + len(t3 & reco_nodes)
         n1 = len(t1) + o_lines
+        # nu = 같은 라인(t1·t2·t3 + 이 초대자가 명단에 직접 적은 사람(o_lines)) 인원을
+        # 휴대전화 번호 기준으로 중복 제거한 고유 인원.
+        # 번호가 없는 사람은 성함으로 1명씩 센다. (번호 자체는 파일에 쓰지 않는다)
+        o_nodes = set()
+        for raw_line in lines_owner.get(root, ()):
+            o_nodes.add(line_person_name(raw_line) or ("line:" + raw_line))
+        line_phones, line_no_phone = set(), 0
+        for nd in (t1 | t2 | t3 | o_nodes):
+            ps = phones_by_node.get(nd)
+            if ps:
+                line_phones |= ps
+            else:
+                line_no_phone += 1
+        nu = len(line_phones) + line_no_phone
         counts[name_hash(root)] = {
             "rows": rows_by.get(root, 0) + rows_by_owner.get(root, 0),
             "n": n1 + len(t2) + len(t3),
+            "nu": nu,
             "people": p1 + p2 + p3,
             "t1": n1, "t2": len(t2), "t3": len(t3),
             "p1": p1, "p2": p2, "p3": p3,
