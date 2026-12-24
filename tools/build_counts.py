@@ -68,6 +68,9 @@ TITLE_RULES = (
 EXCLUDE_RESPONSE_IDS = {
     "ACYDBNgXLfKyDTraz42zIRaPrSUoJT1QM8-SWSnukA4UW9_LSTEfXVWnmJfY-xdTrO_RQeI",  # 2026-12-19 15:08 최춘기(테스트)
     "ACYDBNghJ3LuzUmuxH9__GajS8ztX0BFqiZsLRB1ivpGW92FCzDC1JHWrMppuhuqN5FULyg",  # 2026-12-22 14:09 오상혁 링크로 잘못 들어온 최춘기 제출(테스트/오제출)
+    # 2026-12-24 사용자 지시: 오상혁 라인 로얄계열 2명 제외 (각 사람 명단 줄 1건씩, 오상혁 제출)
+    "ACYDBNgY_0oZMkmh6nRaRXtQIP7Mu769_CY4p3_6AOhHlFybKSzuennXqvZnKDyKSdxeWt4",  # 2026-12-19 10:12:51Z 한광일 (중랑구 로얄동병)
+    "ACYDBNiPG_GDmYhOy9lggP_Xqf7C42glQrHAh2DMyONiI4p6X_QCf5mPr90G6GmjSFXR8Qg",  # 2026-12-19 10:15:19Z 한만길 (마포 로얄동물메디컬센타W)
 }
 
 SELF_ONLY = "직접소개없이참여"  # 폼에 들어가는 '소개 없이 본인만 참여' 표시 (공백 제거 후 비교)
