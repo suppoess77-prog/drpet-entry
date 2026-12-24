@@ -29,6 +29,8 @@
     초대자의 1차 제출자(t1)로, 그 1차 분이 추천 명단에 적은 사람들을 초대자의 2차(t2·p2)로 센다.
     추천 명단에 적힌 사람은 추천한 본인의 1차(t1·p1)로도 잡힌다(예: 김동후의 16명).
   - 테스트 응답 제외: 소개자 성함·소속·링크를 보내주신 분에 테스트/test/dummy/확인용이 들어간 응답
+  - 독립 라인(INDEPENDENT_LINES: 곡경문): 다른 초대자 링크로 들어온 곡경문 제출 1건이 있어도 곡경문을
+    그 초대자의 계보(t1)로 연결하지 않는다 → 곡경문 소개 제출들이 다른 라인의 2차(t2)로 합류하지 않는다.
   - 중복 제거: 같은 사람이 같은 명단 줄을 다시 보낸 경우 1명으로 센다.
 """
 import argparse
@@ -76,6 +78,12 @@ EXCLUDE_RESPONSE_IDS = {
 SELF_ONLY = "직접소개없이참여"  # 폼에 들어가는 '소개 없이 본인만 참여' 표시 (공백 제거 후 비교)
 # 지명 링크(?c=1~4)로 초대한 원장님들: 아직 한 명도 안 들어와도 본인 화면에 숫자가 뜨게 항상 넣는다.
 NAMED = ("최춘기", "오상혁", "곡경문", "강은미")
+# 독립 라인: 다른 초대자 링크로 들어온 제출이어도 그 사람을 상위 초대자의 계보(t1)로 연결하지
+# 않는다. → 그 라인의 소개 제출들이 다른 라인의 2차(t2)로 합류하지 않는다.
+# 2026-12-24 사용자 지시("곡경문 22곳이 최춘기로 합류하면 안 되는데. 곡경문 별개야."):
+#   최춘기 연락처 201명 배치에 곡경문 원장 1건(from=최춘기, owner=곡경문)이 들어가면서
+#   곡경문 소개병원 22곳이 최춘기 2차로 딸려 올라가던 것을 곡경문 별개 라인으로 원복.
+INDEPENDENT_LINES = {"곡경문"}
 TEST_WORDS = ("테스트", "test", "dummy", "확인용")
 
 # intro.html 새 폼 필드 (gog forms get 1sxT7l5x... 의 questionId)
@@ -398,6 +406,17 @@ def aggregate(responses, ids, intro_responses=None, intro_ids=None):
       · kept = 기존 폼 유효 응답 수 + (새 폼 고유 본인 수 + 새 폼 명단 줄 수).
     """
     edges = {}          # 초대자 -> set(초대받은 사람: 제출자 또는 intro 추천 명단 사람)
+
+    def add_edge(src, dst):
+        """초대자(src) → 초대받은 사람(dst) 계보 연결.
+
+        INDEPENDENT_LINES(곡경문)는 다른 라인의 하위(1·2·3차)로 합류시키지 않는다.
+        (제출 줄·제출자 이름 자체는 그대로 집계한다)
+        """
+        if dst in INDEPENDENT_LINES and src != dst:
+            return
+        edges.setdefault(src, set()).add(dst)
+
     phones_by_node = {} # 제출자(정규화 성함) -> set(휴대전화 숫자)  ※ nu 계산용, 파일에 번호는 쓰지 않음
     lines_by = {}       # 기존 폼: 초대자 -> set((제출자, 명단 줄))
     all_submitters = set()  # 폼으로 참여한 서로 다른 제출자 (초대자 무관, 전체 고유 수)
@@ -425,7 +444,7 @@ def aggregate(responses, ids, intro_responses=None, intro_ids=None):
             continue
         kept += 1
         rows_by[fn] = rows_by.get(fn, 0) + 1
-        edges.setdefault(fn, set()).add(on)
+        add_edge(fn, on)
         ph = primary_phone(_answer(r, ids.get("phone", "")))
         if len(ph) >= 10:
             phones_by_node.setdefault(on, set()).add(ph)
@@ -484,7 +503,7 @@ def aggregate(responses, ids, intro_responses=None, intro_ids=None):
             if it["on"]:
                 all_submitters.add(name)
             # ref 링크로 직접 들어온 본인 → 초대자의 1차
-            edges.setdefault(fn, set()).add(name)
+            add_edge(fn, name)
             rows_by[fn] = rows_by.get(fn, 0) + 1
             rows_by_owner[name] = rows_by_owner.get(name, 0) + 1
             # 그 본인이 추천 명단에 적은 사람 → 본인의 1차이자 초대자의 2차
@@ -492,7 +511,7 @@ def aggregate(responses, ids, intro_responses=None, intro_ids=None):
                 intro_lines += 1
                 child = line_person_name(line) or ("line:" + line)
                 reco_nodes.add(child)
-                edges.setdefault(name, set()).add(child)
+                add_edge(name, child)
         intro_kept = len(intro_people) + intro_lines
         kept += intro_kept
 

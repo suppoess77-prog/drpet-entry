@@ -1258,11 +1258,14 @@ async function lookupCount(name){
       : {n: 0, nu: 0, people: 0, t1: 0, t2: 0, t3: 0};
   }catch(e){ return null; }
 }
-/* 화면에 보여 줄 참여 인원: 최춘기 원장님 라인은 휴대전화 기준 중복을 뺀 고유 인원(nu)으로 표시 (2026-12-24 지시) */
-const DEDUPE_LINES = ["최춘기"];
+/* 화면에 보여 줄 참여 인원: 닥터펫(공용)을 제외한 개인 추천인 라인은 모두
+   휴대전화 기준 중복을 뺀 고유 인원(nu)으로 표시 (2026-12-24 지시).
+   · 전체 공용 메인·전체 누적 숫자는 기존처럼 kept 기준(209 + kept) 그대로.
+   · 중복 포함 숫자(n)는 닥터펫 라인에서만 쓴다. */
+const NO_DEDUPE_LINES = ["닥터펫"];
 function shownCount(c, name){
   if (!c) return 0;
-  if (DEDUPE_LINES.indexOf(normName(name)) >= 0 && typeof c.nu === "number") return c.nu;
+  if (NO_DEDUPE_LINES.indexOf(normName(name)) < 0 && typeof c.nu === "number") return c.nu;
   return c.n || 0;
 }
 let countSeq = 0;
@@ -1306,7 +1309,7 @@ async function updateFromCount(fromName){
   const c = await lookupCount(fromName);
   const base = fromName.trim() === "닥터펫" ? 209 : 0;
   /* 개인 초대자는 해당 원장의 실제 집계 인원으로 표시 (닥터펫은 base + 전체 줄 수).
-     최춘기 원장님 라인은 휴대전화 기준 중복을 뺀 고유 인원(nu)으로 표시. */
+     개인 라인(최춘기·오상혁·곡경문·김동후 등)은 휴대전화 기준 중복을 뺀 고유 인원(nu)으로 표시. */
   const shown = base > 0 ? base + TOTAL_ROWS : shownCount(c, fromName);
   const totalShown = TOTAL_ROWS > 0 ? (209 + TOTAL_ROWS) : 0;
   if (!fh.dataset.base) return;
