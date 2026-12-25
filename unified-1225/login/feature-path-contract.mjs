@@ -7,7 +7,7 @@ import {POLICY_PATH,validatePolicyPayload} from '../admin/offerwall/policy-contr
 import {OVERVIEW_PATH} from '../admin/offerwall/overview-contract.mjs?v=tnk-overview-v1';
 const roots={homepage:'/functions/v1/clinic-owner-site/site',assistant:'/functions/v1/personal-assistant-core/assistant'};
 export function verifyFeatureRequest(feature,path,{method='GET',body,requestKey}={}){
- if(typeof path!=='string'||!path.startsWith('/')||path.startsWith('//'))throw Error('INVALID_PATH');const url=new URL(path,'https://clgpzcjmchuingefjqfy.supabase.co');if(url.origin!=='https://clgpzcjmchuingefjqfy.supabase.co'||url.hash)throw Error('INVALID_PATH');
+ if(typeof path!=='string'||!path.startsWith('/')||path.startsWith('//'))throw Error('INVALID_PATH');const url=new URL(path,'https://mabvxdcpmfdzrqlgkxqn.supabase.co');if(url.origin!=='https://mabvxdcpmfdzrqlgkxqn.supabase.co'||url.hash)throw Error('INVALID_PATH');
  if(feature==='demand'){
   if(path!=='/functions/v1/doctorpet-demand-board'||method!=='POST'||!['list','submit','interest','apply','admin_list','review'].includes(body?.op))throw Error('INVALID_DEMAND_PATH');
  }else if(feature==='homepage'){

@@ -1,5 +1,5 @@
 const deviceKey = 'doctorpet.offerwall.browser-member.v1';
-const authOrigin = 'https://clgpzcjmchuingefjqfy.supabase.co';
+const authOrigin = 'https://mabvxdcpmfdzrqlgkxqn.supabase.co';
 const credential = /^[0-9a-f]{64}$/u;
 
 export function createQuickStartClient({origin, publishableKey, storage, fetcher=fetch, random=crypto}) {

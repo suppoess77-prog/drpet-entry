@@ -5,8 +5,8 @@ const rev=x=>Number.isSafeInteger(x)&&x>=0&&x<2147483647;
 const bad=()=>{throw new TypeError('INVALID_STAFF_SITE_PATH');};
 function query(url,required,optional=[]){const names=[...url.searchParams.keys()];if(required.some(k=>url.searchParams.getAll(k).length!==1)||names.some(k=>!required.includes(k)&&!optional.includes(k)||url.searchParams.getAll(k).length!==1))bad();for(const key of names)if(key==='publication'?url.searchParams.get(key)!=='1':!uuid(url.searchParams.get(key)))bad();}
 export function verifyStaffHomepageRequest(path,{method='GET',body,requestKey}={}){
-  const u=new URL(path,'https://clgpzcjmchuingefjqfy.supabase.co');
-  if(u.origin!=='https://clgpzcjmchuingefjqfy.supabase.co'||u.hash||requestKey!==undefined||!['GET','POST'].includes(method))bad();
+  const u=new URL(path,'https://mabvxdcpmfdzrqlgkxqn.supabase.co');
+  if(u.origin!=='https://mabvxdcpmfdzrqlgkxqn.supabase.co'||u.hash||requestKey!==undefined||!['GET','POST'].includes(method))bad();
   if(method==='GET'){
     if(body!==undefined)bad();
     if(u.pathname===STAFF_SITE_ROOT+'/site/context'){

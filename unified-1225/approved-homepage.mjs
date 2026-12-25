@@ -10,7 +10,7 @@ export function homepageModel(value) {
   model.careAreas = [...value.careAreas]; return Object.freeze(model);
 }
 
-const MEDIA_ORIGIN = 'https://clgpzcjmchuingefjqfy.supabase.co';
+const MEDIA_ORIGIN = 'https://mabvxdcpmfdzrqlgkxqn.supabase.co';
 function photoUrl(value, mode) {
   if (typeof value !== 'string' || value.length > 4096 || /[\u0000-\u001f\u007f]/.test(value)) return null;
   try {

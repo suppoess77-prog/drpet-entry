@@ -28,7 +28,7 @@ export function createStaffFeatureAdapter({client,scope,actorAuthId,isCurrent=()
  }
  return Object.freeze({invalidate,get loggedIn(){return active();},async request(path,options={}){
   if(!active()){invalidate();throw failure('STAFF_SITE_SCOPE_INACTIVE',401);}
-  const method=options.method??'GET',url=new URL(path,'https://clgpzcjmchuingefjqfy.supabase.co');
+  const method=options.method??'GET',url=new URL(path,'https://mabvxdcpmfdzrqlgkxqn.supabase.co');
   let publicationRead=false;
   try{
    verifyStaffHomepageRequest(path,options);

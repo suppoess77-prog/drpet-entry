@@ -6,7 +6,7 @@ export const CUSTOMER_ORIGIN = 'https://drpet.kr';
 import {legacyOrigin as LEGACY_ONBOARDING_ORIGIN} from '../shared/customer-links.mjs';
 export const ONBOARDING_PATH = '/unified-1225/onboarding/';
 export const HOSPITAL_MANAGEMENT_ID = /^[0-9]{18}$/u;
-const AUTH_ORIGIN = 'https://clgpzcjmchuingefjqfy.supabase.co';
+const AUTH_ORIGIN = 'https://mabvxdcpmfdzrqlgkxqn.supabase.co';
 const RPC = '/rest/v1/rpc/doctorpet_onboarding06';
 const VERIFIER_KEY = 'doctorpet-onboarding06-email-verifier';
 const DIRECT_REGISTRATION_NOTICE_VERSION = 3;

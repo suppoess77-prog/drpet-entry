@@ -35,7 +35,7 @@ export function createMemberFeatureAdapter({client,bridge,roomId,feature,isCurre
   const room=await select(identity);check(identity,{signal:options.signal});
   if(feature==='homepage'){
    if(room.kind!=='hospital'||!room.isOwner)throw denied('병원 원장 권한이 필요합니다.','OPERATING_OWNER_REQUIRED');
-   const url=new URL(path,'https://clgpzcjmchuingefjqfy.supabase.co');
+   const url=new URL(path,'https://mabvxdcpmfdzrqlgkxqn.supabase.co');
    for(const [key,value]of[['hospitalId',room.hospitalId],['roomId',room.roomId]]){
     if(options.method==='POST'){if(options.body?.[key]!==value)throw denied('다른 병원 요청은 허용되지 않습니다.','MEMBER_FEATURE_SCOPE_MISMATCH');}
     else{if(url.searchParams.has(key)&&url.searchParams.get(key)!==value)throw denied('다른 병원 요청은 허용되지 않습니다.','MEMBER_FEATURE_SCOPE_MISMATCH');url.searchParams.set(key,value);}

@@ -12,8 +12,8 @@ function query(url,required,optional=[]){
   for(const name of names){const value=url.searchParams.get(name);if(name==='role'){if(!['guardian','owner'].includes(value))bad();}else if(name==='limit'){if(!/^(?:[1-9]|[1-4][0-9]|50)$/.test(value))bad();}else if(!uuid(value))bad();}
 }
 export function verifyClinicRequest(path,{method='GET',body,requestKey}={}){
-  const url=new URL(path,'https://clgpzcjmchuingefjqfy.supabase.co');
-  if(url.origin!=='https://clgpzcjmchuingefjqfy.supabase.co'||url.hash||!url.pathname.startsWith(CLINIC_ROOT+'/'))bad();
+  const url=new URL(path,'https://mabvxdcpmfdzrqlgkxqn.supabase.co');
+  if(url.origin!=='https://mabvxdcpmfdzrqlgkxqn.supabase.co'||url.hash||!url.pathname.startsWith(CLINIC_ROOT+'/'))bad();
   const action=url.pathname.slice(CLINIC_ROOT.length+1);
   const methods={context:'GET',admission:'POST',withdraw:'POST',preview:'POST',prepare:'POST',upload:'POST',submit:'POST',command:'POST',own:'GET',inbox:'GET',record:'GET',attachment:'GET'};
   if(methods[action]!==method)bad();

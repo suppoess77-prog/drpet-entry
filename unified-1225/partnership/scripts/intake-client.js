@@ -1,7 +1,7 @@
 /* Candidate only. No storage, telemetry or authentication changes. */
 (function(root){
 'use strict';
-const config=Object.freeze({intakeEnabled:true,endpoint:'https://clgpzcjmchuingefjqfy.supabase.co/functions/v1/public-enterprise-inquiry',policyId:'doctorpet-enterprise-inquiry-v1-20261117',noticeSha256:'8bf300750c176f83b1a9f55299b90e0b798d424b73b459d3dcd9e16242aefcae'});
+const config=Object.freeze({intakeEnabled:true,endpoint:'https://mabvxdcpmfdzrqlgkxqn.supabase.co/functions/v1/public-enterprise-inquiry',policyId:'doctorpet-enterprise-inquiry-v1-20261117',noticeSha256:'8bf300750c176f83b1a9f55299b90e0b798d424b73b459d3dcd9e16242aefcae'});
 function createClient({settings=config,fetcher=(...a)=>fetch(...a),uuid=()=>crypto.randomUUID()}={}){
  let lastBody=null,key=null,pending=false;
  return {clear(){lastBody=null;key=null;},async submit(values){
