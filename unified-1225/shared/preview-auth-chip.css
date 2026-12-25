@@ -1,0 +1,124 @@
+/* 닥터펫 5개 방 시안 미리보기 + 통일 메인(start) 상단 '로그인 상태 칩' (2026-12-26).
+   기존 시안 디자인(버튼·헤더·색 토큰)과 같은 톤으로만 맞춘다. 새 레이아웃 없음.
+   ※ 통일 메인(start)과 로그인 페이지는 drpet-2026-theme.css가 마지막에 로드되어
+     전역 `button` 규칙(패딩·최소높이·배경)을 덮으므로, 우리 칩 버튼에는 !important로 못 박는다. */
+html[data-dp-auth="in"] .dp-auth-login-link,
+html[data-dp-auth="in"] .dp-auth-signup-link { display: none !important; }
+
+.dp-authchip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  border: 1px solid rgba(15, 23, 42, .13);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .82);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 650;
+  line-height: 1.2;
+  color: #1B2638;
+  box-sizing: border-box;
+  vertical-align: middle;
+}
+.dp-authchip *, .dp-authchip *::before, .dp-authchip *::after { box-sizing: border-box; }
+.dp-authchip .dp-authchip-account {
+  -webkit-appearance: none; appearance: none;
+  display: inline-flex !important; align-items: center; gap: 6px;
+  width: auto !important; min-height: 40px !important; height: auto;
+  margin: 0; padding: 0 4px 0 12px !important;
+  border: 0 !important; border-radius: 999px !important; background: transparent !important;
+  box-shadow: none !important; transform: none !important;
+  font: inherit !important; color: inherit !important; letter-spacing: 0;
+  cursor: pointer;
+}
+.dp-authchip-dot {
+  width: 7px; height: 7px; flex: none; border-radius: 50%;
+  background: #0FA47A; box-shadow: 0 0 0 3px rgba(15, 164, 122, .14);
+}
+.dp-authchip .dp-authchip-email {
+  display: inline-block; max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-weight: 750; color: #1B2638;
+}
+.dp-authchip-caret { font-size: 10px; line-height: 1; color: #76829A; }
+.dp-authchip .dp-authchip-account:hover .dp-authchip-caret,
+.dp-authchip .dp-authchip-account[aria-expanded="true"] .dp-authchip-caret { color: #3558F5; }
+.dp-authchip-sep { margin: 0 1px; font-size: 10px; color: #A9B2C3; }
+.dp-authchip .dp-authchip-logout {
+  -webkit-appearance: none; appearance: none;
+  display: inline-flex !important; align-items: center;
+  width: auto !important; min-height: 40px !important; height: auto;
+  margin: 0; padding: 0 13px 0 5px !important;
+  border: 0 !important; border-radius: 0 999px 999px 0 !important; background: transparent !important;
+  box-shadow: none !important; transform: none !important;
+  font: inherit !important; font-size: 12.5px !important; font-weight: 750 !important; letter-spacing: 0;
+  color: #55617A !important; white-space: nowrap; cursor: pointer;
+}
+.dp-authchip .dp-authchip-logout:hover { color: #3558F5 !important; background: transparent !important; border-color: transparent !important; }
+.dp-authchip .dp-authchip-logout:disabled { opacity: .55; cursor: wait; }
+.dp-authchip .dp-authchip-account:focus-visible,
+.dp-authchip .dp-authchip-logout:focus-visible,
+.dp-authchip-room:focus-visible { outline: 2px solid #3558F5; outline-offset: 2px; }
+
+.dp-authchip-menu {
+  position: absolute; top: calc(100% + 10px); right: 0; z-index: 90;
+  width: 236px; padding: 10px;
+  border: 1px solid rgba(15, 23, 42, .08); border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, .04), 0 28px 64px -28px rgba(21, 41, 110, .32);
+  text-align: left;
+  font-size: 13.5px; font-weight: 650; line-height: 1.3; color: #1B2638;
+}
+.dp-authchip-menu[hidden] { display: none !important; }
+.dp-authchip-cap { margin: 4px 6px 8px; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: #76829A; }
+.dp-authchip-room {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 10px; border-radius: 10px;
+  color: #1B2638; text-decoration: none; font-size: 13.5px; font-weight: 750; line-height: 1.3;
+}
+.dp-authchip-room small { display: block; margin-top: 2px; font-size: 11px; font-weight: 600; color: #76829A; }
+.dp-authchip-room:hover { background: #EEF2FF; color: #2744D8; }
+.dp-authchip-room[aria-current="page"] { background: #EEF2FF; color: #2744D8; }
+.dp-authchip-room em {
+  flex: none; font-style: normal; font-size: 10.5px; font-weight: 800; color: #3558F5;
+  background: #fff; border: 1px solid #d6e0ff; border-radius: 999px; padding: 2px 7px;
+}
+
+.dp-authchip-mobile { display: none; }
+
+@media (max-width: 560px) {
+  .dp-authchip { min-height: 40px; font-size: 12.5px; }
+  .dp-authchip .dp-authchip-account { min-height: 38px !important; padding: 0 3px 0 10px !important; gap: 5px; }
+  .dp-authchip .dp-authchip-email { max-width: 74px; }
+  .dp-authchip .dp-authchip-logout { min-height: 38px !important; padding: 0 10px 0 4px !important; font-size: 12px !important; }
+  .dp-authchip-menu { width: min(236px, calc(100vw - 24px)); right: -4px; }
+}
+@media (max-width: 359px) {
+  .dp-authchip .dp-authchip-email { max-width: 56px; }
+}
+
+/* 모바일 메뉴(햄버거) 안 계정 줄 */
+.mobile-nav .dp-authchip-mobile,
+.dp-authchip-mobile {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin: 2px 0 10px; padding: 11px 14px;
+  border: 1px solid rgba(15, 23, 42, .08); border-radius: 14px; background: #F6F8FF;
+  font-family: inherit; font-size: 13px; font-weight: 750; color: #1B2638;
+}
+.dp-authchip-mobile .dp-authchip-who { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.dp-authchip-mobile .dp-authchip-email {
+  display: inline-block; max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.mobile-nav .dp-authchip-mobile .dp-authchip-logout,
+.dp-authchip-mobile .dp-authchip-logout {
+  -webkit-appearance: none; appearance: none;
+  display: inline-flex !important; align-items: center; justify-content: center;
+  width: auto !important; min-height: 34px !important; height: auto;
+  margin: 0; padding: 7px 12px !important;
+  border: 1px solid rgba(15, 23, 42, .13) !important; border-radius: 999px !important; background: #fff !important;
+  box-shadow: none !important; transform: none !important;
+  font: inherit !important; font-size: 12.5px !important; font-weight: 750 !important; letter-spacing: 0;
+  color: #3558F5 !important; text-align: center; white-space: nowrap; cursor: pointer;
+}
+.mobile-nav .dp-authchip-mobile .dp-authchip-logout:hover { border-color: rgba(53, 88, 245, .35) !important; background: #fff !important; color: #3558F5 !important; }

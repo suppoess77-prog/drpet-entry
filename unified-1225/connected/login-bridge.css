@@ -1,0 +1,60 @@
+/* /unified-1225/login/ DEV 로그인 브리지 (2026-12-26)
+   기존 로그인 페이지 디자인(파란 알약 버튼·계정 카드)을 그대로 쓰고,
+   '들어갈 방 선택'과 '계정 만들기'만 같은 톤으로 붙인다. */
+
+body.dp-bridge-in .entry-content > .tabs,
+body.dp-bridge-in .entry-content > .login-audience-block,
+body.dp-bridge-in #login-form,
+body.dp-bridge-in #password-help { display: none !important; }
+
+/* 들어갈 방 선택 — 기존 .login-audience 알약(strong)과 같은 색·모양 */
+.dp-entry .login-audience.dp-roompick { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px; }
+.dp-entry .login-audience.dp-roompick button {
+  -webkit-appearance: none; appearance: none;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 44px; margin: 0; padding: 8px 6px;
+  border: 1px solid #d6e4ff; border-radius: 20px; background: #f1f6ff; color: #1d4ed8;
+  font: inherit; font-size: 14px; font-weight: 750; line-height: 1.3;
+  cursor: pointer;
+}
+.dp-entry .login-audience.dp-roompick button:hover { border-color: #9db9f5; }
+.dp-entry .login-audience.dp-roompick button[aria-pressed="true"] {
+  background: #2563eb; border-color: #2563eb; color: #fff;
+  box-shadow: 0 4px 12px #2563eb2b;
+}
+.dp-entry .login-audience.dp-roompick button:focus-visible { outline: 3px solid #60a5fa; outline-offset: 3px; }
+.login-audience-note { margin: 8px 2px 0 !important; }
+
+/* 탭: 회원가입(계정 만들기) 활성 상태 */
+.dp-entry .tabs a#signup-link.is-active {
+  background: #2563eb !important; border-color: #2563eb !important; color: #fff !important;
+  box-shadow: 0 4px 12px #2563eb2b;
+}
+
+/* 계정 만들기 모드 */
+body.dp-mode-signup #password-help { display: none !important; }
+#dp-password-confirm[hidden] { display: none !important; }
+
+/* 이미 로그인 상태 — #account-result.account-card 디자인 클래스 그대로 */
+#account-result.dp-in #account-rooms { display: grid; gap: 10px; list-style: none; padding: 0; margin: 16px 0 0; }
+#account-result.dp-in .account-room {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px;
+  padding: 14px 12px 14px 14px; border: 1px solid #d6e4ff; border-radius: 14px; background: #fbfaff; margin: 0;
+}
+#account-result.dp-in .account-room-copy { display: grid; gap: 3px; min-width: 0; text-align: left; }
+#account-result.dp-in .account-room-kind { font-size: 13px; font-weight: 700; color: #2563eb; }
+#account-result.dp-in .account-room-name { font-size: 15px; font-weight: 750; color: #1e3a8a; line-height: 1.35; }
+#account-result.dp-in a.account-room-open {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 84px; min-height: 44px; padding: 8px 12px; box-sizing: border-box;
+  background: #2563eb; border: 1px solid #2563eb; border-radius: 10px; color: #fff;
+  font-size: 14px; font-weight: 750; text-decoration: none; white-space: nowrap;
+}
+#account-result.dp-in a.account-room-open:hover { background: #1d4ed8; border-color: #1d4ed8; }
+#account-result.dp-in #refresh-status { display: none !important; }
+#account-result.dp-in .account-actions { margin-top: 18px; }
+
+@media (max-width: 380px) {
+  #account-result.dp-in .account-room { gap: 8px; padding: 12px 9px; }
+  #account-result.dp-in a.account-room-open { min-width: 76px; padding-inline: 8px; }
+}
