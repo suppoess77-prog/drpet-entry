@@ -1,7 +1,7 @@
 import {enterpriseInteriorHref} from '../shared/enterprise-interior.mjs?v=20261202-enterprise-interiors';
 import {createOnboardingClient} from '../login/client.mjs?v=20261125-session-recovery1';
 import {OPERATING_ORIGIN,PUBLISHABLE_KEY} from '../config.mjs';
-import {PROFILE_UUID,profileDraft,readPrivateProfile,profileAddress,publicProfileUrl,renderCompany,renderEnterpriseExample} from './profile.mjs?v=20261202-enterprise-apply';
+import {PROFILE_UUID,profileDraft,readPrivateProfile,profileAddress,publicProfileUrl,renderCompany,renderEnterpriseExample} from './profile.mjs?v=20261226-enterprise-example1';
 
 import {mountMediaPicker} from '../enterprise-business/media-picker.mjs?v=20261124-workspace2';
 import {renderLinkQr} from '../shared/link-share.mjs?v=20261124-workspace2';
@@ -19,7 +19,7 @@ function state(title,description,{retry=false,signIn=false}={}){
  const card=el('section',undefined,'trial-entry');card.append(el('p','닥터펫 기업 홈페이지','trial-eyebrow'),el('h1',title),el('p',description));const actions=el('div',undefined,'trial-actions');
  if(signIn)actions.append(link('기존 계정으로 로그인',enterpriseSiteLoginLink(location.search),'trial-button primary'),link('홈페이지 예시 보기','/unified-1225/enterprise-site/example/'));
  if(retry)actions.append(button('다시 확인',()=>void start(),'trial-button primary'));actions.append(link('닥터펫 홈','/unified-1225/home/'));card.append(actions);host.replaceChildren(card);
- if(signIn){card.append(el('p','로그인 후 이 홈페이지 편집 화면으로 돌아옵니다. 기업 소개를 저장하고 직접 공개하면 공유할 주소가 만들어집니다.','trial-note'));const example=el('section',undefined,'enterprise-entry-example');example.append(el('h2','이런 기업 홈페이지를 만들 수 있어요'),el('p','아래는 화면 구성 예시입니다. 실제 기업 정보는 로그인한 뒤 작성합니다.','trial-note'));const preview=el('div');renderEnterpriseExample(preview);example.append(preview);host.append(example);}
+ if(signIn){card.append(el('p','로그인 후 이 홈페이지 편집 화면으로 돌아옵니다. 기업 소개를 저장하고 직접 공개하면 공유할 주소가 만들어집니다.','trial-note'));const example=el('section',undefined,'enterprise-entry-example');example.append(el('h2','이런 기업 홈페이지를 만들 수 있어요'),el('p','아래는 화면 구성 예시입니다. 실제 기업 정보는 로그인한 뒤 작성합니다.','trial-note'));const richRow=el('div',undefined,'trial-actions enterprise-example-linkrow');richRow.append(link('제품·후기·문의까지 담은 완성 예시 보기 →','/unified-1225/enterprise-site/example/','trial-button primary'));example.append(richRow);const preview=el('div');renderEnterpriseExample(preview);example.append(preview);host.append(example);}
 }
 function login(message='승인된 기업 계정으로 로그인하면 기업 소개 페이지를 무료로 만들고 관리할 수 있어요.'){clear();state('우리 기업 홈페이지 만들기',message,{signIn:true});}
 async function start(){

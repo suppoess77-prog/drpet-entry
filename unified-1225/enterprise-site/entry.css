@@ -6,3 +6,6 @@
 .enterprise-editor .editor-more .trial-actions{margin-top:8px}
 .enterprise-editor .editor-toolbar{display:block}
 .enterprise-editor .editor-toolbar .primary{width:100%;min-height:46px}
+
+.enterprise-example-linkrow{margin:10px 0 18px}
+.enterprise-editor .enterprise-example-linkrow .trial-button{width:auto}
