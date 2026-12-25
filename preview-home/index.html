@@ -37,10 +37,10 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%;overflow-x:clip}
 body{
   margin:0;color:var(--ink);line-height:1.6;font-family:var(--font);
-  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip;
   background:
     radial-gradient(1100px 620px at 88% -8%, rgba(53,88,245,.16), transparent 62%),
     radial-gradient(900px 520px at -6% 4%, rgba(15,164,122,.13), transparent 60%),
