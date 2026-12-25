@@ -641,6 +641,13 @@ ul{margin:0;padding:0}
   .alerts-layout{gap:12px}
   .alert-item{padding:14px 15px 13px;border-radius:18px}
 }
+@media (max-width:1100px){
+  .nav{display:none}
+  .menu-toggle{display:grid}
+  .header-actions{margin-left:auto}
+  .mobile-nav{display:block;padding:4px 24px 18px;border-top:1px solid var(--line)}
+  .header-inner{gap:12px}
+}
 
 </style>
 </head>
@@ -685,6 +692,7 @@ ul{margin:0;padding:0}
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#alerts">야간 문의 알림</a>
       <a href="#benefits">파트너 기업 혜택</a>
+      <a href="../preview-enterprise/">기업방</a>
       <a href="#homepage">내 홈페이지</a>
       <a href="#menu">병원방 메뉴</a>
     </nav>
@@ -697,6 +705,7 @@ ul{margin:0;padding:0}
   <nav class="mobile-nav" id="mobile-menu" hidden aria-label="모바일 메뉴">
     <a href="#alerts">야간 문의 알림 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     <a href="#benefits">파트너 기업 혜택 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a href="../preview-enterprise/">기업방 미리보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     <a href="#homepage">내 홈페이지 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     <a href="#insurance">펫보험 시뮬레이터 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     <a href="#menu">병원방 메뉴 14 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -723,6 +732,7 @@ ul{margin:0;padding:0}
     </nav>
     <div class="side-foot">
       <a class="btn btn-ghost btn-sm" href="../preview-home/">← 로그인 전 홈 미리보기</a>
+      <a class="btn btn-ghost btn-sm" href="../preview-enterprise/">기업방 미리보기</a>
       <p class="side-note">디자인 미리보기 화면입니다. 실제 drpet.kr에는 아직 반영되지 않았습니다.</p>
     </div>
   </aside>
@@ -937,6 +947,7 @@ ul{margin:0;padding:0}
         <a class="chip-link" href="https://drpet.kr/enterprise-hall/?view=campaigns" target="_blank" rel="noopener">기업 입점관 · 혜택 보기</a>
         <a class="chip-link" href="https://drpet.kr/support-center/?view=create" target="_blank" rel="noopener">제품·지원 요청하기</a>
         <a class="chip-link" href="https://drpet.kr/partnership/" target="_blank" rel="noopener">기업 제휴·광고 문의</a>
+        <a class="chip-link" href="../preview-enterprise/">기업방 미리보기 · 입점·광고 신청</a>
       </div>
     </section>
 
@@ -1140,6 +1151,7 @@ ul{margin:0;padding:0}
     </div>
     <nav class="f-nav" aria-label="닥터펫 정책 및 사업자 안내">
       <a href="../preview-home/">로그인 전 홈 미리보기</a>
+      <a href="../preview-enterprise/">기업방 미리보기</a>
       <a href="https://drpet.kr/privacy/"><strong>개인정보처리방침</strong></a>
       <a href="https://drpet.kr/terms/">이용약관</a>
       <a href="https://drpet.kr/business-info/">사업자 정보</a>
