@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F7FB">
+<meta name="robots" content="noindex, nofollow">
+<title>닥터펫 | 전국 동물병원 네트워크 — 무료 홈페이지·증상 상담·기업 혜택</title>
+<meta name="description" content="전국 동물병원 네트워크 닥터펫. 사전 참여 1,368명·고유 841곳 결집(2026.12.24 기준). 무료 동물병원 홈페이지, 24시 보호자 건강관리실(증상 상담), 기업 혜택, 전국 병원 찾기와 지원사업까지 한곳에서.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="닥터펫">
+<meta property="og:title" content="닥터펫 | 전국 동물병원 네트워크">
+<meta property="og:description" content="사전 참여 1,368명 · 고유 841곳 결집. 무료 동물병원 홈페이지부터 증상 상담, 기업 혜택까지 한곳에서.">
+<meta property="og:url" content="https://entry.drpet.kr/preview-home/">
+<meta property="og:image" content="https://entry.drpet.kr/preview-home/assets/hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="https://drpet.kr/favicon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&display=swap">
+<style>
+:root{
+  --ink:#0B1324; --ink-2:#1B2638; --muted:#55617A; --muted-2:#76829A;
+  --line:rgba(15,23,42,.08); --line-2:rgba(15,23,42,.13);
+  --blue:#3558F5; --blue-600:#2744D8; --blue-50:#EEF2FF;
+  --emerald:#0FA47A; --emerald-50:#E7F8F2;
+  --violet:#7448F5; --violet-50:#F1ECFF;
+  --grad:linear-gradient(112deg,#2E52F2 0%,#5A45F5 46%,#0FA47A 110%);
+  --grad-ink:linear-gradient(112deg,#2E52F2 0%,#6A46F2 55%,#0E9C86 110%);
+  --shadow-sm:0 1px 2px rgba(15,23,42,.04),0 10px 28px -14px rgba(21,41,110,.16);
+  --shadow-md:0 2px 6px rgba(15,23,42,.04),0 28px 64px -28px rgba(21,41,110,.32);
+  --shadow-lg:0 40px 90px -40px rgba(27,46,122,.55);
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  --font-num:"Manrope","Pretendard Variable",Pretendard,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--ink);line-height:1.6;font-family:var(--font);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;
+  background:
+    radial-gradient(1100px 620px at 88% -8%, rgba(53,88,245,.16), transparent 62%),
+    radial-gradient(900px 520px at -6% 4%, rgba(15,164,122,.13), transparent 60%),
+    radial-gradient(760px 480px at 42% 30%, rgba(116,72,245,.08), transparent 65%),
+    linear-gradient(180deg,#FCFCFA 0%,#F5F7FC 36%,#F3F5FA 100%);
+  background-color:#F5F7FC!important;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,h4,p,figure{margin:0}
+ul{margin:0;padding:0}
+.wrap{width:min(1200px,calc(100% - 48px));margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ico.fill{fill:currentColor;stroke:none}
+.skip{position:absolute;left:14px;top:-60px;z-index:100;padding:10px 16px;border-radius:12px;background:var(--ink);color:#fff;font-weight:750;font-size:14px;transition:top .2s}
+.skip:focus{top:14px}
+:focus-visible{outline:3px solid rgba(53,88,245,.55);outline-offset:3px}
+
+/* ── Header ─────────────────────────────────────────── */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(250,251,253,.74);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);border-bottom:1px solid var(--line)}
+.header-inner{height:76px;display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;flex:none}
+.brand-mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--grad);box-shadow:0 10px 24px -10px rgba(53,88,245,.65);color:#fff;flex:none}
+.brand-mark .ico{width:23px;height:23px}
+.brand-name{display:flex;flex-direction:column;line-height:1.1}
+.brand-name strong{font-size:21px;font-weight:850;letter-spacing:-.05em;color:var(--ink)}
+.brand-name small{font-size:10.5px;color:var(--muted);font-weight:600;letter-spacing:-.01em;margin-top:4px}
+.nav{display:flex;gap:2px;margin:0 auto;padding:5px;border-radius:999px;background:rgba(255,255,255,.66);border:1px solid var(--line)}
+.nav a{padding:9px 17px;border-radius:999px;font-size:14.5px;font-weight:700;color:#3A4558;letter-spacing:-.015em;transition:background .18s,color .18s,box-shadow .18s;white-space:nowrap}
+.nav a:hover{background:#fff;color:var(--blue);box-shadow:var(--shadow-sm)}
+.header-actions{display:flex;align-items:center;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:750;letter-spacing:-.02em;white-space:nowrap;border:1px solid transparent;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease,color .18s ease}
+.btn .ico{width:17px;height:17px}
+.btn-sm{padding:10px 16px;font-size:13.5px;border-radius:999px}
+.btn-xl{padding:15px 22px;font-size:15.5px;border-radius:16px}
+.btn-ghost{padding:10px 16px;font-size:13.5px;border-radius:999px;color:var(--ink-2);border-color:var(--line-2);background:rgba(255,255,255,.7)}
+.btn-ghost:hover{border-color:rgba(53,88,245,.35);color:var(--blue)}
+.btn-primary{color:#fff;background:var(--grad);box-shadow:0 12px 28px -12px rgba(53,88,245,.7)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 36px -14px rgba(53,88,245,.75)}
+.btn-light{padding:10px 16px;font-size:13.5px;border-radius:999px;background:rgba(255,255,255,.82);border:1px solid var(--line-2);color:var(--ink-2);box-shadow:var(--shadow-sm)}
+.btn-light:hover{border-color:rgba(53,88,245,.35);color:var(--blue);transform:translateY(-2px)}
+.btn-xl.btn-light{border-radius:16px;font-size:15.5px;padding:15px 22px}
+.menu-toggle{display:none;width:42px;height:42px;border-radius:14px;border:1px solid var(--line-2);background:rgba(255,255,255,.7);place-items:center}
+.mobile-nav{display:none}
+.mobile-nav a{display:flex;align-items:center;justify-content:space-between;padding:14px 4px;font-size:15.5px;font-weight:750;color:var(--ink-2);border-bottom:1px solid var(--line)}
+.mobile-nav a .ico{width:18px;height:18px;color:var(--muted-2)}
+.mobile-nav .m-actions{display:flex;gap:8px;padding-top:14px}
+.mobile-nav .m-actions .btn{flex:1;min-height:48px;border-radius:14px;font-size:14.5px}
+.mobile-nav .m-actions .btn-light{font-size:14.5px;border-radius:14px}
+
+/* ── Hero ───────────────────────────────────────────── */
+.hero-wrap{position:relative;z-index:0;padding:58px 0 10px}
+.hero-wrap::before{content:"";position:absolute;inset:-140px -90px auto;height:560px;z-index:-1;pointer-events:none;
+  background:radial-gradient(280px 280px at 80% 32%, rgba(53,88,245,.2), transparent 70%),radial-gradient(240px 240px at 12% 62%, rgba(15,164,122,.18), transparent 70%);filter:blur(24px)}
+.hero-wrap::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(rgba(15,23,42,.1) 1px, transparent 1.2px);background-size:24px 24px;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.55),transparent 74%);mask-image:linear-gradient(180deg,rgba(0,0,0,.55),transparent 74%)}
+.hero{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:48px;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;padding:7px 15px 7px 12px;border-radius:999px;background:rgba(255,255,255,.74);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--shadow-sm);font-size:13px;font-weight:700;color:var(--ink-2);letter-spacing:-.01em}
+.pulse{position:relative;display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 0 rgba(15,164,122,.45);animation:pulse 2.4s infinite;flex:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(15,164,122,.45)}70%{box-shadow:0 0 0 9px rgba(15,164,122,0)}100%{box-shadow:0 0 0 0 rgba(15,164,122,0)}}
+.hero h1{margin:22px 0 20px;font-size:clamp(40px,4.5vw,62px);font-weight:850;line-height:1.14;letter-spacing:-.052em;color:var(--ink);word-break:keep-all}
+.hero h1 .grad{background:var(--grad-ink);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-lead{font-size:clamp(16px,1.3vw,18.5px);line-height:1.8;color:var(--muted);max-width:600px;word-break:keep-all}
+.hero-lead strong{color:var(--ink);font-weight:800}
+.hero-lead .hl{padding:0 2px;background:linear-gradient(transparent 60%, rgba(15,164,122,.2) 0);color:var(--ink-2);font-weight:750}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.hero-guardian{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-size:14px;font-weight:600;color:var(--muted)}
+.hero-guardian b{color:var(--emerald);font-weight:750}
+.hero-guardian .ico{width:15px;height:15px}
+.hero-guardian:hover b{text-decoration:underline}
+
+.hero-bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.hb{border-radius:24px;background:rgba(255,255,255,.74);border:1px solid rgba(255,255,255,.9);box-shadow:var(--shadow-md);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);position:relative;overflow:hidden}
+.hb-main{grid-column:span 3;padding:24px 26px 22px}
+.hb-main::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 100% at 100% 0%, rgba(53,88,245,.13), transparent 55%),radial-gradient(80% 80% at 0% 100%, rgba(15,164,122,.12), transparent 60%)}
+.hb-main>*{position:relative}
+.hb-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hb-label{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em}
+.hb-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;background:var(--emerald-50);color:#087A5B;font-size:12px;font-weight:750}
+.hb-chip .ico{width:13px;height:13px;stroke-width:2.4}
+.hb-big{display:flex;align-items:baseline;gap:6px;margin:14px 0 4px;line-height:1}
+.hb-big .num{font-family:var(--font-num);font-size:clamp(48px,5vw,66px);font-weight:800;letter-spacing:-.05em;font-variant-numeric:tabular-nums;background:var(--grad-ink);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hb-big .unit{font-size:20px;font-weight:800;color:var(--ink-2)}
+.hb-sub{font-size:13.5px;color:var(--muted);line-height:1.6;word-break:keep-all}
+.hb-roles{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.hb-role{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.82);border:1px solid var(--line);font-size:12px;font-weight:650;color:var(--ink-2)}
+.hb-role i{width:7px;height:7px;border-radius:50%;flex:none}
+.hb-mini{padding:16px 17px 15px;display:flex;flex-direction:column;gap:7px;border-radius:22px}
+.hb-mini .m-label{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em;white-space:nowrap}
+.hb-mini .m-num{font-family:var(--font-num);font-weight:800;font-size:clamp(20px,2.1vw,27px);letter-spacing:-.04em;color:var(--ink);line-height:1.15;font-variant-numeric:tabular-nums;display:inline-flex;align-items:baseline;gap:2px}
+.hb-mini .m-num small{font-family:var(--font);font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0}
+.hb-photo{grid-column:span 3;height:168px;border-radius:24px}
+.hb-photo img{width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.hb-photo figcaption{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.hb-photo figcaption .dot{width:7px;height:7px;border-radius:50%;background:var(--emerald);flex:none}
+
+/* ── Sections ───────────────────────────────────────── */
+.section{margin-top:104px;position:relative}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:30px}
+.kicker{display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--blue);text-transform:uppercase}
+.kicker::before{content:"";width:18px;height:2px;border-radius:2px;background:var(--grad);flex:none}
+.sec-head h2{font-size:clamp(28px,3.4vw,44px);font-weight:850;letter-spacing:-.045em;line-height:1.22;color:var(--ink);word-break:keep-all}
+.sec-sub{margin-top:12px;font-size:16px;line-height:1.7;color:var(--muted);word-break:keep-all}
+.sec-note{font-size:12.5px;color:var(--muted-2);white-space:nowrap;padding-bottom:6px}
+
+/* ── Roles ──────────────────────────────────────────── */
+.roles-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.role{grid-column:span 4;display:flex;flex-direction:column;min-width:0;padding:28px 28px 26px;border-radius:28px;background:rgba(255,255,255,.84);border:1px solid var(--line);box-shadow:var(--shadow-sm);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.role:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:rgba(53,88,245,.2)}
+.role-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.role-icon{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;color:#fff;box-shadow:0 12px 24px -12px rgba(27,46,122,.55);flex:none}
+.role-icon .ico{width:25px;height:25px}
+.role[data-role="owner"] .role-icon{background:linear-gradient(135deg,#2E52F2,#5B7BFF)}
+.role[data-role="vet"] .role-icon{background:linear-gradient(135deg,#0B9E78,#34D399)}
+.role[data-role="biz"] .role-icon{background:linear-gradient(135deg,#6A46F2,#A38BFF)}
+.role-tag{font-size:11.5px;font-weight:750;letter-spacing:.01em;color:var(--muted);padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.72);white-space:nowrap}
+.role h3{font-size:23px;font-weight:820;letter-spacing:-.04em;line-height:1.3;color:var(--ink)}
+.role-desc{margin-top:8px;font-size:14px;color:var(--muted);line-height:1.65;word-break:keep-all}
+.role-desc b{color:var(--ink-2);font-weight:750}
+.role-list{list-style:none;display:grid;gap:9px;margin:18px 0 22px}
+.role-list li{display:flex;align-items:flex-start;gap:9px;font-size:14px;line-height:1.5;color:var(--ink-2);letter-spacing:-.015em}
+.role-list .ico{width:17px;height:17px;margin-top:2px;color:var(--emerald);stroke-width:2.2}
+.role-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:auto;padding:14px 16px;border-radius:14px;background:var(--ink);color:#fff;font-size:14px;font-weight:750;letter-spacing:-.02em;transition:background .2s,transform .2s,filter .2s}
+.role-cta:hover{background:var(--blue);transform:translateY(-1px)}
+.role-cta .ico{width:18px;height:18px}
+.role-sub{display:inline-flex;align-items:center;gap:5px;margin-top:12px;font-size:13px;font-weight:700;color:var(--blue)}
+.role-sub .ico{width:14px;height:14px}
+.role-sub:hover{text-decoration:underline}
+
+.role-guardian{grid-column:span 12;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:24px;padding:30px;border-radius:32px;border:1px solid var(--line);box-shadow:var(--shadow-sm);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);position:relative;overflow:hidden;
+  background:radial-gradient(90% 130% at 100% 0%, rgba(15,164,122,.13), transparent 55%),radial-gradient(80% 120% at 0% 100%, rgba(53,88,245,.11), transparent 60%),rgba(255,255,255,.86)}
+.guardian-intro{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.guardian-intro .role-icon{background:linear-gradient(135deg,#0FA47A,#2E52F2);margin-bottom:18px}
+.guardian-intro h3{font-size:26px;font-weight:850;letter-spacing:-.045em;line-height:1.25}
+.guardian-intro .role-desc{margin-top:10px;font-size:14.5px}
+.guardian-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;align-items:center}
+.guardian-links .role-cta{width:auto;margin-top:0;padding:13px 18px;background:linear-gradient(112deg,#2E52F2,#0FA47A)}
+.guardian-links .role-cta:hover{background:linear-gradient(112deg,#2E52F2,#0FA47A);filter:brightness(1.07)}
+.guardian-links .btn-light{padding:13px 18px;font-size:14px;border-radius:14px}
+.g-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;min-width:0}
+.g-panel{display:flex;flex-direction:column;min-width:0;padding:22px;border-radius:22px;background:rgba(255,255,255,.88);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.g-eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:.03em;color:var(--emerald);line-height:1.45}
+.g-panel.ins .g-eyebrow{color:var(--violet)}
+.g-eyebrow .ico{width:15px;height:15px}
+.g-panel h4{margin:12px 0 8px;font-size:20px;font-weight:820;letter-spacing:-.035em;color:var(--ink)}
+.g-panel p{font-size:13.5px;line-height:1.68;color:var(--muted);word-break:keep-all}
+.g-panel .g-note{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line-2);font-size:12px;line-height:1.6;color:var(--muted-2)}
+.g-panel .g-link{margin-top:auto;padding-top:14px;display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:750;color:var(--blue)}
+.g-panel .g-link .ico{width:14px;height:14px}
+.g-panel .g-link:hover{text-decoration:underline}
+.guardian-foot{grid-column:1/-1;display:flex;align-items:flex-start;gap:7px;font-size:12px;line-height:1.7;color:var(--muted-2);word-break:keep-all}
+.guardian-foot .ico{width:15px;height:15px;margin-top:3px;color:var(--emerald)}
+
+/* ── Services ───────────────────────────────────────── */
+.service-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.tab{padding:10px 18px;border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,.72);font-size:14px;font-weight:700;color:#44506A;letter-spacing:-.01em;transition:background .18s,color .18s,border-color .18s,box-shadow .18s}
+.tab:hover{border-color:rgba(53,88,245,.35);color:var(--blue)}
+.tab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 10px 22px -12px rgba(11,19,36,.6)}
+.service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.svc{display:flex;flex-direction:column;min-width:0;border-radius:26px;background:rgba(255,255,255,.86);border:1px solid var(--line);box-shadow:var(--shadow-sm);overflow:hidden;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.svc:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:rgba(53,88,245,.2)}
+.svc-visual{height:152px;position:relative;overflow:hidden;display:grid;place-items:center;padding:18px;background:linear-gradient(135deg,#EDF1FF 0%,#F4EFFF 55%,#E9F8F2 100%)}
+.svc-visual.has-img{padding:0;background:#E8E3F7}
+.svc-visual.has-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.svc-visual.has-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(11,19,36,.28))}
+.svc-body{padding:20px 24px 22px;display:flex;flex-direction:column;flex:1}
+.svc-tag{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--blue)}
+.svc h3{margin:8px 0 8px;font-size:20px;font-weight:820;letter-spacing:-.035em;line-height:1.35;color:var(--ink)}
+.svc p{font-size:13.5px;line-height:1.68;color:var(--muted);word-break:keep-all}
+.svc-foot{margin-top:auto;padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.svc-link{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:750;color:var(--blue)}
+.svc-link .ico{width:15px;height:15px;transition:transform .18s}
+.svc-link:hover{text-decoration:underline}
+.svc-link:hover .ico{transform:translateX(2px)}
+.svc-extra{font-size:12px;font-weight:700;color:var(--muted-2);border-bottom:1px solid rgba(118,130,154,.4)}
+.svc-extra:hover{color:var(--blue);border-color:var(--blue)}
+.mock{position:relative;z-index:1;width:100%;max-width:230px}
+.mock .ico{width:14px;height:14px}
+.mock-browser{background:#fff;border-radius:12px;box-shadow:0 18px 36px -18px rgba(27,46,122,.4);padding:8px 10px 10px;border:1px solid var(--line)}
+.mock-dots{display:flex;gap:4px;margin-bottom:7px}
+.mock-dots i{width:6px;height:6px;border-radius:50%;background:#D7DCEA}
+.mock-hero{height:38px;border-radius:8px;background:linear-gradient(120deg,#3558F5,#7448F5);margin-bottom:6px;position:relative;overflow:hidden}
+.mock-hero::after{content:"";position:absolute;right:10px;top:8px;width:42px;height:22px;border-radius:6px;background:rgba(255,255,255,.35)}
+.mock-lines{display:grid;gap:4px}
+.mock-lines i{height:6px;border-radius:3px;background:#E6EAF4}
+.mock-lines i:nth-child(1){width:82%}
+.mock-lines i:nth-child(2){width:58%}
+.mock-lines i:nth-child(3){width:70%}
+.mock-chat{display:flex;flex-direction:column;gap:7px;width:100%;max-width:236px}
+.mock-bubble{padding:8px 12px;border-radius:14px;font-size:11.5px;font-weight:650;line-height:1.45;box-shadow:0 10px 26px -16px rgba(27,46,122,.4)}
+.mock-bubble.me{align-self:flex-end;background:linear-gradient(120deg,#0FA47A,#34D399);color:#fff;border-bottom-right-radius:4px}
+.mock-bubble.bot{align-self:flex-start;background:#fff;color:var(--ink-2);border:1px solid var(--line);border-bottom-left-radius:4px}
+.mock-bubble.bot b{font-weight:800;color:var(--emerald)}
+.mock-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:230px}
+.mock-chip{padding:7px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:11.5px;font-weight:700;color:var(--ink-2);box-shadow:var(--shadow-sm)}
+.mock-chip.hi{background:linear-gradient(112deg,#3558F5,#7448F5);color:#fff;border-color:transparent}
+.mock-search{display:flex;align-items:center;gap:8px;margin-bottom:10px;padding:9px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm);font-size:11.5px;color:var(--muted);white-space:nowrap}
+.mock-search .ico{color:var(--blue)}
+.mock-pins{display:flex;gap:6px;justify-content:center}
+.mock-pin{display:inline-flex;align-items:center;gap:4px;padding:7px 10px;border-radius:12px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm);font-size:11px;font-weight:700;color:var(--ink-2)}
+.mock-pin .ico{color:var(--blue)}
+.mock-stats{display:flex;gap:8px;width:100%;max-width:230px}
+.mock-stat{flex:1;padding:10px 8px 9px;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm);text-align:center}
+.mock-stat span{display:block;font-size:10px;font-weight:650;color:var(--muted)}
+.mock-stat b{display:block;margin-top:2px;font-family:var(--font-num);font-size:16px;font-weight:800;color:var(--blue);letter-spacing:-.02em}
+
+.more-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px}
+.ml-title{margin-right:4px;font-size:12.5px;font-weight:750;color:var(--muted)}
+.chip-link{display:inline-flex;align-items:center;gap:5px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.74);border:1px solid var(--line);font-size:13px;font-weight:650;color:var(--ink-2);letter-spacing:-.01em;transition:border-color .18s,color .18s,box-shadow .18s}
+.chip-link:hover{border-color:rgba(53,88,245,.35);color:var(--blue);box-shadow:var(--shadow-sm)}
+
+/* ── Community band ─────────────────────────────────── */
+.community-band{display:grid;grid-template-columns:.9fr 1.1fr;overflow:hidden;border-radius:30px;background:rgba(255,255,255,.84);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.community-band>img{width:100%;height:100%;min-height:270px;object-fit:cover;object-position:center}
+.community-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:42px 46px}
+.soft-tag{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,.72);font-size:11.5px;font-weight:750;color:var(--muted);letter-spacing:.01em}
+.soft-tag .ico{width:14px;height:14px;color:var(--emerald)}
+.community-copy h2{margin:14px 0 12px;font-size:clamp(25px,2.8vw,34px);font-weight:850;letter-spacing:-.045em;line-height:1.28;word-break:keep-all}
+.community-copy p{font-size:14.5px;line-height:1.75;color:var(--muted);word-break:keep-all;max-width:520px}
+.community-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.community-actions .btn-xl{padding:13px 18px;font-size:14px;border-radius:14px}
+
+/* ── Enterprise ─────────────────────────────────────── */
+.enterprise{margin-top:104px;position:relative;overflow:hidden;padding:56px;border-radius:36px;color:#fff;box-shadow:var(--shadow-lg);
+  background:radial-gradient(70% 110% at 100% 0%, rgba(52,211,153,.42), transparent 58%),radial-gradient(60% 90% at 0% 100%, rgba(122,77,245,.65), transparent 60%),linear-gradient(118deg,#1B2E7A 0%,#2B49D6 55%,#5038DC 100%)}
+.enterprise::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.16) 1px, transparent 1.2px);background-size:22px 22px;-webkit-mask-image:radial-gradient(80% 80% at 82% 18%,#000,transparent 70%);mask-image:radial-gradient(80% 80% at 82% 18%,#000,transparent 70%)}
+.enterprise-inner{position:relative;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:44px;align-items:center}
+.ent-kicker{font-size:12px;font-weight:800;letter-spacing:.16em;color:#8FE3C4;text-transform:uppercase}
+.enterprise h2{margin:14px 0 16px;font-size:clamp(28px,3.3vw,42px);font-weight:850;letter-spacing:-.045em;line-height:1.22;word-break:keep-all}
+.ent-lead{max-width:540px;font-size:15.5px;line-height:1.78;color:rgba(255,255,255,.84);word-break:keep-all}
+.ent-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:26px 0 28px}
+.ent-step{padding:16px 15px;border-radius:18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.17);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.ent-step b{display:block;margin-bottom:7px;font-family:var(--font-num);font-size:12px;letter-spacing:.06em;color:#8FE3C4}
+.ent-step strong{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+.ent-step span{display:block;margin-top:5px;font-size:12px;line-height:1.55;color:rgba(255,255,255,.74);word-break:keep-all}
+.ent-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ent-actions .btn{padding:14px 20px;border-radius:14px;font-size:14.5px}
+.btn-white{background:#fff;color:var(--ink);font-weight:800}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 18px 34px -16px rgba(0,0,0,.5)}
+.btn-glass{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn-glass:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
+.ent-more{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;color:rgba(255,255,255,.86)}
+.ent-more .ico{width:14px;height:14px}
+.ent-more:hover{color:#fff;text-decoration:underline}
+.ent-side{min-width:0}
+.ent-figure{position:relative}
+.ent-figure>img{width:100%;min-height:340px;border-radius:26px;object-fit:cover;border:1px solid rgba(255,255,255,.22);box-shadow:0 30px 70px -30px rgba(0,0,0,.6)}
+.ent-float{position:absolute;left:16px;right:16px;bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.ent-float strong{display:block;font-size:15px;font-weight:800;letter-spacing:-.02em}
+.ent-float small{display:block;margin-top:2px;font-size:11.5px;color:rgba(255,255,255,.78)}
+.ent-float .ico{width:28px;height:28px;color:rgba(255,255,255,.9)}
+.ent-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.ent-tag{padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);font-size:12px;font-weight:700;color:rgba(255,255,255,.92)}
+
+/* ── Footer & bottom bar ────────────────────────────── */
+.site-footer{margin-top:104px;border-top:1px solid var(--line);background:rgba(255,255,255,.66);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.footer-inner{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;padding:38px 0 44px}
+.f-brand{max-width:600px}
+.f-brand .brand-name strong{font-size:19px}
+.f-company{margin-top:14px;font-size:14px;font-weight:750;color:var(--ink-2);letter-spacing:-.01em}
+.f-notes{margin-top:10px;font-size:12px;line-height:1.8;color:var(--muted-2);word-break:keep-all}
+.f-nav{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:flex-start;padding-top:4px}
+.f-nav a{font-size:13.5px;font-weight:650;color:#44506A}
+.f-nav a strong{font-weight:800;color:var(--ink)}
+.f-nav a:hover{color:var(--blue);text-decoration:underline}
+.bottom-bar{display:none}
+
+/* ── Reveal / motion ────────────────────────────────── */
+.has-reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.has-reveal.in{opacity:1;transform:none}
+
+@media (max-width:1020px){
+  .hero{grid-template-columns:1fr;gap:34px}
+  .hero-lead{max-width:660px}
+  .hero-bento{max-width:640px}
+  .role{grid-column:span 6}
+  .role[data-role="biz"]{grid-column:span 12}
+  .role-guardian{grid-template-columns:1fr;gap:20px}
+  .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .enterprise-inner{grid-template-columns:1fr;gap:32px}
+  .ent-figure>img{min-height:260px}
+  .community-band{grid-template-columns:1fr}
+  .community-band>img{min-height:220px;max-height:280px}
+}
+@media (max-width:960px){
+  .nav{display:none}
+  .menu-toggle{display:grid}
+  .header-actions{margin-left:auto}
+  .mobile-nav{display:block;padding:4px 24px 18px;border-top:1px solid var(--line)}
+  .header-inner{gap:12px}
+}
+@media (max-width:860px){
+  .bottom-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(251,252,254,.88);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);border-top:1px solid var(--line)}
+  .bottom-bar .btn{flex:1;min-height:48px;border-radius:14px;font-size:14.5px}
+  .bottom-bar .btn-light{font-size:14.5px;border-radius:14px}
+  .footer-inner{padding-bottom:112px}
+  html{scroll-padding-top:84px}
+}
+@media (max-width:700px){
+  .wrap{width:calc(100% - 32px)}
+  .header-inner{height:66px}
+  .brand-mark{width:38px;height:38px;border-radius:12px}
+  .brand-name strong{font-size:19px}
+  .brand-name small{display:none}
+  .hero-wrap{padding:34px 0 4px}
+  .hero h1{margin:18px 0 16px;font-size:clamp(34px,9.6vw,44px);line-height:1.17;letter-spacing:-.05em}
+  .hero-badge{font-size:11.5px;padding:6px 13px 6px 10px}
+  .hero-actions{gap:8px}
+  .hero-actions .btn-xl{flex:1 1 100%;padding:14px 16px;font-size:15px}
+  .hero-guardian{font-size:13px;margin-top:14px}
+  .hero-bento{gap:10px}
+  .hb-main{padding:20px 18px 18px;border-radius:22px}
+  .hb-big .num{font-size:50px}
+  .hb-big .unit{font-size:17px}
+  .hb-mini{padding:13px 12px 12px;border-radius:18px;gap:5px}
+  .hb-mini .m-label{font-size:10.5px;white-space:normal;line-height:1.3}
+  .hb-mini .m-num{font-size:20px}
+  .hb-mini .m-num small{font-size:10.5px}
+  .hb-photo{height:138px;border-radius:20px}
+  .hb-photo figcaption{font-size:11.5px;left:10px;bottom:10px;padding:7px 11px}
+  .hb-role{font-size:11px;padding:5px 9px}
+  .section{margin-top:66px}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:0;margin-bottom:22px}
+  .sec-note{display:none}
+  .sec-sub{font-size:14.5px;line-height:1.65}
+  .kicker{font-size:11px;margin-bottom:9px}
+  .role,.role[data-role="biz"]{grid-column:span 12;padding:22px 20px 20px;border-radius:24px}
+  .role h3{font-size:21px}
+  .role-guardian{padding:22px 18px 18px;border-radius:26px;gap:18px}
+  .guardian-intro h3{font-size:23px}
+  .g-panels{grid-template-columns:1fr}
+  .g-panel{padding:18px 16px;border-radius:18px}
+  .g-panel h4{font-size:19px}
+  .service-tabs{gap:6px;margin-bottom:16px}
+  .tab{padding:9px 14px;font-size:13px}
+  .service-grid{grid-template-columns:1fr;gap:14px}
+  .svc-visual{height:138px}
+  .svc-body{padding:18px 18px 20px}
+  .community-band{border-radius:24px}
+  .community-band>img{min-height:180px}
+  .community-copy{padding:26px 20px 28px}
+  .community-actions .btn-xl{flex:1 1 100%}
+  .enterprise{margin-top:66px;padding:30px 20px 28px;border-radius:28px}
+  .ent-steps{grid-template-columns:1fr;margin:22px 0 24px}
+  .ent-actions .btn{flex:1 1 100%}
+  .ent-figure>img{min-height:220px;border-radius:20px}
+  .ent-float{left:10px;right:10px;bottom:10px;padding:12px 13px;border-radius:14px}
+  .ent-float strong{font-size:13.5px}
+  .site-footer{margin-top:66px}
+  .footer-inner{padding:28px 0 112px}
+  .more-links .ml-title{flex:1 1 100%}
+}
+@media (max-width:560px){
+  .header-actions .btn-ghost{display:none}
+  .header-actions .btn-sm{padding:10px 14px;font-size:13px}
+}
+@media (max-width:360px){
+  .hero h1{font-size:31px}
+  .hb-big .num{font-size:42px}
+  .hb-mini .m-num{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .has-reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-paw" viewBox="0 0 24 24"><ellipse cx="6.1" cy="9.7" rx="1.9" ry="2.5"/><ellipse cx="10.2" cy="6.4" rx="1.9" ry="2.6"/><ellipse cx="14.6" cy="6.6" rx="1.9" ry="2.6"/><ellipse cx="18.3" cy="9.9" rx="1.9" ry="2.5"/><path d="M12.1 11.4c-3.1 0-5.9 2.4-5.9 5 0 1.7 1.3 2.8 3 2.8 1.2 0 1.9-.5 2.9-.5s1.8.5 3 .5c1.7 0 3-1.1 3-2.8 0-2.6-2.9-5-6-5z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.4L19 7.6"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V8.5L12 4l8 4.5V21"/><path d="M9 21v-5h6v5"/><path d="M9 10h.01M15 10h.01M9 13.5h.01M15 13.5h.01"/></symbol>
+  <symbol id="i-stetho" viewBox="0 0 24 24"><path d="M5 3v5a4 4 0 0 0 8 0V3"/><path d="M9 12v3a5 5 0 0 0 10 0v-2.2"/><circle cx="19" cy="10" r="2.2"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7"/><path d="M3 12.5h18"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-8 8H5.5L4 21.5V12a8 8 0 0 1 16 0z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.5-3 7.7-7 9.5-4-1.8-7-5-7-9.5V6l7-3z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6"/><path d="M17.5 14.5A6 6 0 0 1 21 20"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.5-5.6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</svg>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="닥터펫 홈 맨 위">
+      <span class="brand-mark"><svg class="ico fill" aria-hidden="true"><use href="#i-paw"/></svg></span>
+      <span class="brand-name"><strong>닥터펫</strong><small>동물병원 성장 플랫폼</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#benefits">병원 혜택</a>
+      <a href="#enterprise">기업 입점</a>
+      <a href="#guardian">보호자 건강관리실</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost" href="https://drpet.kr/login/">로그인</a>
+      <a class="btn btn-primary btn-sm" href="https://drpet.kr/signup-review/">무료 시작하기</a>
+      <button class="menu-toggle" type="button" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="메뉴 열기"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-menu" hidden aria-label="모바일 메뉴">
+    <a href="#benefits">병원 혜택 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a href="#enterprise">기업 입점 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a href="#guardian">보호자 건강관리실 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <div class="m-actions">
+      <a class="btn btn-light" href="https://drpet.kr/login/">로그인</a>
+      <a class="btn btn-primary" href="https://drpet.kr/signup-review/">무료 시작하기</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="hero-wrap">
+    <div class="wrap">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="hero-badge"><i class="pulse" aria-hidden="true"></i>전국 동물병원 네트워크 · 2026.12.24 기준</p>
+          <h1 id="hero-title">전국 동물병원이<br>한곳에서 만나는 <span class="grad">닥터펫</span></h1>
+          <p class="hero-lead"><strong>사전 참여 1,368명 · 고유 841곳</strong> 결집. 무료 홈페이지부터 보호자 <span class="hl">증상 상담</span>, 기업 혜택과 지원사업까지 — 동물병원 운영에 필요한 모든 연결을 한곳에서 만나보세요.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-xl" href="https://drpet.kr/signup-review/?role=HOSPITAL_OWNER&amp;fixed=1">원장님 무료로 시작하기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-light btn-xl" href="https://drpet.kr/signup-review/?role=VET&amp;fixed=1">수의사 시작하기</a>
+            <a class="btn btn-light btn-xl" href="https://drpet.kr/signup-review/?role=ENTERPRISE_USER&amp;fixed=1">기업 입점</a>
+          </div>
+          <a class="hero-guardian" href="#guardian">반려동물 보호자라면? <b>24시 건강관리실 증상 상담</b> <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+
+        <div class="hero-bento" aria-label="닥터펫 참여 현황">
+          <article class="hb hb-main">
+            <div class="hb-head">
+              <span class="hb-label"><i class="pulse" aria-hidden="true"></i>사전 참여 집계 · 2026.12.24 기준</span>
+              <span class="hb-chip"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>고유 841곳 결집</span>
+            </div>
+            <div class="hb-big"><span class="num" data-count="1368">1,368</span><span class="unit">명</span></div>
+            <p class="hb-sub">사전 참여 원장님·수의사가 이미 닥터펫과 함께하고 있습니다.</p>
+            <div class="hb-roles">
+              <span class="hb-role"><i style="background:#3558F5" aria-hidden="true"></i>동물병원 원장님</span>
+              <span class="hb-role"><i style="background:#0FA47A" aria-hidden="true"></i>수의사님</span>
+              <span class="hb-role"><i style="background:#7448F5" aria-hidden="true"></i>반려산업 기업</span>
+              <span class="hb-role"><i style="background:#F59E0B" aria-hidden="true"></i>반려동물 보호자</span>
+            </div>
+          </article>
+          <article class="hb hb-mini">
+            <span class="m-label">전국 동물병원 DB</span>
+            <span class="m-num"><span data-count="5497">5,497</span><small>곳</small></span>
+          </article>
+          <article class="hb hb-mini">
+            <span class="m-label">지역별 지원사업</span>
+            <span class="m-num"><span data-count="19070">19,070</span><small>건</small></span>
+          </article>
+          <article class="hb hb-mini">
+            <span class="m-label">수의정보·사이트</span>
+            <span class="m-num"><span data-count="2000">2,000</span><small>개</small></span>
+          </article>
+          <figure class="hb hb-photo">
+            <img src="assets/hero.webp" alt="수의사와 보호자가 반려견을 함께 돌보는 모습" width="1448" height="1086">
+            <figcaption><i class="dot" aria-hidden="true"></i>동물병원과 보호자의 더 좋은 연결</figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="section wrap" id="roles" aria-labelledby="roles-title">
+    <div class="sec-head reveal">
+      <div>
+        <p class="kicker">4면 연결 네트워크</p>
+        <h2 id="roles-title">네 개의 방이<br>하나로 이어집니다</h2>
+        <p class="sec-sub">동물병원 원장님, 수의사님, 반려산업 기업, 반려동물 보호자. 역할마다 다른 방, 하나의 닥터펫 네트워크.</p>
+      </div>
+      <span class="sec-note">역할에 맞는 시작 링크로 바로 이동합니다</span>
+    </div>
+
+    <div class="roles-grid">
+      <article class="role reveal" data-role="owner">
+        <div class="role-top">
+          <span class="role-icon"><svg class="ico" aria-hidden="true"><use href="#i-building"/></svg></span>
+          <span class="role-tag">원장님</span>
+        </div>
+        <h3>동물병원 원장님</h3>
+        <p class="role-desc">진료에 집중할 수 있도록, 운영에 필요한 온라인 공간과 혜택을 한곳에 모았습니다.</p>
+        <ul class="role-list">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>무료 동물병원 홈페이지</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>기업 혜택 원클릭 신청</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>24시 보호자 건강관리실 · 증상 상담</li>
+        </ul>
+        <a class="role-cta" href="https://drpet.kr/signup-review/?role=HOSPITAL_OWNER&amp;fixed=1">원장님 무료로 시작하기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+
+      <article class="role reveal" data-role="vet">
+        <div class="role-top">
+          <span class="role-icon"><svg class="ico" aria-hidden="true"><use href="#i-stetho"/></svg></span>
+          <span class="role-tag">수의사님</span>
+        </div>
+        <h3>수의사님</h3>
+        <p class="role-desc">학술행사와 수의정보, 동료 네트워크까지. 수의사 개인에게 필요한 공간입니다.</p>
+        <ul class="role-list">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>학술·공동행사 캘린더</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>수의정보·검색 한눈에</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>동료 네트워크 · 소모임·그룹 채팅</li>
+        </ul>
+        <a class="role-cta" href="https://drpet.kr/signup-review/?role=VET&amp;fixed=1">수의사 무료로 시작하기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+
+      <article class="role reveal" data-role="biz">
+        <div class="role-top">
+          <span class="role-icon"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></span>
+          <span class="role-tag">반려산업 기업</span>
+        </div>
+        <h3>반려산업 기업</h3>
+        <p class="role-desc">841곳+ 참여 병원 네트워크에 제품과 캠페인을 알리고, 수락한 연결과 거래처는 기업방에서 관리합니다.</p>
+        <ul class="role-list">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>841곳+ 병원 네트워크 노출</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>배너 · 공동 세미나 · 진료실 샘플링 입점</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>수락한 연결·거래처는 기업방에서 관리</li>
+        </ul>
+        <a class="role-cta" href="https://drpet.kr/signup-review/?role=ENTERPRISE_USER&amp;fixed=1">기업 입점 시작하기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="role-sub" href="https://drpet.kr/enterprise-hall/">기업 입점관 · 상품·캠페인 먼저 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+
+      <article class="role role-guardian reveal" id="guardian" aria-labelledby="guardian-title">
+        <div class="guardian-intro">
+          <span class="role-icon"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></span>
+          <span class="role-tag">반려동물 보호자</span>
+          <h3 id="guardian-title">24시 보호자 건강관리실</h3>
+          <p class="role-desc">다니는 동물병원의 전용 공간에서 <b>증상 상담</b>과 1:1 문의를 이어가고, 우리 아이의 매일을 건강수첩에 기록합니다.</p>
+          <div class="guardian-links">
+            <a class="role-cta" href="https://drpet.kr/guardian/">보호자 건강관리실 열기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-light" href="https://drpet.kr/guardian-guide/">이용 안내</a>
+          </div>
+        </div>
+
+        <div class="g-panels">
+          <section class="g-panel" aria-labelledby="g-chat-title">
+            <span class="g-eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>24시 보호자 건강관리실</span>
+            <h4 id="g-chat-title">증상 상담</h4>
+            <p>보호자가 적은 증상을 정리해 병원에 전달할 사전 정보를 안내합니다. 진단·처방·예약 확정은 원장님 몫입니다.</p>
+            <p class="g-note">응급·야간 진료 안내는 늘 기존 병원 전화번호로 연결합니다.</p>
+            <a class="g-link" href="https://drpet.kr/guardian-guide/">보호자 건강관리실 이용 안내 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </section>
+          <section class="g-panel ins" aria-labelledby="g-ins-title">
+            <span class="g-eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-receipt"/></svg>12/22 대한수의사회 표준영수증 시범사업</span>
+            <h4 id="g-ins-title">펫보험 청구 도우미</h4>
+            <p>표준영수증 5대 구분(진료·입원·백신·비진료·기타)을 기준으로, 영수증 사진 한 장을 보험 청구 준비로 정리합니다.</p>
+            <p class="g-note">정식 표준영수증 발급은 동물병원 EMR에서 이뤄지며, 일반 영수증을 표준영수증으로 바꿔 발급하지 않습니다.</p>
+            <a class="g-link" href="https://drpet.kr/guardian-guide/">건강관리실에서 이어서 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </section>
+        </div>
+
+        <p class="guardian-foot"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span>증상 상담은 진단을 대신하지 않으며, 급한 증상은 늘 기존 병원 전화번호로 먼저 연락해 주세요.</span></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section wrap" id="benefits" aria-labelledby="benefits-title">
+    <div class="sec-head reveal">
+      <div>
+        <p class="kicker">Core Services</p>
+        <h2 id="benefits-title">운영에 필요한 여섯 가지,<br>한곳에서</h2>
+        <p class="sec-sub">무료 홈페이지부터 증상 상담, 홍보, 기업 혜택, 병원 찾기, 지원사업까지. 지금 바로 쓸 수 있는 닥터펫의 핵심 서비스입니다.</p>
+      </div>
+      <span class="sec-note">탭을 눌러 분야별로 살펴보세요</span>
+    </div>
+
+    <div class="service-tabs" role="group" aria-label="서비스 분야 선택">
+      <button type="button" class="tab" data-filter="all" aria-pressed="true">전체</button>
+      <button type="button" class="tab" data-filter="clinic" aria-pressed="false">병원 운영</button>
+      <button type="button" class="tab" data-filter="growth" aria-pressed="false">홍보·협력</button>
+      <button type="button" class="tab" data-filter="info" aria-pressed="false">정보·지원</button>
+    </div>
+
+    <div class="service-grid" id="service-grid">
+      <article class="svc reveal" data-cat="clinic">
+        <div class="svc-visual" aria-hidden="true">
+          <div class="mock mock-browser">
+            <div class="mock-dots"><i></i><i></i><i></i></div>
+            <div class="mock-hero"></div>
+            <div class="mock-lines"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="svc-body">
+          <span class="svc-tag">병원 운영</span>
+          <h3>무료 동물병원 홈페이지</h3>
+          <p>우리 동물병원의 첫인상부터 진료 안내까지. 동물병원만의 온라인 공간을 무료로 엽니다.</p>
+          <div class="svc-foot">
+            <a class="svc-link" href="https://drpet.kr/clinic-websites/">홈페이지 안내 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="svc reveal" data-cat="clinic">
+        <div class="svc-visual" aria-hidden="true">
+          <div class="mock-chat">
+            <span class="mock-bubble me">강아지가 어제부터 움직임이 줄었어요</span>
+            <span class="mock-bubble bot"><b>증상 상담</b> · 사전 정보를 정리해 드려요</span>
+          </div>
+        </div>
+        <div class="svc-body">
+          <span class="svc-tag">병원 운영</span>
+          <h3>24시 보호자 건강관리실</h3>
+          <p>증상 상담으로 보호자와 이어지고, 문의는 병원에 차곡차곡 쌓입니다. 급한 증상은 기존 병원 전화로 안내합니다.</p>
+          <div class="svc-foot">
+            <a class="svc-link" href="https://drpet.kr/guardian-guide/">보호자 건강관리실 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="svc reveal" data-cat="growth">
+        <div class="svc-visual has-img">
+          <img src="assets/influencer.webp" alt="" loading="lazy" width="1280" height="720">
+        </div>
+        <div class="svc-body">
+          <span class="svc-tag">홍보·협력</span>
+          <h3>무료 홍보 지원</h3>
+          <p>펫 인플루언서와 함께 우리 동물병원을 알려요. 홍보 신청비는 무료, 진행 조건은 함께 정합니다.</p>
+          <div class="svc-foot">
+            <a class="svc-link" href="https://drpet.kr/influencers/">인플루언서 명단 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="svc reveal" data-cat="growth">
+        <div class="svc-visual" aria-hidden="true">
+          <div class="mock-chips">
+            <span class="mock-chip hi">제품 지원</span>
+            <span class="mock-chip">체험·할인</span>
+            <span class="mock-chip">협찬</span>
+            <span class="mock-chip">원클릭 신청</span>
+          </div>
+        </div>
+        <div class="svc-body">
+          <span class="svc-tag">홍보·협력</span>
+          <h3>기업 혜택·제품 지원</h3>
+          <p>동물병원이 받을 수 있는 제품 지원과 체험·할인·협찬 혜택을 살펴보고 원클릭으로 신청합니다.</p>
+          <div class="svc-foot">
+            <a class="svc-link" href="https://drpet.kr/enterprise-hall/?view=campaigns">기업 혜택 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="svc-extra" href="https://drpet.kr/support-center/">제품·지원 요청</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="svc reveal" data-cat="info">
+        <div class="svc-visual" aria-hidden="true">
+          <div class="mock">
+            <div class="mock-search"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>지역 · 병원명으로 검색</div>
+            <div class="mock-pins">
+              <span class="mock-pin"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>서울</span>
+              <span class="mock-pin"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>경기</span>
+              <span class="mock-pin"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>부산</span>
+            </div>
+          </div>
+        </div>
+        <div class="svc-body">
+          <span class="svc-tag">정보·지원</span>
+          <h3>전국 병원 찾기</h3>
+          <p>전국 5,497곳 동물병원 DB를 지역과 병원명으로 찾아보세요.</p>
+          <div class="svc-foot">
+            <a class="svc-link" href="https://drpet.kr/hospitals-public/">전국 병원 찾기 열기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="svc reveal" data-cat="info">
+        <div class="svc-visual" aria-hidden="true">
+          <div class="mock-stats">
+            <div class="mock-stat"><span>지원사업</span><b>19,070</b></div>
+            <div class="mock-stat"><span>수의정보</span><b>2,000</b></div>
+          </div>
+        </div>
+        <div class="svc-body">
+          <span class="svc-tag">정보·지원</span>
+          <h3>지원사업·수의정보</h3>
+          <p>지역별 지원사업 19,070건과 분야별 수의정보·사이트 2,000개를 한눈에 살펴보세요.</p>
+          <div class="svc-foot">
+            <a class="svc-link" href="https://drpet.kr/benefits/">지원사업 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="svc-extra" href="https://drpet.kr/vet-information/search/">수의정보 검색</a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="sr-only" id="svc-status" role="status" aria-live="polite"></p>
+
+    <div class="more-links reveal" aria-label="더 많은 닥터펫 메뉴">
+      <span class="ml-title">함께 쓰는 닥터펫</span>
+      <a class="chip-link" href="https://drpet.kr/vet-information/news/">수의계 뉴스·매체</a>
+      <a class="chip-link" href="https://drpet.kr/academic-calendar/">학술·공동행사 캘린더</a>
+      <a class="chip-link" href="https://drpet.kr/jobs/?public=1">구인구직</a>
+      <a class="chip-link" href="https://drpet.kr/marketplace/">동물병원 중고장터</a>
+      <a class="chip-link" href="https://drpet.kr/community/">소모임·그룹 채팅</a>
+      <a class="chip-link" href="https://drpet.kr/support-center/">무료지원센터</a>
+      <a class="chip-link" href="https://drpet.kr/petcuray-campaign/">펫큐어레이 캠페인</a>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="community-band section reveal" aria-labelledby="community-title">
+      <img src="assets/community.webp" alt="수의사들이 밝은 회의실에서 대화하는 모습" loading="lazy" width="1280" height="720">
+      <div class="community-copy">
+        <span class="soft-tag"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>동료와 함께하는 소통공간</span>
+        <h2 id="community-title">혼자 고민하던 일도,<br>함께라면 더 가벼워져요.</h2>
+        <p>같은 관심사를 가진 동료와 소식을 나누고, 동물병원 운영의 경험과 필요한 정보를 함께 모아요.</p>
+        <div class="community-actions">
+          <a class="btn btn-light btn-xl" href="https://drpet.kr/community/">소모임·그룹 채팅 알아보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-light btn-xl" href="https://drpet.kr/academic-calendar/">학술행사 캘린더</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <section class="enterprise reveal" id="enterprise" aria-labelledby="enterprise-title">
+      <div class="enterprise-inner">
+        <div class="ent-copy">
+          <p class="ent-kicker">Enterprise Partnership</p>
+          <h2 id="enterprise-title">우리 제품이 필요한 동물병원,<br>닥터펫에서 만나세요.</h2>
+          <p class="ent-lead">참여 병원 네트워크 841곳+, 사전 참여 1,368명. 기업 홈페이지와 제품을 소개하고, 동물병원의 수요에 맞춰 제안하세요. 수락한 연결과 거래처는 기업방에서 관리합니다.</p>
+          <div class="ent-steps">
+            <div class="ent-step"><b>01</b><strong>기업 입점 등록</strong><span>기업 홈페이지와 제품·혜택을 소개합니다.</span></div>
+            <div class="ent-step"><b>02</b><strong>병원 수요 매칭</strong><span>필요한 동물병원의 요청에 맞춰 제안합니다.</span></div>
+            <div class="ent-step"><b>03</b><strong>거래처 관리</strong><span>수락한 연결과 거래처는 기업방에서 관리합니다.</span></div>
+          </div>
+          <div class="ent-actions">
+            <a class="btn btn-white" href="https://drpet.kr/enterprise-hall/">기업 입점관 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-glass" href="https://drpet.kr/partnership/">기업 제휴·광고 문의</a>
+            <a class="ent-more" href="https://drpet.kr/enterprise-site/">기업 홈페이지 만들기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="ent-side">
+          <figure class="ent-figure">
+            <img src="assets/partnership-team.webp" alt="수의사들이 함께 이야기를 나누는 모습" loading="lazy" width="1280" height="720">
+            <div class="ent-float">
+              <div><strong>참여 병원 네트워크 841곳+</strong><small>사전 참여 1,368명 · 2026.12.24 기준</small></div>
+              <svg class="ico fill" aria-hidden="true"><use href="#i-paw"/></svg>
+            </div>
+          </figure>
+          <div class="ent-tags">
+            <span class="ent-tag">배너 노출</span>
+            <span class="ent-tag">공동 세미나</span>
+            <span class="ent-tag">진료실 샘플링</span>
+            <span class="ent-tag">기업방 거래처 관리</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="f-brand">
+      <a class="brand" href="#top" aria-label="닥터펫 홈 맨 위">
+        <span class="brand-mark"><svg class="ico fill" aria-hidden="true"><use href="#i-paw"/></svg></span>
+        <span class="brand-name"><strong>닥터펫</strong><small>동물병원 성장 플랫폼</small></span>
+      </a>
+      <p class="f-company">펫스니즈 주식회사 · 닥터펫</p>
+      <p class="f-notes">이 페이지는 닥터펫 로그인 전 홈 리뉴얼 미리보기이며, 실제 운영 홈페이지(drpet.kr)에는 아직 반영되지 않았습니다.<br>사전 참여 1,368명·고유 841곳은 2026.12.24 기준 집계입니다. 사진은 AI로 제작한 디자인 이미지이며, 특정 동물병원·인물의 실제 참여를 의미하지 않습니다.</p>
+    </div>
+    <nav class="f-nav" aria-label="닥터펫 정책 및 사업자 안내">
+      <a href="https://drpet.kr/privacy/"><strong>개인정보처리방침</strong></a>
+      <a href="https://drpet.kr/terms/">이용약관</a>
+      <a href="https://drpet.kr/business-info/">사업자 정보</a>
+    </nav>
+  </div>
+</footer>
+
+<nav class="bottom-bar" aria-label="빠른 시작 메뉴">
+  <a class="btn btn-light" href="https://drpet.kr/login/">로그인</a>
+  <a class="btn btn-primary" href="https://drpet.kr/signup-review/">무료 시작하기</a>
+</nav>
+
+<script>
+(function(){
+  var toggle=document.getElementById('menu-toggle');
+  var menu=document.getElementById('mobile-menu');
+  if(toggle&&menu){
+    var setMenu=function(open){
+      if(open){menu.removeAttribute('hidden');toggle.setAttribute('aria-expanded','true');toggle.setAttribute('aria-label','메뉴 닫기');toggle.innerHTML='<svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>';}
+      else{menu.setAttribute('hidden','');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','메뉴 열기');toggle.innerHTML='<svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg>';}
+    };
+    toggle.addEventListener('click',function(){setMenu(menu.hasAttribute('hidden'));});
+    menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false);});});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hasAttribute('hidden')){setMenu(false);toggle.focus();}});
+  }
+
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  var cards=[].slice.call(document.querySelectorAll('.svc'));
+  var statusEl=document.getElementById('svc-status');
+  var labels={all:'전체',clinic:'병원 운영',growth:'홍보·협력',info:'정보·지원'};
+  tabs.forEach(function(tab){
+    tab.addEventListener('click',function(){
+      var f=tab.getAttribute('data-filter');
+      tabs.forEach(function(t){t.setAttribute('aria-pressed',t===tab?'true':'false');});
+      var shown=0;
+      cards.forEach(function(c){var show=(f==='all'||c.getAttribute('data-cat')===f);c.hidden=!show;if(show)shown++;});
+      if(statusEl)statusEl.textContent=(labels[f]||'')+' '+shown+'개 서비스';
+    });
+  });
+
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+    },{threshold:.12,rootMargin:'0px 0px -40px'});
+    document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('has-reveal');io.observe(el);});
+  }
+
+  var counters=[].slice.call(document.querySelectorAll('[data-count]'));
+  if(!reduce&&'IntersectionObserver' in window&&counters.length){
+    var fmt=function(n){return Math.round(n).toLocaleString('ko-KR');};
+    var run=function(el){
+      var target=parseInt(el.getAttribute('data-count'),10);
+      if(!isFinite(target))return;
+      var start=null,dur=1100;
+      var step=function(ts){
+        if(start===null)start=ts;
+        var p=Math.min(1,(ts-start)/dur);
+        var eased=1-Math.pow(1-p,3);
+        el.textContent=fmt(target*eased);
+        if(p<1){requestAnimationFrame(step);}else{el.textContent=fmt(target);}
+      };
+      requestAnimationFrame(step);
+    };
+    var cio=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){run(e.target);cio.unobserve(e.target);}});
+    },{threshold:.5});
+    counters.forEach(function(el){cio.observe(el);});
+  }
+})();
+</script>
+</body>
+</html>
