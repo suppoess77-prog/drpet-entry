@@ -1,0 +1,17 @@
+const UUID=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+export const CARD_SLUG=/^[a-f0-9]{24}$/;
+export const CARD_FIELDS={displayName:['이름·명함 제목',160],title:['직책·전문 분야',160],organizationName:['병원·회사',160],phone:['전화번호',40],email:['이메일',254],websiteUrl:['홈페이지',2048],bio:['나를 소개하는 글',2000],region:['활동 지역',160],products:['주요 제품·서비스',1000]};
+export const KINDS={HOSPITAL:'동물병원',VET:'수의사',ENTERPRISE:'기업',STAFF:'직원·담당자'};
+export const CASE_KINDS={AFTER_SALES:'A/S 문의',ORDER:'주문·납품 문의',SAMPLE:'샘플 요청',DEMO:'제품 시연',PRODUCT:'제품 문의',QUOTE:'견적 요청',CAMPAIGN:'캠페인 문의'};
+export const CASE_STATES={OPEN:'접수',IN_PROGRESS:'처리 중',RESOLVED:'해결',CLOSED:'종료'};
+export function workspaceLink(view,values={}){const q=new URLSearchParams({view});for(const [key,value]of Object.entries(values))if(value)q.set(key,value);return '/unified-1225/network-workspace/?'+q;}
+export function workspaceLogin(entry={}){const q=new URLSearchParams({community:'1',view:'network-workspace',workspaceView:entry.view||'card'});for(const key of ['enterpriseId','roomId','assetId','contactId','caseId','cardSlug'])if(entry[key])q.set(key,entry[key]);return '/unified-1225/login/?'+q;}
+export function publicCardUrl(slug){if(!CARD_SLUG.test(slug||''))throw Error('명함 주소를 확인해 주세요.');return 'https://drpet.kr/member-card/?id='+slug;}
+const esc=s=>String(s??'').replace(/\\/g,'\\\\').replace(/\r\n|\r|\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,'');
+export function cardVcard(card){const f=card.fields||{},lines=['BEGIN:VCARD','VERSION:3.0','FN:'+esc(f.displayName||'닥터펫 회원')];for(const [key,tag]of [['title','TITLE'],['organizationName','ORG'],['phone','TEL'],['email','EMAIL'],['websiteUrl','URL'],['bio','NOTE']])if(f[key])lines.push(tag+':'+esc(f[key]));lines.push('END:VCARD');return lines.join('\r\n')+'\r\n';}
+export function selectedCardFields(fields,publicFields){return Object.fromEntries(Object.entries(fields||{}).filter(([key])=>publicFields.includes(key)));}
+export function importChunks(items,size=100){const result=[];for(let at=0;at<items.length;at+=size)result.push(items.slice(at,at+size).map(({row,...item})=>item));return result;}
+export function combineById(previous,rows){return [...new Map([...previous,...rows].map(row=>[row.id,row])).values()];}
+export function safePublicCard(value,slug){const card=value?.card;if(!card||!UUID.test(card.id||'')||!['PERSONAL','ENTERPRISE'].includes(card.owner)||!Object.hasOwn(KINDS,card.kind)||!CARD_SLUG.test(card.slug||'')||slug&&card.slug!==slug||!card.fields||typeof card.fields!=='object'||Array.isArray(card.fields))throw Error('현재 공개된 명함을 확인할 수 없습니다.');const fields={};for(const key of Object.keys(CARD_FIELDS))if(typeof card.fields[key]==='string')fields[key]=card.fields[key];for(const key of ['avatarAssetId','avatarUrl','recommendationUrl'])if(typeof card.fields[key]==='string')fields[key]=card.fields[key];return {...card,fields};}
+
+export function readPrivateCard(value,{cardId,owner,enterpriseId,personId}={}){if(!value||!UUID.test(value.id||'')||cardId&&value.id!==cardId||owner&&value.owner!==owner||enterpriseId&&value.enterpriseId!==enterpriseId||value.owner==='PERSONAL'&&personId&&value.personId!==personId||!CARD_SLUG.test(value.slug||'')||!Number.isSafeInteger(value.version)||value.version<1||typeof value.published!=='boolean'||!value.draft?.fields||!Array.isArray(value.draft.publicFields))throw Error('저장한 명함 정보가 일치하지 않습니다. 목록에서 다시 확인해 주세요.');return value;}

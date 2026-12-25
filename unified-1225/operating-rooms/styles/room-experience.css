@@ -1,0 +1,945 @@
+/* Shared role-room presentation. Server boundaries and feature interiors are unchanged. */
+#app .dr-refreshed-room{--dr-indigo:#2563eb;--dr-deep:#1d4ed8;--dr-soft:#eef4ff;--dr-canvas:#f5f7fc;--dr-ink:#0b1324;--dr-muted:#55617a;--dr-line:#d6e4ff;font-family:Pretendard,"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-size:16px;color:var(--dr-ink);background:var(--dr-canvas);line-height:1.65;min-width:0}
+#app .dr-refreshed-room .dp-main:has(.dr-room-home){padding:28px 30px 48px;margin:0 auto;max-width:1440px;width:100%;min-width:0;background:var(--dr-canvas)}
+#app .dr-refreshed-room .dr-room-home,#app .dr-refreshed-room .dr-room-home *{box-sizing:border-box}
+#app .dr-refreshed-room .dr-room-home :is(h1,h2,h3,p,figure){margin:0}
+#app .dr-refreshed-room .dr-room-home :is(button,a){font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;text-decoration:none;touch-action:manipulation}
+#app .dr-refreshed-room :is(.dr-room-home,.dr-side-nav,.dr-mobile-nav) :is(a,button,summary):focus-visible{outline:3px solid #6fa3f7;outline-offset:4px}
+#app .dr-refreshed-room .dp-icon{width:22px;height:22px;flex:0 0 22px}
+#app .dr-refreshed-room .dr-hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(220px,.8fr);background:var(--dr-soft);border:1px solid #d6e4ff;border-radius:24px;overflow:hidden;min-height:318px}
+#app .dr-refreshed-room .dr-hero-copy{padding:34px 30px 28px;position:relative;z-index:1}
+#app .dr-refreshed-room .dr-eyebrow{color:var(--dr-indigo);font-size:14px;font-weight:750;line-height:1.5;letter-spacing:-.02em}
+#app .dr-refreshed-room .dr-hero h1{color:var(--dr-deep);font-size:clamp(28px,2.6vw,38px);line-height:1.32;letter-spacing:-.055em;font-weight:800;margin:14px 0 16px;word-break:keep-all;overflow-wrap:break-word}
+#app .dr-refreshed-room .dr-hero-description{color:#1d4ed8;font-size:16px;line-height:1.85;word-break:keep-all}
+#app .dr-refreshed-room .dr-hero-description br{display:none}
+#app .dr-refreshed-room .dr-hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+#app .dr-refreshed-room .dr-button{display:inline-flex;justify-content:center;align-items:center;gap:9px;min-height:48px;padding:11px 17px;border-radius:12px;border:1px solid #d6e4ff;font-size:14px;font-weight:750;line-height:1.5;word-break:keep-all;transition:background .15s,border-color .15s}
+#app .dr-refreshed-room .dr-primary{color:#fff;background:var(--dr-indigo);border-color:var(--dr-indigo)}
+#app .dr-refreshed-room .dr-primary:hover{background:var(--dr-deep);border-color:var(--dr-deep)}
+#app .dr-refreshed-room .dr-secondary{color:var(--dr-deep);background:#fff}
+#app .dr-refreshed-room .dr-secondary:hover{background:#f1f6ff;border-color:#a8c5fb}
+#app .dr-refreshed-room .dr-hero-note{margin-top:14px;max-width:520px;color:#2563eb;font-size:12px;line-height:1.65}
+#app .dr-refreshed-room .dr-hero-image{position:relative;min-width:0;margin:0;overflow:hidden}
+#app .dr-refreshed-room .dr-hero-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:54% center;display:block}
+#app .dr-refreshed-room .dr-hero-image::before{content:"";position:absolute;inset:0 auto 0 0;width:60px;background:linear-gradient(90deg,var(--dr-soft),transparent);z-index:1}
+#app .dr-refreshed-room .dr-hero-image figcaption{position:absolute;left:18px;right:18px;bottom:20px;display:flex;gap:8px;align-items:center;justify-content:center;padding:11px 13px;border-radius:12px;background:#fffffff2;color:var(--dr-deep);font-size:13px;font-weight:650;line-height:1.5;z-index:2;box-shadow:0 5px 25px #1e3a8a0d}
+#app .dr-refreshed-room .dr-hero-image .dp-icon{width:19px;height:19px;flex-basis:19px}
+#app .dr-refreshed-room .dr-quick-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:18px;padding:6px;border:1px solid var(--dr-line);border-radius:15px;background:#fff}
+#app .dr-refreshed-room .dr-quick-link{display:flex;gap:9px;align-items:center;justify-content:center;min-height:50px;padding:9px 8px;font-size:14px;color:#1d4ed8;font-weight:650;border-radius:10px;min-width:0;text-align:center;line-height:1.5}
+#app .dr-refreshed-room .dr-quick-link:hover{background:var(--dr-soft)}
+#app .dr-refreshed-room .dr-quick-link .dp-icon{width:20px;height:20px;flex-basis:20px;color:var(--dr-indigo)}
+#app .dr-refreshed-room .dr-section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:34px 0 18px}
+#app .dr-refreshed-room .dr-section-heading h2{font-size:24px;line-height:1.45;letter-spacing:-.045em;font-weight:750;color:var(--dr-ink);margin-top:5px}
+#app .dr-refreshed-room .dr-all-link{flex:none;min-height:44px;display:flex;align-items:center;padding:7px 0;font-size:14px;font-weight:650;color:var(--dr-indigo);text-decoration:underline;text-decoration-color:#d6e4ff;text-underline-offset:5px}
+#app .dr-refreshed-room .dr-service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#app .dr-refreshed-room .dr-service-card{display:flex;flex-direction:column;padding:22px;border:1px solid var(--dr-line);border-radius:18px;background:#fff;min-width:0;box-shadow:0 4px 18px #1e3a8a03;transition:box-shadow .18s,border-color .18s}
+#app .dr-refreshed-room .dr-service-card:focus-within,#app .dr-refreshed-room .dr-service-card:hover{border-color:#a8c5fb;box-shadow:0 7px 24px #2563eb0b}
+#app .dr-refreshed-room .dr-card-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+#app .dr-refreshed-room .dr-service-icon{display:grid;place-items:center;width:43px;height:43px;border:1px solid #e8f0ff;border-radius:13px;background:#f1f6ff;color:var(--dr-indigo)}
+#app .dr-refreshed-room .dr-tag{font-size:12px;font-weight:700;line-height:1.4;border-radius:7px;padding:5px 8px;color:#2563eb;background:#e8f0ff}
+#app .dr-refreshed-room .dr-service-card h3{font-size:19px;font-weight:750;letter-spacing:-.04em;line-height:1.5;color:#1e3a8a;word-break:keep-all}
+#app .dr-refreshed-room .dr-service-card p{font-size:15px;color:var(--dr-muted);line-height:1.8;margin:9px 0 15px;word-break:keep-all;overflow-wrap:break-word}
+#app .dr-refreshed-room .dr-card-action{display:flex;align-items:center;gap:7px;align-self:flex-start;min-height:44px;margin-top:auto;padding:6px 0;border:0;background:transparent;color:var(--dr-indigo);font-size:14px;font-weight:700;line-height:1.5}
+#app .dr-refreshed-room .dr-card-action .dp-icon{display:none}
+#app .dr-refreshed-room .dr-card-action:hover{text-decoration:underline;text-underline-offset:5px}
+#app .dr-refreshed-room .dr-disabled{cursor:not-allowed;color:#6f7580;background:#e8f0ff;border-color:#d6e4ff;box-shadow:none}
+#app .dr-refreshed-room .dr-card-action.dr-disabled{background:transparent;color:#6f7580;text-decoration:none}
+#app .dr-refreshed-room .dr-connect-strip{display:flex;align-items:center;gap:20px;padding:24px;margin:26px 0 0;border:1px solid #d6e4ff;border-radius:18px;background:#e8f0ff}
+#app .dr-refreshed-room .dr-connect-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#fff;color:var(--dr-indigo);flex:none}
+#app .dr-refreshed-room .dr-connect-strip>div{flex:1;min-width:0}
+#app .dr-refreshed-room .dr-connect-strip h2{font-size:19px;font-weight:750;letter-spacing:-.035em;line-height:1.5;color:#1d4ed8}
+#app .dr-refreshed-room .dr-connect-strip p{font-size:15px;line-height:1.7;color:#2563eb;margin-top:5px;word-break:keep-all}
+#app .dr-refreshed-room .dr-connect-strip .dr-button{flex:none}
+#app .dr-refreshed-room .dr-catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:13px}
+#app .dr-refreshed-room .dr-category{border:1px solid var(--dr-line);border-radius:15px;background:#fff;overflow:hidden;scroll-margin-top:24px}
+#app .dr-refreshed-room .dr-category summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px;list-style:none;cursor:pointer;min-height:88px}
+#app .dr-refreshed-room .dr-category summary::-webkit-details-marker{display:none}
+#app .dr-refreshed-room .dr-category-label{min-width:0;display:grid;gap:3px}
+#app .dr-refreshed-room .dr-category-label strong{font-size:16px;font-weight:750;color:#1d4ed8;line-height:1.5;letter-spacing:-.03em}
+#app .dr-refreshed-room .dr-category-label>span{font-size:14px;line-height:1.7;color:#6b7384;word-break:keep-all}
+#app .dr-refreshed-room .dr-expand{display:grid;place-items:center;width:26px;height:26px;flex:none;color:var(--dr-indigo);font-size:23px;line-height:1;font-weight:400}
+#app .dr-refreshed-room .dr-category[open] .dr-expand{transform:rotate(45deg)}
+#app .dr-refreshed-room .dr-category[open] summary{background:#faf8ff;border-bottom:1px solid var(--dr-line)}
+#app .dr-refreshed-room .dr-category nav{padding:3px 18px 12px}
+#app .dr-refreshed-room .dr-catalog-row{padding:8px 0 13px;border-bottom:1px solid #e8f0ff}
+#app .dr-refreshed-room .dr-catalog-row:last-child{border-bottom:0}
+#app .dr-refreshed-room .dr-catalog-link{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;font-weight:700;color:#1d4ed8;line-height:1.5;padding:7px 0;border:0;background:none;text-align:left;word-break:keep-all}
+#app .dr-refreshed-room .dr-catalog-link:hover{color:var(--dr-indigo);text-decoration:underline;text-underline-offset:4px}
+#app .dr-refreshed-room .dr-catalog-link .dp-icon{width:19px;height:19px;flex-basis:19px;color:#3b82f6}
+#app .dr-refreshed-room .dr-catalog-row p{margin-left:29px;color:#6c7380;font-size:14px;line-height:1.7}
+#app .dr-refreshed-room .dr-all-services{scroll-margin-top:24px}
+#app .dr-refreshed-room .dr-room-footer{display:flex;justify-content:space-between;gap:16px;margin-top:34px;padding-top:22px;border-top:1px solid var(--dr-line);font-size:13px;color:#78808f;line-height:1.6}
+#app .dr-refreshed-room .dr-room-footer a{color:#2563eb;min-height:44px}
+/* Existing role switch and profile controls stay in place. */
+#app .dr-refreshed-room :is(.hzip-sidebar,.vr-sidebar,.dp-sidebar){background:#1d4ed8;border-right:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#3b82f6 transparent;padding:23px 14px;color:#fff}
+#app .dr-refreshed-room :is(.hzip-brand,.vr-brand,.dp-brand){color:#fff;padding-bottom:22px;text-decoration:none}
+#app .dr-refreshed-room :is(.hzip-brand-name,.vr-brand-name,.dp-brand>span){color:#fff;font-size:22px}
+#app .dr-refreshed-room :is(.hzip-brand-sub,.vr-brand-name small,.dp-brand small){color:#d6e4ff;font-size:12px}
+#app .dr-refreshed-room :is(.hzip-brand-mark,.vr-brand-mark){background:#fff;color:var(--dr-indigo);box-shadow:none}
+#app .dr-refreshed-room .dp-verified-identity{background:#ffffff0d;border:1px solid #ffffff20;color:#fff;padding:13px;margin:0 4px 17px;border-radius:12px}
+#app .dr-refreshed-room .dp-verified-identity :is(.dp-identity-name,.dp-identity-role){color:#fff}
+#app .dr-refreshed-room .dp-verified-identity .dp-identity-role{font-size:13px;color:#d6e4ff}
+#app .dr-refreshed-room .dr-side-nav{display:flex;flex-direction:column;gap:4px;min-width:0}
+#app .dr-refreshed-room .dr-side-link{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;min-height:45px;border:0;border-radius:10px;background:none;color:#e8f0ff;font-family:inherit;font-size:14px;text-align:left;line-height:1.65;cursor:pointer;text-decoration:none;font-weight:550;word-break:keep-all}
+#app .dr-refreshed-room .dr-side-link .dp-icon{width:19px;height:19px;flex-basis:19px;color:#a8c5fb}
+#app .dr-refreshed-room .dr-side-link:hover,#app .dr-refreshed-room .dr-side-link[aria-current=page]{background:#ffffff19;color:#fff}
+#app .dr-refreshed-room .dr-side-link[aria-current=page]{font-weight:750}
+#app .dr-refreshed-room .dr-side-link.dr-disabled{opacity:.65;cursor:not-allowed;background:none}
+#app .dr-refreshed-room .dr-nav-label{font-size:12px;color:#a8c5fb;font-weight:650;padding:19px 12px 5px;margin:0;letter-spacing:.01em}
+#app .dr-refreshed-room .dr-side-tools{border-top:1px solid #ffffff20;margin-top:17px;padding-top:13px}
+#app .dr-refreshed-room :is(.hzip-preview-ribbon,.vr-preview-ribbon){display:none}
+#app .dr-refreshed-room :is(.hzip-topbar,.vr-topbar,.dp-top){background:#fff;border-bottom:1px solid var(--dr-line);box-shadow:none;padding-inline:30px;min-height:82px}
+#app .dr-refreshed-room .ep-identity h1{font-size:22px}
+#app .dr-refreshed-room .ep-identity p{font-size:14px;color:#6a7283}
+#app .dr-refreshed-room .dr-mobile-nav{display:none}
+#app .dr-refreshed-room .dr-mobile-nav .dp-icon{width:21px;height:21px;flex:none}
+@media(min-width:901px){#app .dr-refreshed-room .hzip-layout,#app .dr-refreshed-room .vr-layout{grid-template-columns:238px minmax(0,1fr)}#app .dr-refreshed-room.enterprise-shell{--dp-sidebar:238px}}
+@media(max-width:1150px) and (min-width:901px){#app .dr-refreshed-room .dr-hero{grid-template-columns:minmax(0,1fr) 220px}#app .dr-refreshed-room .dr-hero-copy{padding:28px 24px}#app .dr-refreshed-room .dr-hero h1{font-size:29px}#app .dr-refreshed-room .dr-hero-actions{flex-direction:column;align-items:flex-start}#app .dr-refreshed-room .dr-service-card{padding:19px}#app .dr-refreshed-room .dr-service-card h3{font-size:18px}#app .dr-refreshed-room .dr-quick-link{flex-direction:column;gap:5px}}
+@media(max-width:900px){#app .dr-refreshed-room :is(.hzip-sidebar,.vr-sidebar,.dp-sidebar){display:none}#app .dr-refreshed-room :is(.hzip-layout,.vr-layout){display:block}#app .dr-refreshed-room.enterprise-shell .dp-workspace{margin-left:0;width:100%}#app .dr-refreshed-room .dp-main:has(.dr-room-home){padding:24px 24px 110px}#app .dr-refreshed-room .dr-mobile-nav{position:fixed;inset:auto 0 0;z-index:45;display:flex;align-items:stretch;min-height:70px;border-top:1px solid var(--dr-line);background:#fffffff5;backdrop-filter:blur(12px);padding:5px 6px max(8px,env(safe-area-inset-bottom));box-shadow:0 -4px 22px #1d4ed808}#app .dr-refreshed-room .dr-mobile-nav :is(a,button){display:flex;flex:1;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:52px;padding:5px 2px;font:inherit;font-size:13px;line-height:1.5;font-weight:650;border:0;background:none;text-decoration:none;color:#2563eb;cursor:pointer}#app .dr-refreshed-room .dr-mobile-nav .dp-icon{color:#2563eb}#app .dr-refreshed-room .dr-mobile-nav [data-dr-home]{color:#2563eb}#app .dr-refreshed-room .dr-service-grid{gap:13px}#app .dr-refreshed-room .dr-hero h1{font-size:32px}}
+@media(max-width:650px){#app .dr-refreshed-room .dp-main:has(.dr-room-home){padding:18px 16px 100px}#app .dr-refreshed-room .dr-hero{grid-template-columns:1fr;border-radius:20px}#app .dr-refreshed-room .dr-hero-copy{padding:25px 22px 22px}#app .dr-refreshed-room .dr-eyebrow{font-size:14px}#app .dr-refreshed-room .dr-hero h1{font-size:29px;line-height:1.4;margin:13px 0 14px;letter-spacing:-.05em}#app .dr-refreshed-room .dr-hero-description{font-size:16px;line-height:1.8}#app .dr-refreshed-room .dr-hero-actions{display:grid;grid-template-columns:1fr;gap:9px;margin-top:20px}#app .dr-refreshed-room .dr-button{font-size:14px;min-height:48px;padding:11px 12px}#app .dr-refreshed-room .dr-hero-note{font-size:12px;margin-top:12px}#app .dr-refreshed-room .dr-hero-image{height:166px}#app .dr-refreshed-room .dr-hero-image img{object-position:50% 41%}#app .dr-refreshed-room .dr-hero-image::before{inset:0 0 auto;width:auto;height:30px;background:linear-gradient(180deg,var(--dr-soft),transparent)}#app .dr-refreshed-room .dr-hero-image figcaption{left:14px;right:14px;bottom:13px;padding:9px 11px;font-size:12px}#app .dr-refreshed-room .dr-quick-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:13px;padding:6px}#app .dr-refreshed-room .dr-quick-link{min-height:49px;font-size:14px;justify-content:flex-start;padding-left:13px}#app .dr-refreshed-room .dr-section-heading{margin:28px 0 15px;gap:9px;align-items:flex-end}#app .dr-refreshed-room .dr-section-heading h2{font-size:22px}#app .dr-refreshed-room .dr-section-heading .dr-eyebrow{font-size:13px}#app .dr-refreshed-room .dr-all-link{font-size:13px;padding-bottom:2px;max-width:95px;text-align:right;justify-content:flex-end}#app .dr-refreshed-room .dr-service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}#app .dr-refreshed-room .dr-service-card{padding:17px 15px;border-radius:16px}#app .dr-refreshed-room .dr-card-top{margin-bottom:13px;gap:4px;flex-wrap:wrap}#app .dr-refreshed-room .dr-service-icon{width:39px;height:39px;border-radius:11px}#app .dr-refreshed-room .dr-tag{font-size:12px;padding:4px 5px}#app .dr-refreshed-room .dr-service-card h3{font-size:17px;line-height:1.55}#app .dr-refreshed-room .dr-service-card p{font-size:14px;line-height:1.75;margin:9px 0 10px;word-break:normal}#app .dr-refreshed-room .dr-card-action{font-size:14px}#app .dr-refreshed-room .dr-connect-strip{display:grid;grid-template-columns:40px 1fr;gap:13px;padding:19px 17px;border-radius:16px;margin-top:20px}#app .dr-refreshed-room .dr-connect-icon{width:40px;height:40px;border-radius:12px}#app .dr-refreshed-room .dr-connect-strip h2{font-size:17px;word-break:keep-all}#app .dr-refreshed-room .dr-connect-strip p{font-size:14px;line-height:1.8}#app .dr-refreshed-room .dr-connect-strip .dr-button{grid-column:1/-1;width:100%}#app .dr-refreshed-room .dr-catalog{grid-template-columns:1fr;gap:10px}#app .dr-refreshed-room .dr-category summary{padding:17px;min-height:84px}#app .dr-refreshed-room .dr-category-label strong{font-size:16px}#app .dr-refreshed-room .dr-category-label>span{font-size:14px}#app .dr-refreshed-room .dr-room-footer{display:block;font-size:12px;margin-top:27px;padding-top:18px}#app .dr-refreshed-room .dr-room-footer a{display:block;padding-top:8px;font-size:13px}#app .dr-refreshed-room :is(.hzip-topbar,.vr-topbar,.dp-top){padding-inline:16px}#app .dr-refreshed-room .ep-identity h1{font-size:18px}#app .dr-refreshed-room .ep-identity p{font-size:13px}#app .dr-refreshed-room .vr-identity small{font-size:12px}#app .dr-refreshed-room .vr-identity strong{font-size:14px}#app .dr-refreshed-room :is(.hzip-breadcrumb,.vr-breadcrumb){display:none}#app .dr-refreshed-room .dr-mobile-nav :is(a,button){font-size:13px}}
+@media(max-width:359px){#app .dr-refreshed-room .dp-main:has(.dr-room-home){padding-inline:12px}#app .dr-refreshed-room .dr-hero-copy{padding:23px 18px}#app .dr-refreshed-room .dr-hero h1{font-size:27px}#app .dr-refreshed-room .dr-service-grid{grid-template-columns:1fr}#app .dr-refreshed-room .dr-service-card{padding:20px}#app .dr-refreshed-room .dr-service-card p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){#app .dr-refreshed-room :is(.dr-room-home,.dr-side-nav,.dr-mobile-nav) *{scroll-behavior:auto!important;transition:none!important}}
+/* Compact company header; the existing account/logout buttons are moved, never recreated. */
+#app .dr-refreshed-room .dr-account-menu{position:relative;flex:none;color:var(--dr-deep)}
+#app .dr-refreshed-room .dr-account-menu>summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 12px;border:1px solid var(--dr-line);border-radius:11px;background:#fff;cursor:pointer;font-size:14px;font-weight:650}
+#app .dr-refreshed-room .dr-account-menu>summary::-webkit-details-marker{display:none}
+#app .dr-refreshed-room .dr-account-panel{position:absolute;right:0;top:calc(100% + 9px);width:260px;max-width:calc(100vw - 32px);padding:17px;background:#fff;border:1px solid var(--dr-line);border-radius:14px;box-shadow:0 14px 42px #1d4ed81a;z-index:80}
+#app .dr-refreshed-room .dr-account-panel .dp-profile-session-actions{display:flex;flex-direction:column;gap:8px;margin:11px 0 0;padding:11px 0 0;width:auto;border-top:1px solid var(--dr-line)}
+#app .dr-refreshed-room .dr-account-panel .dp-profile-session-actions button{min-height:44px;width:100%;font-size:14px}
+#app .dr-refreshed-room .dr-account-email{font-size:14px;color:#676f7f;line-height:1.7;overflow-wrap:anywhere;margin:0}
+#app .dr-refreshed-room .dr-enterprise-name{display:block;font-size:22px;font-weight:800;color:#1e3a8a;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .dr-refreshed-room .dr-enterprise-caption{display:block;font-size:13px;color:#70798c;margin-top:3px}
+@media(max-width:650px){#app .dr-refreshed-room.enterprise-shell .dp-top{min-height:78px;display:flex;flex-wrap:nowrap;gap:8px;padding:12px 16px}#app .dr-refreshed-room.enterprise-shell .ep-identity{flex:1;min-width:0}#app .dr-refreshed-room .dr-enterprise-name{font-size:17px}#app .dr-refreshed-room.enterprise-shell .dp-top-actions{flex:none;flex-wrap:nowrap;gap:6px;width:auto;margin:0;min-width:0}#app .dr-refreshed-room.enterprise-shell .ep-header-action{flex:none;width:42px;min-width:42px;min-height:44px;padding:9px}#app .dr-refreshed-room.enterprise-shell .ep-header-action span{display:none}#app .dr-refreshed-room.enterprise-shell .ep-context-label{min-width:72px;width:72px;flex:none;font-size:14px}#app .dr-refreshed-room .dr-account-menu>summary{padding:8px 10px;font-size:14px;gap:0;min-width:48px}#app .dr-refreshed-room .dr-account-menu>summary>.dp-icon{display:none}#app .dr-refreshed-room[data-dr-role=enterprise] .dr-hero h1{font-size:27px;letter-spacing:-.055em}#app .dr-refreshed-room[data-dr-role=enterprise] .dr-hero-copy{padding:23px 21px 22px}}
+
+/* Programmatic route focus stays readable; interactive controls retain focus rings. */
+#app .dr-refreshed-room .dr-hero h1[tabindex="-1"]:focus{outline:none}
+
+/* Compact member header. Existing controls and handlers stay authoritative. */
+#app .dr-refreshed-room .dp-compact-header,
+#app .dr-refreshed-room .dp-compact-header *{box-sizing:border-box}
+#app .dr-refreshed-room .dp-compact-header [hidden]{display:none!important}
+#app .dr-refreshed-room .dp-compact-identity{display:grid;gap:3px;flex:1 1 0;min-width:0;text-align:left;line-height:1.3}
+#app .dr-refreshed-room .dp-compact-identity strong{font-size:20px;font-weight:800;color:#1d4ed8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#app .dr-refreshed-room .dp-compact-identity small{font-size:14px;color:#55617a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#app .dr-refreshed-room .dp-compact-header :is(.hzip-mobile-logo,.vr-mobile-brand,.vr-breadcrumb,.hzip-breadcrumb,.hzip-hospital-name,.vr-identity,.ep-identity){display:none!important}
+#app .dr-refreshed-room .dp-compact-switch{position:relative;flex:none}
+#app .dr-refreshed-room .dp-compact-switch>summary{list-style:none;display:grid;place-items:center;width:44px;min-height:44px;border:1px solid #d6e4ff;border-radius:11px;background:#fff;color:#2563eb;cursor:pointer}
+#app .dr-refreshed-room .dp-compact-switch>summary::-webkit-details-marker{display:none}
+#app .dr-refreshed-room .dp-compact-popover{position:absolute;z-index:100;right:0;top:calc(100% + 8px);width:min(260px,calc(100vw - 24px));padding:14px;border:1px solid #d6e4ff;background:#fff;color:#1d4ed8;border-radius:14px;box-shadow:0 12px 30px #1d4ed820}
+#app .dr-refreshed-room .dp-compact-popover select{display:block;position:static;width:100%;min-width:0;min-height:44px;opacity:1;margin-top:8px;pointer-events:auto;font-size:16px}
+#app .dr-refreshed-room .dp-compact-referral{display:grid;gap:8px;margin-top:12px;border-top:1px solid #d6e4ff;padding-top:12px}
+#app .dr-refreshed-room .dp-compact-referral :is(input,button){width:100%;min-width:0;min-height:44px;font-size:14px}
+#app .dr-refreshed-room .dp-compact-referral[hidden],#app .dr-refreshed-room .dp-compact-referral input[hidden]{display:none!important}
+#app .dr-refreshed-room .dp-compact-referral [role=status]{font-size:14px;overflow-wrap:anywhere;margin:0}
+#app .dr-refreshed-room .dp-compact-fullscreen{width:100%;min-height:44px;margin-top:8px;font-size:14px}
+#app .dr-refreshed-room .dp-compact-actions :is(a,button,summary,select):focus-visible{outline:3px solid #6fa3f7;outline-offset:3px}
+@media(max-width:900px){
+ #app .dr-refreshed-room .dp-compact-header{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;min-height:60px!important;height:auto!important;padding:8px 12px!important;margin:0!important;max-width:none!important;width:100%!important;position:relative;z-index:50;overflow:visible!important}
+ #app .dr-refreshed-room .dp-compact-identity strong{font-size:clamp(16px,4vw,18px)}
+ #app .dr-refreshed-room .dp-compact-identity small{font-size:14px}
+ #app .dr-refreshed-room .dp-compact-actions{display:flex!important;flex:none!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-end!important;gap:4px!important;min-width:0!important;width:auto!important;padding:0!important;margin:0!important;overflow:visible!important}
+ #app .dr-refreshed-room .dp-compact-actions>:is(a,button,details){flex:0 0 44px!important;width:44px!important;min-width:44px!important;max-width:44px!important;margin:0!important;padding:0!important}
+ #app .dr-refreshed-room .dp-compact-actions>details{position:relative;overflow:visible!important}
+ #app .dr-refreshed-room .dp-compact-actions>:is(a,button),#app .dr-refreshed-room .dp-compact-actions>details>summary{display:grid!important;place-items:center!important;width:44px!important;min-width:44px!important;max-width:44px!important;height:44px!important;min-height:44px!important;max-height:44px!important;padding:0!important;margin:0!important;border:1px solid #d6e4ff!important;border-radius:11px!important;background:#fff!important;color:#2563eb!important;list-style:none!important}
+ /* Hide only existing text labels; live status/count elements stay available. */
+ #app .dr-refreshed-room .dp-compact-actions>:is(a,button)>span:not([class]):not([role]):not([aria-live]),
+ #app .dr-refreshed-room .dp-compact-actions>details>summary>span:not([class]):not([role]):not([aria-live]),
+ #app .dr-refreshed-room .dp-compact-actions>details>summary>.workspace-action-label{display:none!important}
+ #app .dr-refreshed-room .dp-compact-actions :is(a,button,summary)>:is(.dp-icon,.hzip-icon,.vr-icon){display:block!important;width:22px;height:22px;margin:0;flex:none}
+ #app .dr-refreshed-room .dp-compact-actions>details>summary::marker{content:''}
+ #app .dr-refreshed-room .dp-compact-actions :is(.workspace-popover-panel,.hzip-popover-panel,.dr-account-panel,.dp-compact-popover){width:min(276px,calc(100vw - 24px))!important;max-width:calc(100vw - 24px)!important;right:0;left:auto;z-index:100;max-height:calc(100dvh - 156px);overflow-y:auto;overscroll-behavior:contain}
+ #app .dr-refreshed-room .dp-compact-actions :is(.workspace-switch,.dp-compact-switch) :is(.workspace-popover-panel,.dp-compact-popover){right:-48px}
+ #app .dr-refreshed-room .dp-compact-actions :is(.workspace-popover-panel,.hzip-popover-panel,.dr-account-panel) :is(button,a){min-height:44px;font-size:14px;overflow-wrap:anywhere}
+ #app .dr-refreshed-room .dp-main:has(.dr-room-home){padding-top:12px}
+ #app .dr-refreshed-room .dr-hero{min-height:0!important}
+ #app .dr-refreshed-room .dr-hero-copy{padding:18px!important}
+ #app .dr-refreshed-room .dr-hero h1{font-size:23px!important;line-height:1.28!important;margin:6px 0 9px!important}
+ #app .dr-refreshed-room .dr-hero-description{font-size:16px!important;line-height:1.55!important}
+ #app .dr-refreshed-room .dr-hero-actions{margin-top:12px!important;gap:7px}
+ #app .dr-refreshed-room .dr-hero-note{margin-top:8px;font-size:14px;line-height:1.55}
+ #app .dr-refreshed-room .dr-hero-image{height:clamp(108px,28vw,152px)!important}
+ #app .dr-refreshed-room .dr-hero-image figcaption{padding:6px 8px;bottom:8px;font-size:12px}
+ #app .dr-refreshed-room .dr-section-heading{margin:22px 0 12px}
+ #app .dr-refreshed-room .dr-service-card{padding:15px!important}
+ #app .dr-refreshed-room :is(.dr-service-card p,.dr-connect-strip p){font-size:16px;line-height:1.6}
+ #app .dr-refreshed-room .dr-mobile-nav :is(a,button){font-size:14px}
+}
+
+#app .dr-refreshed-room .dp-compact-referral button{font:inherit;font-size:14px;font-weight:700;line-height:1.45;padding:10px 12px;border:1px solid #d6e4ff;border-radius:11px;background:#f1f6ff;color:#1d4ed8;cursor:pointer}
+#app .dr-refreshed-room .dp-compact-referral button:focus-visible{outline:3px solid #6fa3f7;outline-offset:3px}
+@media(max-width:650px){#app .dr-refreshed-room .dr-section-heading .dr-all-link{flex:none;white-space:nowrap;max-width:none;font-size:14px}#app .dr-refreshed-room .dr-section-heading>div{min-width:0}}
+
+/* The hospital home's outlined cards, shared by all approved room headers. */
+#app .dr-refreshed-room .dp-compact-header .dp-compact-actions [data-dp-header-card]{
+ display:inline-flex!important;align-items:center;justify-content:center;gap:7px;min-height:44px;
+ border:1px solid #d6e4ff!important;border-radius:12px!important;background:#fff!important;color:#2563eb!important;
+ padding:9px 12px;text-decoration:none;font-family:inherit;font-weight:700;font-size:14px;line-height:1.25;white-space:nowrap;list-style:none;cursor:pointer;
+}
+#app .dr-refreshed-room .dp-compact-actions [data-dp-header-card]:hover{
+ background:#f1f6ff!important;border-color:#a8c5fb!important;
+}
+#app .dr-refreshed-room .dp-compact-actions [data-dp-header-card] .dp-header-card-label{display:block!important}
+#app .dr-refreshed-room .dp-compact-actions [data-dp-header-card]>:is(.dp-icon,.hzip-icon,.vr-icon){
+ display:block!important;width:20px;height:20px;flex:none;
+}
+@media(min-width:651px){
+ #app .dr-refreshed-room .dp-compact-header .dp-compact-actions [data-dp-header-card]{width:auto!important;min-width:44px!important;max-width:none!important}
+}
+@media(max-width:650px){
+ #app .dr-refreshed-room .dp-compact-header .dp-compact-actions [data-dp-header-card]{display:grid!important;padding:0!important}
+ #app .dr-refreshed-room .dp-compact-actions [data-dp-header-card] .dp-header-card-label{display:none!important}
+}
+
+/* Hospital-owner identity and actions share the sidebar on every internal page. */
+#app :is(.dr-owner-room,.dr-vet-room) .hzip-layout{min-height:100dvh}
+#app :is(.dr-owner-room,.dr-vet-room) .hzip-sidebar{
+ display:flex;flex-direction:column;box-sizing:border-box;gap:0;min-height:0;height:100dvh;
+ padding:12px 10px;overflow:visible;z-index:45
+}
+#app :is(.dr-owner-room,.dr-vet-room) .dr-owner-card{
+ position:relative;z-index:2;flex:none;display:grid;gap:10px;min-width:0;padding:12px 8px 9px;margin:0 0 8px;
+ border:1px solid #2563eb;border-radius:13px;background:#1d4ed8;color:#fff
+}
+#app :is(.dr-owner-room,.dr-vet-room) .dr-owner-card .dp-compact-identity{gap:2px;padding:0 3px}
+#app :is(.dr-owner-room,.dr-vet-room) .dr-owner-card .dp-compact-identity :is(strong,small){
+ color:#fff;line-height:1.4;white-space:normal;overflow-wrap:anywhere;word-break:keep-all
+}
+#app :is(.dr-owner-room,.dr-vet-room) .dr-owner-card .dp-compact-identity strong{font-size:18px}
+#app :is(.dr-owner-room,.dr-vet-room) .dr-owner-card .dp-compact-identity small{font-size:14px;color:#e8f0ff}
+#app :is(.dr-owner-room,.dr-vet-room) .dr-owner-caption-row{display:flex;align-items:center;flex-wrap:wrap;min-width:0;gap:2px 6px}
+#app :is(.dr-owner-room,.dr-vet-room) .dr-owner-private-badge{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;padding:1px 5px;border:1px solid #6fa3f7;border-radius:5px;color:#fff;background:#2563eb;font-size:11.5px;line-height:1.35;font-weight:650}
+
+#app :is(.dr-owner-room,.dr-vet-room) .dr-owner-controls{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;align-items:stretch
+}
+#app :is(.dr-owner-room,.dr-vet-room) .dr-owner-controls>details{
+ display:block;position:static;width:100%;min-width:0;margin:0;padding:0;border:none;background:none
+}
+#app :is(.dr-owner-room,.dr-vet-room) .dr-owner-controls [data-dp-header-card]{
+ display:flex!important;align-items:center;justify-content:center;gap:4px;box-sizing:border-box;
+ width:100%!important;min-width:0!important;max-width:none!important;height:44px!important;min-height:44px!important;
+ margin:0!important;padding:0 3px!important;border:1px solid #6fa3f7!important;border-radius:8px!important;
+ color:#1d4ed8!important;background:#f1f6ff!important;font-family:inherit;
+ font-size:14px;font-weight:650;line-height:1.2;text-decoration:none;white-space:nowrap;list-style:none;cursor:pointer
+}
+#app :is(.dr-owner-room,.dr-vet-room) .dr-owner-controls [data-dp-header-card]::-webkit-details-marker{display:none}
+#app :is(.dr-owner-room,.dr-vet-room) .dr-owner-controls [data-dp-header-card]>.dp-icon{
+ display:block!important;flex:none;width:17px;height:17px;color:inherit!important
+}
+#app :is(.dr-owner-room,.dr-vet-room) .dr-owner-controls [data-dp-header-card]>.dp-header-card-label{
+ display:block!important;color:inherit!important;line-height:1.3;white-space:nowrap
+}
+#app :is(.dr-owner-room,.dr-vet-room) .dr-owner-controls [hidden]{display:none!important}
+#app :is(.dr-owner-room,.dr-vet-room) .dr-owner-controls [data-dp-header-card]:hover,
+#app :is(.dr-owner-room,.dr-vet-room) .dr-owner-controls details[open]>summary{background:#d6e4ff!important}
+#app :is(.dr-owner-room,.dr-vet-room) .dr-owner-card :is(a,button,summary,select):focus-visible{outline:3px solid #a8c5fb;outline-offset:2px}
+#app :is(.dr-owner-room,.dr-vet-room) .dr-owner-card .workspace-popover-panel{
+ position:absolute;z-index:5;inset:calc(100% + 4px) 0 auto;box-sizing:border-box;width:100%;min-width:0;max-width:100%;
+ max-height:min(53dvh,420px);overflow:auto;overscroll-behavior:contain;padding:12px;border:1px solid #d6e4ff;border-radius:10px;
+ background:#fff;color:#1e3a8a;box-shadow:0 8px 24px #1e3a8a29;font-size:14px;text-align:left
+}
+#app :is(.dr-owner-room,.dr-vet-room) .dr-owner-card .workspace-popover-panel :is(input,select,button){max-width:100%;min-width:0;box-sizing:border-box}
+#app :is(.dr-owner-room,.dr-vet-room) .dr-owner-card .workspace-popover-panel :is(input,select){width:100%}
+#app :is(.dr-owner-room,.dr-vet-room) .dr-owner-favorites-divider{margin:5px 8px 7px;border-top:1px solid #ffffff29}
+#app :is(.dr-owner-room,.dr-vet-room) .dr-side-nav{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#app :is(.dr-owner-room,.dr-vet-room) .dr-owner-brand{
+ flex:none;box-sizing:border-box;margin:auto 0 0;padding:10px 8px 0;border-top:1px solid #3b82f6
+}
+#app :is(.dr-owner-room,.dr-vet-room) .dr-owner-brand .hzip-brand-name{font-size:18px}
+#app :is(.dr-owner-room,.dr-vet-room) .dr-room-footer{display:none}
+@media(min-width:651px){#app :is(.dr-owner-room,.dr-vet-room) .dr-quick-nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){
+ #app :is(.dr-owner-room,.dr-vet-room) .hzip-layout{display:flex;flex-direction:column}
+ #app :is(.dr-owner-room,.dr-vet-room) .hzip-sidebar{display:contents}
+ #app :is(.dr-owner-room,.dr-vet-room) .hzip-sidebar>:not(.dr-owner-card):not(.dr-owner-brand){display:none}
+ #app :is(.dr-owner-room,.dr-vet-room) .dr-owner-card{
+  order:0;margin:0;padding:9px 12px;gap:7px;border:0;border-radius:0;background:#1d4ed8
+ }
+ #app :is(.dr-owner-room,.dr-vet-room) .dr-owner-controls{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #app :is(.dr-owner-room,.dr-vet-room) .dr-owner-controls [data-dp-header-card]{flex-direction:column;gap:2px;height:46px!important}
+ #app :is(.dr-owner-room,.dr-vet-room) .hzip-app{order:1;min-width:0;width:100%;flex:1}
+ #app :is(.dr-owner-room,.dr-vet-room) .dr-owner-brand{
+  order:2;align-self:stretch;display:flex;min-height:52px;margin:0 0 calc(70px + env(safe-area-inset-bottom));padding:10px 16px;
+  border:0;background:#1d4ed8;color:#fff
+ }
+ #app :is(.dr-owner-room,.dr-vet-room) .dr-owner-card .workspace-popover-panel{
+  left:8px;right:auto;width:min(285px,calc(100vw - 16px))
+ }
+}
+
+#app :is(.dr-owner-room,.dr-vet-room) .owner-service-home {
+ display:inline-flex;align-items:center;min-height:44px;margin:0 0 8px;padding:0 14px;
+ font:inherit;font-weight:650;color:#1d4ed8;background:#fff;border:1px solid #d6e4ff;
+ border-radius:10px;cursor:pointer;
+}
+#app :is(.dr-owner-room,.dr-vet-room) .owner-service-home:focus-visible {outline:2px solid #2563eb;outline-offset:2px}
+
+#app :is(.dr-owner-room,.dr-vet-room) .dr-owner-feature-folder{margin:12px 0 0;border-top:1px solid #ffffff20;padding-top:8px;min-width:0}
+#app :is(.dr-owner-room,.dr-vet-room) .dr-owner-feature-folder>summary{list-style:none;cursor:pointer;font-weight:750}
+#app :is(.dr-owner-room,.dr-vet-room) .dr-owner-feature-folder>summary::-webkit-details-marker{display:none}
+#app :is(.dr-owner-room,.dr-vet-room) .dr-owner-feature-folder[open]>summary{background:#ffffff19;color:#fff}
+#app :is(.dr-owner-room,.dr-vet-room) .dr-owner-folder-chevron{width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-left:auto;margin-right:3px;flex:none}
+#app :is(.dr-owner-room,.dr-vet-room) .dr-owner-feature-folder[open] .dr-owner-folder-chevron{transform:rotate(225deg)}
+#app :is(.dr-owner-room,.dr-vet-room) .dr-owner-feature-items{margin:3px 0 0 8px;padding-left:4px;border-left:1px solid #ffffff29}
+#app :is(.dr-owner-room,.dr-vet-room) .dr-owner-feature-items .dr-side-link{padding-left:7px;padding-right:5px;gap:7px}
+
+/* Inner service page detail styles must not bleed into the owner sidebar. */
+#app .dr-owner-room .dr-side-nav>details.dr-owner-operations{
+ background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;color:#e8f0ff
+}
+#app .dr-owner-room .dr-side-nav>details.dr-owner-operations>summary{padding:10px 12px!important;color:#e8f0ff!important;background:transparent!important}
+#app .dr-owner-room .dr-side-nav>details.dr-owner-operations:is([open],:hover)>summary{background:#ffffff19!important;color:#fff!important}
+
+#app :is(.dr-owner-room,.dr-vet-room) .dr-side-nav>details.dr-owner-feature-folder{
+ background:transparent!important;border:0!important;border-top:1px solid #ffffff20!important;
+ box-shadow:none!important;border-radius:0!important;padding:8px 0 0!important;color:#e8f0ff
+}
+#app :is(.dr-owner-room,.dr-vet-room) .dr-side-nav>details.dr-owner-feature-folder>summary{padding:10px 12px!important;color:#e8f0ff!important;background:transparent!important}
+#app :is(.dr-owner-room,.dr-vet-room) .dr-side-nav>details.dr-owner-feature-folder:is([open],:hover)>summary{background:#ffffff19!important;color:#fff!important}
+
+/* Shipping follow-up in the owner's product request pane. */
+#app .product-request .dp-shipping{margin-top:16px;padding:0!important;border:1px solid #d6e4ff;border-radius:14px;overflow:hidden}
+#app .product-request .dp-shipping>summary{padding:13px 15px;color:#1d4ed8;font-size:15px;font-weight:750;cursor:pointer}
+#app .product-request .dp-shipping-body{display:grid;gap:12px;padding:4px 15px 15px;min-width:0}
+#app .product-request .dp-shipping-body p{margin:0;line-height:1.65;overflow-wrap:anywhere}
+#app .product-request .dp-shipping-steps,#app .product-request .dp-shipping-step,#app .product-request .dp-shipping-fields{display:grid;gap:12px;min-width:0}
+#app .product-request .dp-shipping-step{background:#faf8ff;border:1px solid #d6e4ff;border-radius:12px;padding:14px}
+#app .product-request .dp-shipping-step h2{font-size:16px;margin:0;color:#1d4ed8}
+#app .product-request .dp-shipping-notice{background:transparent;padding:0!important;border:0!important;margin:0}
+#app .product-request .dp-shipping-notice>summary{padding:0!important;font-size:14px;text-decoration:underline;text-underline-offset:3px;color:#2563eb;cursor:pointer}
+#app .product-request .dp-shipping-notice-text{white-space:pre-wrap;font-size:14px;padding-top:7px}
+#app .product-request .dp-shipping-consent{display:flex;align-items:flex-start;gap:8px;margin:0;font-size:14px;line-height:1.5}
+#app .product-request .dp-shipping-consent input{flex:none;margin:2px 0 0;accent-color:#2563eb}
+#app .product-request .dp-shipping-fields{border:0;margin:0;padding:0;min-inline-size:0}
+#app .product-request .dp-shipping-field{display:grid;gap:5px;min-width:0;margin:0}
+#app .product-request .dp-shipping-field>span{font-size:14px;font-weight:700}
+#app .product-request .dp-shipping-field :is(input,textarea){box-sizing:border-box;width:100%;min-height:44px;min-width:0;border:1px solid #a8c5fb;border-radius:9px;padding:9px 11px;background:#fff;color:#1e3a8a;font-size:16px}
+#app .product-request .dp-shipping-field small{font-size:13px;color:#2563eb}
+#app .product-request .dp-shipping-button{justify-self:start;min-height:44px;padding:8px 14px;border:1px solid #a8c5fb;border-radius:10px;background:#fff;color:#1d4ed8;font-size:14px;font-weight:700}
+#app .product-request .dp-shipping-button.primary{background:#2563eb;border-color:#2563eb;color:#fff}
+#app .product-request .dp-shipping-button:disabled{opacity:.55;cursor:not-allowed}
+#app .product-request .dp-shipping-status{font-size:14px;color:#1d4ed8}
+#app .product-request .dp-shipping :is([hidden],.dp-shipping-status:empty){display:none!important}
+
+#app .product-request .dp-interest-consent-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 14px}
+#app .product-request .dp-interest-consent-row label{display:flex;align-items:flex-start;gap:8px;margin:0;line-height:1.55;font-size:14px}
+#app .product-request .dp-interest-consent-row input{flex:none;margin:2px 0 0;accent-color:#2563eb}
+#app .product-request .dp-interest-notice-toggle{min-height:44px;padding:6px 10px;border:1px solid #a8c5fb;border-radius:8px;background:#fff;color:#2563eb;font-size:14px;font-weight:700;cursor:pointer}
+#app .product-request .dp-interest-notice{border:1px solid #d6e4ff;border-radius:10px;background:#faf8ff;padding:12px;margin:0;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+#app .product-request .dp-interest-notice[hidden]{display:none!important}
+
+#app .product-request.dp-petcuray-campaign{box-sizing:border-box;width:min(100%,1200px);max-width:none;margin:0 auto;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;display:grid;gap:22px}
+#app .product-request .dp-petcuray-hero{display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,.93fr);border:1px solid #d6e4ff;border-radius:24px;overflow:hidden;background:linear-gradient(120deg,#e8f0ff,#f1f6ff 70%,#e8f3f8);gap:0;margin:0}
+#app .product-request .dp-petcuray-hero-copy{min-width:0;padding:clamp(22px,4vw,46px);display:flex;flex-direction:column;justify-content:center}
+#app .product-request .dp-petcuray-eyebrow{margin:0 0 13px;color:#2563eb;font-size:14px;font-weight:800}
+#app .product-request .dp-petcuray-hero h1{margin:0 0 15px;color:#1e3a8a;font-size:clamp(29px,4vw,48px);line-height:1.2;letter-spacing:-.055em;word-break:keep-all}
+#app .product-request .dp-petcuray-lead{margin:0 0 17px;color:#1d4ed8;font-size:clamp(15px,2vw,18px);line-height:1.6}
+#app .product-request .dp-petcuray-caption{margin:11px 0 0;color:#1d4ed8;font-size:13px}
+#app .product-request .dp-petcuray-hero-actions{display:flex;flex-wrap:wrap;gap:8px}
+#app .product-request .dp-petcuray-action{display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border:1px solid #a8c5fb;border-radius:9px;background:white;color:#1d4ed8;text-decoration:none;font-size:14px;font-weight:750}
+#app .product-request .dp-petcuray-action.primary{background:#2563eb;border-color:#2563eb;color:white}
+#app .product-request .dp-petcuray-product{display:flex;flex-direction:column;justify-content:center;background:#fff9;margin:0;min-width:0;padding:clamp(12px,2.6vw,26px);border-left:1px solid #d6e4ff}
+#app .product-request .dp-petcuray-product img{display:block;width:100%;height:clamp(220px,29vw,360px);object-fit:contain;border-radius:10px}
+#app .product-request .dp-petcuray-product figcaption{color:#2563eb;font-size:12px;text-align:center;line-height:1.5;margin-top:6px}
+#app .product-request .dp-petcuray-clips,#app .product-request .dp-petcuray-apply{border:1px solid #d6e4ff;border-radius:17px;background:#fff;padding:clamp(15px,2.7vw,26px);margin:0;min-width:0}
+#app .product-request .dp-petcuray-clips-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;margin-bottom:14px}
+#app .product-request .dp-petcuray-clips-head h2,#app .product-request .dp-petcuray-apply h2{font-size:clamp(20px,2.7vw,28px);letter-spacing:-.035em;color:#1e3a8a;margin:0}
+#app .product-request .dp-petcuray-clips-head>a{color:#2563eb;font-size:14px;font-weight:750}
+#app .product-request .dp-petcuray-clip-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#app .product-request .dp-petcuray-clip{display:flex;flex-direction:column;gap:9px;min-width:0;color:#1d4ed8;text-decoration:none;background:#f1f6ff;border:1px solid #d6e4ff;border-radius:12px;overflow:hidden}
+#app .product-request .dp-petcuray-clip strong{padding:0 11px 10px;font-size:14px;line-height:1.4}
+#app .product-request .dp-petcuray-clip-preview{position:relative;aspect-ratio:16/9;background:#e8f0ff}
+#app .product-request .dp-petcuray-clip-preview img{width:100%;height:100%;object-fit:cover}
+#app .product-request .dp-petcuray-clip-preview span{position:absolute;right:9px;bottom:8px;border-radius:50%;padding:5px 9px;background:#1e3a8adc;color:#fff;font-size:13px}
+#app .product-request .dp-petcuray-apply{display:grid;gap:12px;scroll-margin-top:18px}
+#app .product-request .dp-petcuray-apply p{margin:0}
+#app .product-request .dp-petcuray-status{margin:0;color:#1d4ed8}
+#app .product-request .dp-petcuray-status:empty{display:none}
+@media(max-width:720px){#app .product-request .dp-petcuray-hero{grid-template-columns:1fr}#app .product-request .dp-petcuray-product{border-left:0;border-top:1px solid #d6e4ff}#app .product-request .dp-petcuray-clip-grid{grid-template-columns:1fr}}
+
+#app .product-request .dp-petcuray-product-kind{color:#1d4ed8;font-size:14px;font-weight:750;margin:10px 0 0}
+#app .product-request .dp-petcuray-receipt{width:min(100%,620px);margin:0;padding:0;scroll-margin-top:18px}
+#app .product-request .dp-petcuray-receipt-title{display:flex;align-items:center;gap:7px;margin:0;font-size:16px;line-height:1.4;font-weight:750;color:#25364a}
+#app .product-request .dp-petcuray-receipt-title>span:first-child{color:#16704b;font-size:18px}
+#app .product-request .dp-petcuray-shipping-saved{margin:3px 0 0 22px;font-size:13px;color:#16704b}
+#app .product-request .dp-petcuray-shipping-saved:empty{display:none}
+#app .product-request .dp-petcuray-receipt .dp-shipping{margin:3px 0 0;border:0;border-radius:0;background:transparent}
+#app .product-request .dp-petcuray-receipt .dp-shipping>summary{padding:4px 0;font-size:13px}
+#app .product-request .dp-petcuray-receipt .dp-shipping-body{padding-inline:0}
+
+#app .product-request .dp-petcuray-receipt[hidden]{display:none!important}
+#app .product-request .dp-petcuray-receipt-dialog{box-sizing:border-box;width:min(92vw,370px);max-height:88vh;padding:22px;margin:auto;border:1px solid #d6e4ff;border-radius:16px;background:#fff;color:#25364a;box-shadow:0 16px 48px #0b132439}
+#app .product-request .dp-petcuray-receipt-dialog::backdrop{background:#0b132480}
+#app .product-request .dp-petcuray-dialog-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:16px}
+#app .product-request button.dp-petcuray-action{cursor:pointer;font:inherit;font-weight:750}
+
+#app .product-request .dp-petcuray-received-label{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 9px;border-radius:999px;background:#e8f5ee;color:#195738;font-size:13px;font-weight:750;white-space:nowrap}
+
+/* Owner-only compact ID strip and shared account menu. */
+#app .dr-owner-header-small .dr-owner-card{display:flex;align-items:center;gap:4px;padding:8px 6px;margin-bottom:6px}
+#app .dr-owner-header-small .dr-owner-card .dp-compact-identity{flex:1;min-width:0;overflow:hidden}
+#app .dr-owner-header-small .dr-owner-card .dp-compact-identity strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}
+#app .dr-owner-header-small .dr-owner-private-badge{display:none}
+#app .dr-owner-header-small .dr-owner-controls{display:block;flex:none}
+#app .dr-owner-header-small .dr-owner-controls [data-dp-header-card].dr-owner-desktop-bell{position:relative;width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;background:transparent!important;color:#fff!important;border:0!important}
+#app .dr-owner-header-small .dr-owner-controls .dr-owner-desktop-bell .dp-header-card-label{display:none!important}
+#app .dr-owner-header-small .dr-owner-desktop-room-trigger{margin:3px 0;color:#fff;text-align:left;min-height:40px}
+#app .dr-owner-header-small .dr-owner-room-menu{box-sizing:border-box;position:fixed;z-index:90;left:12px;bottom:59px;width:min(300px,calc(100vw - 24px));max-height:min(65dvh,520px);overflow:auto;overscroll-behavior:contain;padding:12px;border:1px solid #d6e4ff;border-radius:14px;background:#fff;color:#1e3a8a;box-shadow:0 12px 36px #1e3a8a35;text-align:left}
+#app .dr-owner-header-small .dr-owner-room-menu[hidden],#app .dr-owner-header-small .dr-owner-alert-dot[hidden]{display:none!important}
+#app .dr-owner-header-small .dr-owner-room-menu-title{display:block;padding:4px 7px 7px}
+#app .dr-owner-header-small .dr-owner-room-menu :is(.workspace-popover,.workspace-popover-panel){position:static!important;inset:auto!important;width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;box-shadow:none!important;box-sizing:border-box}
+#app .dr-owner-header-small .dr-owner-room-menu .workspace-popover{border:0!important;padding:0!important;background:transparent!important}
+#app .dr-owner-header-small .dr-owner-room-menu .workspace-popover-panel{padding:7px 9px;border:1px solid #d6e4ff;border-radius:8px;background:#fff;color:#1e3a8a}
+#app .dr-owner-header-small .dr-owner-room-menu .workspace-popover:not([open]) .workspace-popover-panel{display:none!important}
+#app .dr-owner-header-small .dr-owner-room-menu :is(.dr-owner-menu-notifications,.workspace-popover>summary){display:flex;align-items:center;gap:8px;padding:7px 9px;min-height:42px;border:0;border-radius:8px;list-style:none;background:none;color:#1d4ed8;font-size:14px;text-align:left;text-decoration:none;cursor:pointer}
+#app .dr-owner-header-small .dr-owner-room-menu :is(.dr-owner-menu-notifications,.workspace-popover>summary):hover{background:#e8f0ff}
+#app .dr-owner-header-small .dr-owner-room-menu .dp-icon{width:18px;height:18px;flex:none}
+#app .dr-owner-header-small .dr-mobile-nav [data-dr-rooms]{position:relative}
+#app .dr-owner-header-small .dr-owner-alert-dot{position:absolute;top:7px;right:calc(50% - 14px);width:8px;height:8px;border:1px solid #fff;border-radius:50%;background:#d64379;pointer-events:none}
+@media(max-width:900px){
+ #app .dr-owner-header-small .dr-owner-card{min-height:44px;margin:0;padding:8px 14px}
+ #app .dr-owner-header-small .dr-owner-card .dr-owner-caption-row,#app .dr-owner-header-small .dr-owner-card .dr-owner-controls,#app .dr-owner-header-small .dr-owner-desktop-room-trigger{display:none!important}
+ #app .dr-owner-header-small .dr-owner-room-menu{left:auto;right:9px;bottom:calc(72px + env(safe-area-inset-bottom))}
+}
+
+/* Vet rooms share the compact owner-room frame without sharing permissions. */
+#app .dr-vet-room .vr-sidebar{display:flex;flex-direction:column;gap:0;box-sizing:border-box;min-height:0;height:100dvh;padding:12px 10px;overflow:visible;z-index:45}
+#app .dr-vet-room .vr-brand{color:#fff}
+#app .dr-vet-room .vr-brand-name{font-size:18px;color:#fff}
+#app .dr-vet-room .vr-brand-name small{color:#d6e4ff}
+@media(max-width:900px){
+ #app .dr-vet-room .vr-layout{display:flex;flex-direction:column}
+ #app .dr-vet-room .vr-sidebar{display:contents}
+ #app .dr-vet-room .vr-sidebar>:not(.dr-owner-card):not(.dr-owner-brand){display:none}
+ #app .dr-vet-room .vr-stage{order:1;min-width:0;width:100%;flex:1}
+}
+
+#app .dr-vet-room .dr-vet-owner-picker{box-sizing:border-box;max-width:min(360px,calc(100vw - 32px));padding:22px;border:1px solid #d6e4ff;border-radius:16px;color:#1d4ed8;background:#fff}
+#app .dr-vet-room .dr-vet-owner-picker h2{font-size:18px;margin:0}
+#app .dr-vet-room .dr-vet-owner-picker button{display:block;width:100%;min-height:42px;margin-top:8px;border:1px solid #d6e4ff;border-radius:8px;background:#f1f6ff;color:#1d4ed8;font:inherit;cursor:pointer}
+
+/* Enterprise-only task directory, using the same indigo hierarchy as the clinical rooms. */
+#app .dr-enterprise-workspace .dp-top{min-height:47px;height:auto;padding:12px 28px 0;background:transparent;border:0;box-shadow:none}
+#app .dr-enterprise-workspace .dp-top .ep-identity,#app .dr-enterprise-workspace .dp-top-actions[hidden]{display:none!important}
+#app .dr-enterprise-workspace .dp-compact-identity{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;color:#1d4ed8}
+#app .dr-enterprise-workspace .dp-compact-identity strong{font-size:15px}
+#app .dr-enterprise-workspace .dr-enterprise-work{display:grid;gap:23px;color:var(--dr-ink);min-width:0}
+#app .dr-enterprise-workspace .dr-enterprise-hero{display:grid;grid-template-columns:1.35fr 1fr;min-width:0;overflow:hidden;border:1px solid #d6e4ff;border-radius:24px;background:#eef4ff}
+#app .dr-enterprise-workspace .dr-enterprise-hero>div{padding:35px 30px;min-width:0}
+#app .dr-enterprise-workspace .dr-enterprise-hero h1{color:#1d4ed8;margin:12px 0;font-size:clamp(26px,3.2vw,40px);line-height:1.28;letter-spacing:-.05em;word-break:keep-all}
+#app .dr-enterprise-workspace .dr-enterprise-hero p{margin:0;line-height:1.7;word-break:keep-all}
+#app .dr-enterprise-workspace .dr-enterprise-hero figure{margin:0;min-height:220px;overflow:hidden}
+#app .dr-enterprise-workspace .dr-enterprise-hero img{display:block;width:100%;height:100%;object-fit:cover}
+#app .dr-enterprise-workspace .dr-enterprise-category{display:block}
+#app .dr-enterprise-workspace .dr-enterprise-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:21px}
+#app .dr-enterprise-workspace .dr-enterprise-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:13px}
+#app .dr-enterprise-workspace .dr-enterprise-grid article{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:20px;border:1px solid #d6e4ff;border-radius:17px;background:#fff;min-width:0}
+#app .dr-enterprise-workspace .dr-enterprise-grid :is(h3,p){margin:0;word-break:keep-all}
+#app .dr-enterprise-workspace .dr-enterprise-grid p{line-height:1.65;color:#2563eb}
+#app .dr-enterprise-workspace .dr-enterprise-grid button{margin-top:auto}
+#app .dr-enterprise-workspace .dr-enterprise-link{background:#e8f0ff;color:#2563eb;border:0;border-radius:9px;padding:8px 13px}
+#app .dr-enterprise-workspace .dr-enterprise-account-trigger{margin-top:12px}
+#app .dr-enterprise-workspace .dr-enterprise-account{position:fixed;left:15px;bottom:24px;z-index:70;width:min(310px,calc(100vw - 30px));box-sizing:border-box;display:grid;gap:8px;padding:13px;background:#fff;border:1px solid #d6e4ff;border-radius:13px;box-shadow:0 8px 24px #1d4ed830}
+#app .dr-enterprise-workspace .dr-enterprise-account[hidden]{display:none!important}
+#app .dr-enterprise-workspace .dr-enterprise-account :is(.dr-account-menu,.dp-compact-switch){width:100%}
+#app .dr-enterprise-workspace .dr-enterprise-account :is(.dr-account-panel,.dp-compact-popover){position:static!important;min-width:0;max-width:100%;box-shadow:none}
+#app .dr-enterprise-workspace :is(.dr-enterprise-work,.dr-enterprise-account) :is(button,summary,a):focus-visible{outline:2px solid #3b82f6;outline-offset:3px}
+@media(max-width:900px){
+ #app .dr-enterprise-workspace .dp-top{padding:10px 16px 0}
+ #app .dr-enterprise-workspace .dp-compact-identity small{display:none}
+ #app .dr-enterprise-workspace .dp-workspace .dp-main{padding:16px 16px 105px}
+ #app .dr-enterprise-workspace .dr-enterprise-account{left:auto;right:12px;bottom:calc(76px + env(safe-area-inset-bottom))}
+}
+@media(max-width:650px){
+ #app .dr-enterprise-workspace .dr-enterprise-hero{grid-template-columns:1fr}
+ #app .dr-enterprise-workspace .dr-enterprise-hero>div{padding:23px 19px}
+ #app .dr-enterprise-workspace .dr-enterprise-hero figure{height:150px;min-height:0}
+ #app .dr-enterprise-workspace .dr-enterprise-work{gap:16px}
+}
+#app .dr-enterprise-workspace .dp-main>[class~="panel"]{background:white;border:1px solid #d6e4ff;border-radius:18px;padding:clamp(16px,3vw,28px)}
+#app .dr-enterprise-workspace [data-enterprise-campaign-draft-host] form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;padding:17px;background:#faf8ff;border:1px solid #d6e4ff;border-radius:14px}
+#app .dr-enterprise-workspace [data-enterprise-campaign-draft-host] form[hidden]{display:none}
+#app .dr-enterprise-workspace [data-enterprise-campaign-draft-host] form label{display:flex;flex-direction:column;gap:5px;min-width:0}
+#app .dr-enterprise-workspace [data-enterprise-campaign-draft-host] :is(input,select,textarea,button){min-height:42px;max-width:100%;border:1px solid #d6e4ff;border-radius:8px}
+#app .dr-enterprise-workspace [data-enterprise-campaign-draft-host] button[type=submit]{color:white;background:#2563eb}
+#app .dr-enterprise-pilot .dr-enterprise-journey{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));padding:0;margin:0;list-style:none;gap:12px}
+#app .dr-enterprise-pilot .dr-enterprise-journey li{display:grid;gap:8px;background:#fff;border:1px solid #d6e4ff;border-radius:15px;padding:17px}
+#app .dr-enterprise-pilot .dr-enterprise-journey span{color:#2563eb}
+#app .dr-enterprise-pilot .dr-enterprise-journey button{justify-self:start;color:#2563eb;border:0;background:#e8f0ff;border-radius:9px;min-height:40px;padding:7px 11px}
+#app .dr-enterprise-pilot .dr-enterprise-next{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border-radius:12px;padding:14px;margin-top:17px}
+@media(max-width:660px){#app .dr-enterprise-pilot .dr-enterprise-next{align-items:stretch;flex-direction:column}}
+
+/* Place the owner-room PC menu beside the notification bell. Mobile keeps its tab. */
+@media(min-width:901px){
+ #app .dr-owner-room.dr-owner-header-small .dr-owner-card .dr-owner-controls{display:flex;flex:none;align-items:center;gap:2px}
+ #app .dr-owner-room.dr-owner-header-small .dr-owner-top-room-trigger{
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:none;
+  padding:4px 6px;margin:0;min-height:40px;color:#fff;background:#ffffff0e;
+  border:1px solid #ffffff42;border-radius:8px;white-space:nowrap;font:inherit;font-size:12px;font-weight:700;cursor:pointer;
+ }
+ #app .dr-owner-room.dr-owner-header-small .dr-owner-top-room-trigger>.dp-icon{width:15px;height:15px;flex-basis:15px}
+ #app .dr-owner-room.dr-owner-header-small .dr-owner-top-room-trigger:is(:hover,[aria-expanded=true]){background:#ffffff28}
+ #app .dr-owner-room.dr-owner-header-small .dr-owner-top-room-trigger:focus-visible{outline:2px solid #e8f0ff;outline-offset:2px}
+ #app .dr-owner-room.dr-owner-header-small .dr-owner-room-menu{
+   top:var(--dr-room-menu-anchor,65px);bottom:auto;
+   max-height:min(520px,calc(100dvh - var(--dr-room-menu-anchor,65px) - 12px));
+ }
+}
+
+#app .dr-owner-room .dr-owner-operations{min-width:0}
+#app .dr-owner-room .dr-owner-operations>summary{list-style:none;cursor:pointer;font-weight:750}
+#app .dr-owner-room .dr-owner-operations>summary::-webkit-details-marker{display:none}
+#app .dr-owner-room .dr-owner-operations[open]>.dr-side-link{background:#ffffff19;color:#fff}
+#app .dr-owner-room .dr-owner-operations[open] .dr-owner-folder-chevron{transform:rotate(225deg)}
+#app .dr-owner-room .dr-owner-operations-links{display:grid;gap:2px;padding-inline-start:7px}
+#app .dr-owner-room .dr-mobile-owner-services .dr-owner-operations{margin-top:8px}
+
+
+
+/* The Owner Home tiles mirror the existing sidebar actions and do not include the operations folder. */
+#app .dr-owner-room .dr-owner-service-section{margin-block-start:18px}
+#app .dr-owner-room .dr-owner-service-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#app .dr-owner-room .dr-owner-service-tile{box-sizing:border-box;display:flex;align-items:center;gap:11px;min-width:0;width:100%;min-height:68px;padding:10px 12px;text-align:left;text-decoration:none;color:#1e3a8a;font:inherit;font-size:14px;font-weight:750;line-height:1.38;word-break:keep-all;overflow-wrap:anywhere;background:linear-gradient(145deg,#fff 60%,#f1f6ff);border:1px solid #d6e4ff;border-radius:13px;box-shadow:0 3px 8px #1e3a8a0a;cursor:pointer}
+#app .dr-owner-room .dr-owner-service-tile>.dp-icon{box-sizing:border-box;display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border-radius:10px;background:#eef4ff;color:#2563eb}
+#app .dr-owner-room .dr-owner-service-tile>.dp-icon svg{width:20px;height:20px}
+#app .dr-owner-room .dr-owner-service-tile:hover{border-color:#6fa3f7;background:#f1f6ff;box-shadow:0 4px 12px #1e3a8a16}
+#app .dr-owner-room .dr-owner-service-tile:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+@media(max-width:1160px){#app .dr-owner-room .dr-owner-service-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){#app .dr-owner-room .dr-owner-service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#app .dr-owner-room .dr-owner-service-tile{font-size:13px;gap:6px;min-height:59px;padding:7px 6px}#app .dr-owner-room .dr-owner-service-tile>.dp-icon{flex-basis:29px;width:29px;height:29px;border-radius:8px}#app .dr-owner-room .dr-owner-service-tile>.dp-icon svg{width:17px;height:17px}}
+
+#app .dr-owner-room .dr-owner-tile-copy>strong{font:inherit}
+#app .dr-owner-room .dr-owner-tile-caption{display:none}
+/* The old catalogue is a two-column grid; the tile group is a single full-width child. */
+@media(min-width:901px){
+ #app .dr-owner-room .dr-owner-service-section>.dr-catalog>.dr-owner-service-grid{grid-column:1/-1;min-width:0}
+ #app .dr-owner-room .dr-owner-service-grid>.dr-owner-service-tile{min-height:60px;justify-content:center;text-align:center;padding:10px 8px}
+ #app .dr-owner-room .dr-owner-service-grid>.dr-owner-service-tile>.dp-icon{display:none}
+ #app .dr-owner-room .dr-owner-service-grid>.dr-owner-service-tile>.dr-owner-tile-copy{display:grid;gap:3px;min-width:0}
+ #app .dr-owner-room .dr-owner-tile-copy>strong{color:#1e3a8a;font-size:15px;font-weight:800;line-height:1.4;word-break:keep-all}
+ #app .dr-owner-room .dr-owner-tile-copy>.dr-owner-tile-caption{display:block;color:#1d4ed8;font-size:13px;font-weight:500;line-height:1.35;word-break:keep-all}
+}
+#app .dr-owner-room .dr-owner-grid-title{display:none}
+/* Role-specific menu sizes vary. Let additional rows flow inside the available width. */
+#app :is(.dr-owner-room,.dr-vet-room) .dr-catalog>.dr-owner-service-grid,
+#app .dr-owner-room .dr-mobile-owner-services{grid-column:1/-1;min-width:0}
+@media(min-width:1161px){
+ #app .dr-owner-room .dr-room-home .dr-owner-service-section>.dr-owner-services-title{display:none}
+ #app .dr-owner-room .dr-owner-grid-title{
+  display:grid;align-content:center;justify-items:center;gap:3px;
+  text-align:center;margin:0;padding:8px 5px;border-radius:12px;background:#e8f0ff;color:#1e3a8a;font-size:.92rem;line-height:1.25;font-weight:850;
+ }
+ #app .dr-owner-room .dr-owner-grid-title b{display:inline-block;padding:2px 4px;border-radius:5px;background:#1d4ed8;color:#fff;font-size:.73rem;white-space:nowrap}
+}
+
+#app .dr-vet-room .dr-owner-service-section{margin-block-start:18px}
+#app .dr-vet-room .dr-owner-service-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#app .dr-vet-room .dr-owner-service-tile{box-sizing:border-box;display:flex;align-items:center;gap:11px;min-width:0;width:100%;min-height:68px;padding:10px 12px;text-align:left;text-decoration:none;color:#1e3a8a;font:inherit;font-size:14px;font-weight:750;line-height:1.38;word-break:keep-all;overflow-wrap:anywhere;background:linear-gradient(145deg,#fff 60%,#f1f6ff);border:1px solid #d6e4ff;border-radius:13px;box-shadow:0 3px 8px #1e3a8a0a;cursor:pointer}
+#app .dr-vet-room .dr-owner-service-tile>.dp-icon{box-sizing:border-box;display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border-radius:10px;background:#eef4ff;color:#2563eb}
+#app .dr-vet-room .dr-owner-service-tile>.dp-icon svg{width:20px;height:20px}
+#app .dr-vet-room .dr-owner-service-tile:hover{border-color:#6fa3f7;background:#f1f6ff;box-shadow:0 4px 12px #1e3a8a16}
+#app .dr-vet-room .dr-owner-service-tile:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+@media(max-width:1160px){#app .dr-vet-room .dr-owner-service-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){#app .dr-vet-room .dr-owner-service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#app .dr-vet-room .dr-owner-service-tile{font-size:13px;gap:6px;min-height:59px;padding:7px 6px}#app .dr-vet-room .dr-owner-service-tile>.dp-icon{flex-basis:29px;width:29px;height:29px;border-radius:8px}#app .dr-vet-room .dr-owner-service-tile>.dp-icon svg{width:17px;height:17px}}
+
+#app .dr-vet-room .dr-owner-tile-copy>strong{font:inherit}
+#app .dr-vet-room .dr-owner-tile-caption{display:none}
+/* The old catalogue is a two-column grid; the tile group is a single full-width child. */
+@media(min-width:901px){
+ #app .dr-vet-room .dr-owner-service-section>.dr-catalog>.dr-owner-service-grid{grid-column:1/-1;min-width:0}
+ #app .dr-vet-room .dr-owner-service-grid>.dr-owner-service-tile{min-height:60px;justify-content:center;text-align:center;padding:10px 8px}
+ #app .dr-vet-room .dr-owner-service-grid>.dr-owner-service-tile>.dp-icon{display:none}
+ #app .dr-vet-room .dr-owner-service-grid>.dr-owner-service-tile>.dr-owner-tile-copy{display:grid;gap:3px;min-width:0}
+ #app .dr-vet-room .dr-owner-tile-copy>strong{color:#1e3a8a;font-size:15px;font-weight:800;line-height:1.4;word-break:keep-all}
+ #app .dr-vet-room .dr-owner-tile-copy>.dr-owner-tile-caption{display:block;color:#1d4ed8;font-size:13px;font-weight:500;line-height:1.35;word-break:keep-all}
+}
+@media(min-width:1161px){
+ #app :is(.dr-owner-room,.dr-vet-room) .dr-owner-service-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+#app .dr-vet-room .dr-catalog>.dr-category{grid-column:1/-1;min-width:0}
+#app .dr-vet-room .dr-category[open] nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(218px,100%),1fr));column-gap:16px}
+#app .dr-vet-room .dr-category .dr-catalog-row{min-width:0;overflow-wrap:anywhere}
+#app .dr-enterprise-workspace [data-dr-enterprise-shortcut] a{display:inline-flex;align-items:center;min-height:44px;margin-top:auto;font-weight:700;color:#1d4ed8}
+
+#app .dr-refreshed-room .dr-public-stats{margin:20px 0 8px}
+#app .dr-refreshed-room .dr-public-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#app .dr-refreshed-room .dr-public-stat{display:grid;gap:4px;padding:15px 16px;background:#f1f6ff;border:1px solid #d6e4ff;border-radius:14px;color:#1e3a8a}
+#app .dr-refreshed-room .dr-public-stat span:first-child{font-weight:700}
+#app .dr-refreshed-room .dr-public-stat strong{font-size:clamp(1.4rem,2.5vw,2rem);font-variant-numeric:tabular-nums}
+#app .dr-refreshed-room .dr-public-stat small{font-size:.55em;margin-left:3px}
+#app .dr-refreshed-room .dr-public-stat span:last-child{font-size:.78rem;color:#1d4ed8}
+#app .dr-refreshed-room .dp-count-sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#app .dr-refreshed-room .dp-count-toggle{display:block;margin:8px 0 0 auto;background:#fff;color:#1e3a8a;border:1px solid #a8c5fb;border-radius:8px;padding:5px 10px;font:inherit;font-size:.78rem;cursor:pointer}
+#app .dr-refreshed-room .dp-count-toggle[hidden]{display:none}
+@media(max-width:520px){#app .dr-refreshed-room .dr-public-stat-grid{grid-template-columns:1fr;gap:7px}#app .dr-refreshed-room .dr-public-stat{padding:10px 12px;grid-template-columns:1fr auto;align-items:center}#app .dr-refreshed-room .dr-public-stat>span:last-child{grid-column:1/-1}}
+#app .dr-refreshed-room .dr-public-stats-title{margin:0 0 8px;font-size:1rem;font-weight:750;color:#1e3a8a}
+#app .dr-refreshed-room a.dr-public-stat{text-decoration:none;transition:background .18s,border-color .18s}
+#app .dr-refreshed-room a.dr-public-stat:hover,#app .dr-refreshed-room a.dr-public-stat:focus-visible{background:#eef4ff;border-color:#6fa3f7}
+#app .dr-refreshed-room a.dr-public-stat:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+#app .dr-refreshed-room a.dr-public-stat .dr-public-stat-arrow{color:#2563eb;font-size:.94rem}
+@media(max-width:600px){#app .dr-refreshed-room a.dr-public-stat{position:relative}#app .dr-refreshed-room a.dr-public-stat .dr-public-stat-arrow{position:absolute;right:4px;bottom:3px;font-size:.67rem}}
+
+/* The three signed-in desktop rooms share paired Home/Search and icon-only account controls. */
+#app .dr-refreshed-room .dr-home-search-row{display:flex;align-items:center;gap:4px;min-width:0}
+#app .dr-refreshed-room .dr-home-search-row>.dr-side-link:first-child{flex:1;min-width:0}
+#app .dr-refreshed-room .dr-home-search-row>.dr-home-search{flex:0 0 38px;width:38px;min-height:40px;justify-content:center;padding:0}
+#app .dr-refreshed-room .dr-home-search-row>.dr-home-search .dp-icon{color:#d6e4ff;width:17px;height:17px;flex-basis:17px}
+#app .dr-enterprise-workspace .dr-enterprise-desktop-actions{display:none}
+@media(min-width:901px){
+ #app .dr-vet-room.dr-owner-header-small .dr-owner-controls{display:flex;flex:none;align-items:center;gap:2px}
+ #app .dr-owner-header-small .dr-owner-card .dr-owner-top-room-trigger,
+ #app .dr-owner-header-small .dr-owner-controls [data-dp-header-card].dr-owner-desktop-bell{
+  width:38px!important;min-width:38px!important;height:38px!important;min-height:38px!important;padding:0!important;
+  border:1px solid #ffffff42!important;background:#ffffff0e!important;
+ }
+ #app .dr-owner-header-small .dr-owner-controls [data-dp-header-card].dr-owner-desktop-bell:hover{background:#ffffff28!important}
+ #app .dr-owner-header-small .dr-owner-top-room-trigger,
+ #app .dr-enterprise-workspace .dr-enterprise-desktop-actions>:is(a,button){box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:none;width:38px;height:38px;min-height:38px;padding:0;margin:0;border:1px solid #ffffff42;border-radius:9px;background:#ffffff0e;color:#fff;cursor:pointer;text-decoration:none}
+ #app .dr-owner-header-small .dr-owner-top-room-trigger>.dp-icon,
+ #app .dr-enterprise-workspace .dr-enterprise-desktop-actions .dp-icon{width:17px;height:17px;flex:0 0 17px}
+ #app .dr-owner-header-small .dr-owner-top-room-trigger:is(:hover,[aria-expanded=true]){background:#ffffff28}
+ #app .dr-vet-room.dr-owner-header-small .dr-owner-room-menu{top:var(--dr-room-menu-anchor,65px);bottom:auto;max-height:min(520px,calc(100dvh - var(--dr-room-menu-anchor,65px) - 12px))}
+ #app .dr-enterprise-workspace .dr-enterprise-desktop-actions{display:flex;gap:6px;margin-left:auto}
+ #app .dr-enterprise-workspace .dr-enterprise-desktop-actions>:is(a,button){background:#fff;border-color:#d6e4ff;color:#1d4ed8}
+ #app .dr-enterprise-workspace .dr-enterprise-desktop-actions>:is(a,button):hover{background:#f1f6ff}
+ #app .dr-enterprise-workspace .dr-enterprise-account{left:auto;right:24px;top:var(--dr-room-menu-anchor,65px);bottom:auto}
+ #app .dr-refreshed-room :is(.dr-enterprise-desktop-actions>:is(a,button),.dr-owner-top-room-trigger):focus-visible{outline:2px solid #6fa3f7;outline-offset:2px}
+}
+#app .dr-refreshed-room .dr-hero-carousel[hidden],#app .dr-refreshed-room .dr-hero-slide[hidden]{display:none!important}
+@media(max-width:900px){#app .dr-refreshed-room .dr-hero-carousel{display:none!important}}
+@media(min-width:901px){
+ #app .dr-refreshed-room .dr-hero-image[data-carousel-active]>figcaption{display:none}
+ #app .dr-refreshed-room .dr-hero-carousel,#app .dr-refreshed-room .dr-hero-slide{position:absolute;inset:0;overflow:hidden}
+ #app .dr-refreshed-room .dr-hero-carousel{z-index:2}
+ #app .dr-refreshed-room .dr-hero-slide img{object-position:center}
+ #app .dr-refreshed-room .dr-hero-slide-caption{position:absolute;inset:auto 0 0;padding:42px 22px 14px;color:white;background:linear-gradient(0deg,#0b1324f5,#0b1324c2 60%,transparent);display:grid;gap:4px}
+ #app .dr-refreshed-room .dr-hero-slide-caption>span{font-size:.8rem;color:#e8f0ff}
+ #app .dr-refreshed-room .dr-hero-slide-link{display:flex;align-items:center;gap:6px;text-align:left;width:100%;font-size:clamp(1.04rem,1.55vw,1.42rem);line-height:1.2;font-weight:800;color:white;background:none;border:0;padding:2px 0}
+ #app .dr-refreshed-room .dr-hero-slide-link:disabled{opacity:1;cursor:default}
+ #app .dr-refreshed-room .dr-hero-slide-link:not(:disabled):hover{text-decoration:underline;text-underline-offset:.15em}
+ #app .dr-refreshed-room .dr-hero-carousel-controls{position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:4px;border-radius:8px;padding:4px;background:#0b1324dd;color:#fff;font-size:.74rem}
+ #app .dr-refreshed-room .dr-hero-carousel-controls button{background:transparent;color:inherit;border:0;padding:3px 6px;min-width:23px;cursor:pointer}
+ #app .dr-refreshed-room .dr-hero-carousel-controls button[hidden]{display:none}
+ #app .dr-refreshed-room .dr-hero-slide-enter{animation:dr-benefit-in .42s ease-out both}
+ @keyframes dr-benefit-in{from{transform:translateX(100%)}to{transform:translateX(0)}}
+}
+#app .dr-owner-room .dr-owner-services-title{margin:0 0 10px;font-size:1rem;color:#1e3a8a;font-weight:750}
+#app .dr-owner-room .dr-room-home>[data-dp-source-strip]:last-child,#app .dr-vet-room .dr-room-home>[data-dp-source-strip]:last-child{margin-top:8px}
+#app .dr-refreshed-room .dr-hero-slide:has(.dr-hero-slide-link:not(:disabled)){cursor:pointer}
+
+/* Clinical PC Home only: dock the provider row level with the sidebar brand. */
+@media(min-width:901px){
+ #app :is(.dr-owner-room,.dr-vet-room) .dp-main:has(>.dr-room-home,>[data-owner-view]:not([hidden])>.dr-room-home){
+  display:flex;flex-direction:column;box-sizing:border-box;min-block-size:100dvh;
+ }
+ #app :is(.dr-owner-room,.dr-vet-room) .dp-main>[data-owner-view]:not([hidden]):has(>.dr-room-home){
+  display:flex;flex-direction:column;flex:1 0 auto;
+ }
+ #app :is(.dr-owner-room,.dr-vet-room) .dr-room-home:has(>[data-dp-source-strip]){
+  display:flex;flex-direction:column;flex:1 0 auto;
+ }
+ #app :is(.dr-owner-room,.dr-vet-room) .dr-room-home>[data-dp-source-strip][data-edge-ready]:last-child{
+  display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;
+  min-block-size:56px;margin-block:auto 0;padding-block:6px;border-top:1px solid #d6e4ff;
+ }
+ #app :is(.dr-owner-room,.dr-vet-room) .dr-room-home>[data-dp-source-strip] .dp-source-heading{
+  margin:0;padding-inline:18px 12px;
+ }
+}
+#app :is(.dr-owner-room,.dr-vet-room) .dr-owner-services-count{display:none}
+@media(min-width:901px){
+ #app :is(.dr-owner-room,.dr-vet-room) .dr-room-home .dr-owner-service-grid{gap:13px}
+ #app :is(.dr-owner-room,.dr-vet-room) .dr-room-home :is(.dr-public-stats-title,.dr-owner-services-title){
+  display:flex;align-items:center;gap:8px;width:fit-content;padding:5px 10px;margin:0 0 10px;
+  border-radius:8px;background:#e8f0ff;color:#1e3a8a;font-size:1.05rem;font-weight:800;line-height:1.3;
+ }
+ #app :is(.dr-owner-room,.dr-vet-room) .dr-owner-services-count{display:inline-flex;border-radius:6px;padding:3px 6px;background:#1d4ed8;color:#fff;font-size:.75rem;white-space:nowrap}
+ #app :is(.dr-owner-room,.dr-vet-room) .dr-room-home .dr-quick-link{color:#1e3a8a;font-weight:800}
+ #app :is(.dr-owner-room,.dr-vet-room) .dr-room-home>[data-dp-source-strip][data-edge-ready]:last-child{grid-template-columns:minmax(0,1fr)}
+ #app :is(.dr-owner-room,.dr-vet-room) .dr-room-home>[data-dp-source-strip] .dp-source-heading{
+  position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+ }
+ #app :is(.dr-owner-room,.dr-vet-room) .dr-room-home>[data-dp-source-strip] .dp-source-heading:focus-within{
+  width:auto;height:auto;clip-path:none;overflow:visible;z-index:3;inset:auto 12px 4px auto;
+ }
+ #app :is(.dr-owner-room,.dr-vet-room) .dr-room-home>[data-dp-source-strip] .dp-source-heading h2{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ #app :is(.dr-owner-room,.dr-vet-room) [data-dr-hero-toggle]:not(:focus-visible){
+  position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+ }
+}
+
+@media(min-width:901px){
+ #app :is(.dr-owner-room,.dr-vet-room) .dr-room-home>[data-dp-source-strip][data-edge-ready]:last-child{padding-block:4px}
+ #app :is(.dr-owner-room,.dr-vet-room) .dr-room-home>[data-dp-source-strip] .dp-source-heading,
+ #app :is(.dr-owner-room,.dr-vet-room) .dr-room-home>[data-dp-source-strip] .dp-source-heading:focus-within{
+  position:relative;inset:auto;width:auto;height:auto;padding:0 12px;clip-path:none;overflow:visible;white-space:normal;
+ }
+ #app :is(.dr-owner-room,.dr-vet-room) .dr-room-home>[data-dp-source-strip] .dp-source-heading h2{
+  position:static;width:auto;height:auto;clip-path:none;overflow:visible;border-radius:6px;
+  padding:2px 7px;background:#e8f0ff;color:#1e3a8a;font-size:.77rem;font-weight:800;line-height:1.25;
+ }
+ #app :is(.dr-owner-room,.dr-vet-room) .dr-room-home>[data-dp-source-strip] .dr-source-heading-suffix{display:none}
+}
+#app .dr-vet-room .dr-room-home[data-room-kind="vet"] .dr-hero h1#dr-room-title{color:#fff!important}
+#app .dr-vet-room .dr-room-home .dr-owner-services-title{margin:0 0 10px;font-size:1rem;color:#1e3a8a;font-weight:750}
+@media(min-width:901px){
+ #app .dr-vet-room .dr-room-home[data-room-kind="vet"] .dr-hero{grid-template-columns:minmax(0,1.4fr) minmax(220px,1.1fr)}
+}
+/* The vet footer is a full-width sibling of the padded Home content. */
+#app .dr-vet-room .vr-stage>.dp-main:has(>[data-dr-vet-source-footer]){
+ --dr-vet-home-gutter:30px;
+ width:100%;max-width:none;padding-inline:0;
+}
+#app .dr-vet-room .vr-stage>.dp-main:has(>[data-dr-vet-source-footer])>.dr-room-home{
+ box-sizing:border-box;min-inline-size:0;width:100%;max-width:1440px;
+ margin-inline:auto;padding-inline:var(--dr-vet-home-gutter);
+}
+#app .dr-vet-room .dp-main>[data-dr-vet-source-footer]{
+ box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);flex:0 0 auto;
+ min-inline-size:0;width:100%;max-width:100%;margin:8px 0 0;padding:4px 0;
+ border:0;border-top:1px solid #d6e4ff;border-radius:0;
+}
+#app .dr-vet-room .dp-main>[data-dr-vet-source-footer] .dp-source-heading{
+ margin:0;padding:0 12px;min-inline-size:0;
+}
+#app .dr-vet-room .dp-main>[data-dr-vet-source-footer] .dp-source-heading h2{
+ border-radius:6px;padding:2px 7px;background:#e8f0ff;color:#1e3a8a;
+ font-size:.77rem;font-weight:800;line-height:1.25;
+}
+#app .dr-vet-room .dp-main>[data-dr-vet-source-footer] .dr-source-heading-suffix{display:none}
+#app .dr-vet-room .dp-main>[data-dr-vet-source-footer] .dp-source-window{
+ box-sizing:border-box;width:100%;min-inline-size:0;
+}
+#app .dr-vet-room .dp-main>[data-dr-vet-source-footer][data-enhanced]:not([data-paused="true"]) .dp-source-window:not(:focus-within){
+ mask-image:linear-gradient(to right,transparent,#000 14px,#000 calc(100% - 14px),transparent);
+}
+@media(min-width:901px){
+ #app .dr-vet-room .vr-layout:has([data-dr-vet-source-footer]){
+  block-size:100dvh;min-block-size:0;overflow:hidden;
+ }
+ #app .dr-vet-room .vr-layout:has([data-dr-vet-source-footer])>.vr-sidebar{
+  position:sticky;inset-block-start:0;max-block-size:100dvh;
+ }
+ #app .dr-vet-room .vr-stage:has(>.dp-main>[data-dr-vet-source-footer]){
+  display:flex;flex-direction:column;min-block-size:0;max-block-size:100dvh;
+ }
+ #app .dr-vet-room .vr-stage:has(>.dp-main>[data-dr-vet-source-footer])>.vr-topbar{flex-shrink:0}
+ #app .dr-vet-room .vr-layout .vr-stage>.dp-main:has(>[data-dr-vet-source-footer]){
+  display:flex;flex-direction:column;flex:1 1 0;block-size:auto;max-block-size:none;min-block-size:0;
+  padding-block-end:0;overflow:hidden auto;overscroll-behavior:contain;
+ }
+ #app .dr-vet-room .vr-stage>.dp-main:has(>[data-dr-vet-source-footer])>.dr-room-home{flex:1 0 auto}
+}
+@media(max-width:900px){
+ #app .dr-vet-room .vr-stage>.dp-main:has(>[data-dr-vet-source-footer]){--dr-vet-home-gutter:24px}
+}
+@media(max-width:650px){
+ #app .dr-vet-room .vr-stage>.dp-main:has(>[data-dr-vet-source-footer]){--dr-vet-home-gutter:16px}
+}
+@media(max-width:359px){
+ #app .dr-vet-room .vr-stage>.dp-main:has(>[data-dr-vet-source-footer]){--dr-vet-home-gutter:12px}
+}
+
+/* Calendar navigation stays visible; only event details depend on eligibility. */
+#app :is(.dr-owner-room,.dr-vet-room) .dr-home-top{display:grid;gap:10px;min-width:0}
+#app :is(.dr-owner-room,.dr-vet-room) .dr-home-top>.dr-hero{min-width:0}
+#app .dr-home-calendar-event[hidden]{display:none!important}
+#app .dr-home-calendar{display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0;padding:15px;border:1px solid #d6e4ff;border-radius:16px;background:linear-gradient(145deg,#fff 47%,#e8f0ff);color:#1e3a8a}
+#app .dr-home-calendar>.dr-home-calendar-label{margin:0;color:#2563eb;font-size:.78rem;font-weight:850}
+#app .dr-home-calendar .dr-home-calendar-event{display:grid;gap:5px;min-width:0;color:#1e3a8a;text-decoration:none}
+#app .dr-home-calendar .dr-home-calendar-event:hover strong{text-decoration:underline}
+#app .dr-home-calendar .dr-home-calendar-event time{width:fit-content;border-radius:7px;padding:2px 7px;background:#d6e4ff;color:#1d4ed8;font-weight:850;font-size:.8rem}
+#app .dr-home-calendar .dr-home-calendar-event strong{overflow-wrap:anywhere;word-break:keep-all;font-size:.96rem;line-height:1.35}
+#app .dr-home-calendar>.dr-home-calendar-caption{margin:0;color:#1d4ed8;font-size:.72rem}
+#app .dr-home-calendar .dr-home-calendar-more{width:fit-content;color:#fff;background:#1d4ed8;text-decoration:none;border-radius:8px;padding:5px 9px;font-weight:800;font-size:.74rem}
+#app .dr-home-calendar a:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+@media(min-width:901px){
+ #app :is(.dr-owner-room,.dr-vet-room) .dr-home-top:has(>.dr-home-calendar){grid-template-columns:minmax(0,1fr) clamp(175px,19%,250px)}
+}
+.dr-benefits-intro{display:grid;grid-template-columns:84px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px;margin:12px 0 16px;background:#f1f6ff;border:1px solid #d6e4ff;border-radius:15px;color:#1e3a8a}.dr-benefits-intro img{width:84px;height:60px;display:block;object-fit:cover;border-radius:9px}.dr-benefits-intro span{color:#2563eb;font-weight:750;font-size:.85rem}.dr-benefits-intro h2{font-size:1.1rem;line-height:1.35;margin:2px 0;color:#1e3a8a}.dr-benefits-intro p{font-size:.93rem;margin:4px 0 0;color:#1d4ed8;line-height:1.4}.dr-benefits-intro a{text-align:center;justify-self:end;text-decoration:none;white-space:normal}@media(max-width:620px){.dr-benefits-intro{grid-template-columns:64px minmax(0,1fr);gap:9px}.dr-benefits-intro img{width:64px;height:58px}.dr-benefits-intro a{grid-column:1/-1;justify-self:stretch}}
+
+#app .dr-home-calendar-actions{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+#app .dr-home-calendar-actions .dr-home-calendar-more{min-height:36px;display:inline-flex;align-items:center}
+#app .dr-home-calendar-actions .dr-home-calendar-register{background:#fff;color:#1d4ed8;border:1px solid #a8c5fb}
+@media(max-width:900px){#app .dr-home-calendar-actions .dr-home-calendar-more{min-height:44px}}
+/* Restore the clinical Home rhythm. Only remove the artificial blank space above the provider strip on PC. */
+@media(min-width:901px){
+ #app .dr-owner-room .dr-room-home>[data-dp-source-strip][data-edge-ready]:last-child{margin-block-start:6px}
+ #app .dr-vet-room .vr-stage>.dp-main:has(>[data-dr-vet-source-footer])>.dr-room-home{flex-grow:0}
+ #app .dr-vet-room .dp-main>[data-dr-vet-source-footer]{margin-block-start:6px}
+}
+
+/* Desktop Home only: conserve whitespace without shrinking or moving any module. */
+@media(min-width:901px){
+ #app .dr-owner-room .hzip-app .dp-main[data-current-page="home"]:has(.dr-room-home){min-block-size:calc(100dvh - 86px)}
+ #app :is(.dr-owner-room,.dr-vet-room) .dp-main[data-current-page="home"] .dr-room-home .dr-quick-nav{margin-block-start:12px}
+ #app :is(.dr-owner-room,.dr-vet-room) .dp-main[data-current-page="home"] .dr-room-home .dr-public-stats{margin-block-start:13px}
+ #app :is(.dr-owner-room,.dr-vet-room) .dp-main[data-current-page="home"] .dr-room-home .dr-benefits-intro{margin-block:8px 10px}
+ #app :is(.dr-owner-room,.dr-vet-room) .dp-main[data-current-page="home"] .dr-room-home .dr-owner-service-section{margin-block:12px 4px}
+ #app :is(.dr-owner-room,.dr-vet-room) .dp-main[data-current-page="home"] .dr-room-home .dr-owner-service-grid{row-gap:9px}
+ #app .dr-owner-room .dp-main[data-current-page="home"] .dr-room-home>[data-dp-source-strip][data-edge-ready]:last-child{margin-block-start:6px}
+}
+
+/* Keep the original links in their original DOM, without relying on a new mount. */
+@media(min-width:901px) and (min-height:540px){
+ #app :is(.dr-owner-room,.dr-vet-room) .dp-main[data-current-page="home"]:has(.dr-room-home){padding-block-end:78px}
+ #app .dr-vet-room .vr-layout .vr-stage>.dp-main[data-current-page="home"]:has(>[data-dr-vet-source-footer]){padding-block-end:78px}
+ #app :is(.dr-owner-room,.dr-vet-room) .dp-main[data-current-page="home"] :is(.dr-room-home>[data-dp-source-strip],[data-dr-vet-source-footer]){
+  position:fixed;inset:auto 0 0 238px;z-index:7;display:grid;grid-template-columns:minmax(0,1fr);
+  width:auto;max-width:none;min-block-size:0;margin:0;padding:4px 0;border:0;border-top:1px solid #d6e4ff;border-radius:0;background:#e8f0ff;
+ }
+ #app :is(.dr-owner-room,.dr-vet-room) .dp-main[data-current-page="home"] :is(.dr-room-home>[data-dp-source-strip],[data-dr-vet-source-footer]) .dp-source-heading{
+  position:relative;inset:auto;width:auto;height:auto;margin:0 0 2px;padding-inline:12px;clip-path:none;overflow:visible;
+ }
+ #app :is(.dr-owner-room,.dr-vet-room) .dp-main[data-current-page="home"] :is(.dr-room-home>[data-dp-source-strip],[data-dr-vet-source-footer]) .dp-source-heading h2{
+  position:static;width:auto;height:auto;clip-path:none;overflow:visible;
+ }
+}
+
+/* Calendar spotlight: use the room's existing column; no other Home rules change. */
+#app .dr-home-top>.dr-home-calendar{
+ justify-content:flex-start;gap:10px;padding:15px;
+ background:linear-gradient(155deg,#f1f6ff 0,#fff 62%);border-color:#a8c5fb;
+}
+#app .dr-home-calendar-heading{display:grid;gap:4px;margin:0;padding:0;background:transparent;border:0}
+#app .dr-home-calendar-heading .dr-home-calendar-kicker{color:#2563eb;font-size:.78rem;font-weight:800}
+#app .dr-home-calendar-heading .dr-home-calendar-label{margin:0;font-size:clamp(1.14rem,1.7vw,1.45rem);letter-spacing:-.035em;line-height:1.28;word-break:keep-all;color:#1e3a8a}
+#app .dr-home-calendar>.dr-home-calendar-caption{font-size:.9rem;line-height:1.4}
+#app .dr-home-calendar .dr-home-calendar-event{gap:6px;border:1px solid #d6e4ff;background:#fff;border-radius:10px;padding:9px}
+#app .dr-home-calendar .dr-home-calendar-event[hidden],
+#app .dr-home-calendar:not(:has(>[data-dr-event-detail]:not([hidden]))):has(>.dr-home-calendar-public:not([hidden]))>.dr-home-calendar-caption{display:none!important}
+#app .dr-home-calendar .dr-home-calendar-event time{font-size:.9rem}
+#app .dr-home-calendar .dr-home-calendar-event strong{font-size:1rem;line-height:1.35}
+#app .dr-home-calendar .dr-home-calendar-public>span{color:#1d4ed8;font-size:.82rem;line-height:1.32}
+#app .dr-home-calendar .dr-home-calendar-actions{gap:6px;margin-top:1px}
+#app .dr-home-calendar-actions .dr-home-calendar-more{justify-content:center;text-align:center;padding-inline:9px;font-size:.85rem;flex:1 1 72px}
+@media(min-width:1220px){
+ #app :is(.dr-owner-room,.dr-vet-room) .dr-home-top:has(>.dr-home-calendar){grid-template-columns:minmax(0,1fr) clamp(220px,25%,300px)}
+}
+#app .dr-home-calendar .dr-home-calendar-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+#app .dr-home-calendar-actions .dr-home-calendar-more{width:100%;box-sizing:border-box;word-break:keep-all}
+
+/* Keep both calendar actions easy to read and anchored to the card's lower edge. */
+#app .dr-home-top>.dr-home-calendar>.dr-home-calendar-actions{margin-block-start:auto;padding-block-start:6px}
+#app .dr-home-top>.dr-home-calendar>.dr-home-calendar-actions .dr-home-calendar-more{min-height:46px;font-size:.96rem;line-height:1.22}
+
+#app .dr-home-calendar-topline{display:flex;justify-content:space-between;align-items:center;gap:6px}
+#app .dr-home-calendar-topline>a{color:#1d4ed8;font-weight:800;font-size:.83rem;text-decoration:underline;text-underline-offset:.22em;white-space:nowrap;padding-block:3px}
+#app .dr-home-calendar .dr-home-calendar-public{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:7px}
+#app .dr-home-calendar .dr-home-calendar-public>time{align-self:start;white-space:nowrap}
+#app .dr-home-calendar .dr-home-calendar-public>span{grid-column:2}
+
+/* Limit title height in the Home preview only. The linked detail keeps the complete title. */
+#app .dr-home-top>.dr-home-calendar .dr-home-calendar-event>strong{
+ display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;min-width:0;max-block-size:2.7em;overflow:hidden;
+}
+#app .dr-home-top>.dr-home-calendar:has(>[data-dr-event-detail]:not([hidden]))>.dr-home-calendar-caption{display:none}
+
+/* Desktop clinical Home: fit four calendar dates without widening the hero. */
+@media(min-width:901px){
+ #app :is(.dr-owner-room,.dr-vet-room) .dr-home-top>.dr-home-calendar{gap:6px}
+ #app .dr-home-top>.dr-home-calendar>.dr-home-calendar-event{
+  grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px;padding:4px 8px;min-block-size:31px;box-sizing:border-box;
+ }
+ #app .dr-home-top>.dr-home-calendar>.dr-home-calendar-event>time{align-self:center;white-space:nowrap;font-size:.82rem}
+ #app .dr-home-top>.dr-home-calendar>.dr-home-calendar-event>strong{
+  display:block;white-space:nowrap;text-overflow:ellipsis;max-block-size:none;font-size:.93rem;
+ }
+}
+@media(max-width:900px){
+ #app .dr-home-calendar>[data-dr-public-event]~[data-dr-public-event]~[data-dr-public-event],
+ #app .dr-home-calendar>[data-dr-event-detail]:not([hidden])~[data-dr-public-event]~[data-dr-public-event]{display:none}
+}
+
+/* Current member-room page stays visible after pointer or keyboard focus leaves. */
+#app .dr-refreshed-room .dr-side-nav .dr-side-link[aria-current="page"]{background:#2563eb;color:#fff;box-shadow:inset 3px 0 #d6e4ff;font-weight:750}
+#app .dr-refreshed-room .dr-side-nav .dr-side-link[aria-current="page"] .dp-icon{color:currentColor}
+
+/* Give actionable home cards and buttons an immediate pointer cue without changing layout. */
+@media(hover:hover){
+ #app .dr-refreshed-room :is(.dr-room-home,.dp25-home-info) :is(a[href],button,[role="button"],summary):not([disabled]):not([aria-disabled="true"]):hover{box-shadow:inset 0 0 0 2px #3b82f6;filter:brightness(.94)}
+ #app .dr-refreshed-room :is(.dr-room-home,.dp25-home-info) :is(a.dr-public-stat,.dr-owner-service-tile,.dr-quick-link,.dr-card-action):not([disabled]):hover{background:#e8f0ff;border-color:#6fa3f7}
+}
+#app .dr-refreshed-room :is(.dr-room-home,.dp25-home-info) :is(a[href],button,[role="button"],summary):not([disabled]):not([aria-disabled="true"]):active{box-shadow:inset 0 0 0 2px #2563eb;filter:brightness(.87)}
+
+/* The Home ticker stays compact so it does not sit over the last service row. */
+#app :is(.dr-owner-room,.dr-vet-room) .dp-main[data-current-page="home"] :is(.dr-room-home>[data-dp-source-strip],[data-dr-vet-source-footer]) .dp-source-heading h2{
+ font-size:.75rem;line-height:1.2;margin:0;padding:2px 6px;
+}
+#app :is(.dr-owner-room,.dr-vet-room) .dr-room-home :is(.dr-owner-tile-copy>strong,.dr-owner-tile-caption,.dr-public-stat>span){
+ min-inline-size:0;max-inline-size:100%;white-space:normal;overflow-wrap:anywhere;text-overflow:clip;
+}
+@media(min-width:901px) and (min-height:540px){
+ #app :is(.dr-owner-room,.dr-vet-room) .dp-main[data-current-page="home"]:has(.dr-room-home),
+ #app .dr-vet-room .vr-layout .vr-stage>.dp-main[data-current-page="home"]:has(>[data-dr-vet-source-footer]){
+  padding-block-end:52px;scroll-padding-block-end:52px;
+ }
+ #app :is(.dr-owner-room,.dr-vet-room) .dp-main[data-current-page="home"] :is(.dr-room-home>[data-dp-source-strip],[data-dr-vet-source-footer]){
+  grid-template-columns:max-content minmax(0,1fr);align-items:center;column-gap:4px;padding-block:3px;
+ }
+ #app :is(.dr-owner-room,.dr-vet-room) .dp-main[data-current-page="home"] :is(.dr-room-home>[data-dp-source-strip],[data-dr-vet-source-footer]) .dp-source-heading{
+  margin:0;padding-inline:10px 4px;
+ }
+ #app :is(.dr-owner-room,.dr-vet-room) .dp-main[data-current-page="home"] :is(.dr-room-home>[data-dp-source-strip],[data-dr-vet-source-footer]) .dp-source-row a{
+  font-size:.8rem;line-height:1.25;padding-block:5px;
+ }
+}
+
+/* Approved Home footer remains untouched. Category views reuse its compact height and links. */
+[data-dr-owner-category-source]{display:none}
+@media(min-width:901px) and (min-height:540px){
+ #app .dr-owner-room .dp-main:not([data-current-page="home"],[data-current-page="category"]):not(:has([data-front-workspace]:not([hidden])))+[data-dr-owner-category-source]{
+  display:block;position:fixed;inset:auto 0 0 238px;z-index:7;
+ }
+ #app .dr-owner-room .dp-main:not([data-current-page="home"],[data-current-page="category"]):not(:has([data-front-workspace]:not([hidden]))):has(+[data-dr-owner-category-source]){
+  padding-block-end:52px;scroll-padding-block-end:52px;
+ }
+ #app .dr-owner-room [data-dr-owner-category-source]>[data-dp-source-strip]{
+  box-sizing:border-box;display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;column-gap:4px;
+  width:100%;margin:0!important;padding:3px 0;border:0;border-top:1px solid #d6e4ff;border-radius:0;background:#e8f0ff;
+ }
+ #app .dr-owner-room [data-dr-owner-category-source] .dp-source-heading{margin:0;padding-inline:10px 4px}
+ #app .dr-owner-room [data-dr-owner-category-source] .dp-source-heading h2{
+  font-size:.75rem;font-weight:800;line-height:1.2;margin:0;padding:2px 6px;border-radius:6px;background:#e8f0ff;color:#1e3a8a;
+ }
+ #app .dr-owner-room [data-dr-owner-category-source] .dp-source-row a{font-size:.8rem;line-height:1.25;padding-block:5px}
+ #app .dr-owner-room .dp-main:has(+[data-dr-owner-category-source]) .dp25-home-info>.dp-source-list{display:none!important}
+ #app .dr-owner-room .dp-main:has(+[data-dr-owner-category-source]) [data-pinned-care-service] iframe{max-block-size:max(18rem,calc(100dvh - 5.5rem - 44px))}
+}
+
+/* Long hospital names stay readable in the owner header. */
+#app :is(.dr-owner-room,.dr-owner-header-small) .dr-owner-card .dp-compact-identity strong{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;word-break:keep-all;line-height:1.25}
+
+/* Owner recruiting only: fill the rail right of the sidebar, stopping at the fixed footer. */
+#app .dr-owner-room .dp-main:has(>[data-owner-view]:not([hidden])>[data-owner-jobs-wide]){
+ box-sizing:border-box;width:100%!important;max-width:none!important;margin-inline:0!important;
+ padding:0!important;min-width:0!important
+}
+#app .dr-owner-room .dp-main>[data-owner-view]:not([hidden]):has(>[data-owner-jobs-wide]),
+#app .dr-owner-room [data-owner-jobs-wide]{
+ box-sizing:border-box;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;min-width:0
+}
+#app .dr-owner-room .dp-main [data-owner-jobs-wide]>iframe{border-radius:0!important;max-block-size:none!important}
+
+/* Regional benefits mirrors the recruitment width without moving the main sidebar. */
+#app .dr-owner-room .dp-main:has(>[data-owner-view]:not([hidden])>[data-room-public-search=regionalBenefits]){
+ box-sizing:border-box;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;min-width:0!important
+}
+#app .dr-owner-room .dp-main>[data-owner-view]:not([hidden]):has(>[data-room-public-search=regionalBenefits]),
+#app .dr-owner-room [data-room-public-search=regionalBenefits]{
+ box-sizing:border-box;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;min-width:0
+}
+#app .dr-owner-room [data-room-public-search=regionalBenefits]>iframe{max-block-size:none!important}
+#app .dr-owner-room [data-room-public-search=regionalBenefits]>.dp-regional-standalone{display:none!important}
+
+/* Owner destinations outside the primary tile set. */
+#app .dr-refreshed-room .dr-owner-tools {
+ display:grid;grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));
+ gap:8px;padding-block:14px;min-width:0
+}
+#app .dr-refreshed-room .dr-owner-tools .dr-catalog-link {
+ display:flex;align-items:center;gap:8px;min-height:48px;padding:10px 12px;
+ border:1px solid var(--dr-line);border-radius:12px;background:white;color:#1e3a8a;
+ font-size:15px;font-weight:700;line-height:1.45;word-break:keep-all
+}
+#app .dr-refreshed-room .dr-owner-tools svg{width:20px;height:20px;flex-shrink:0}
+#app .dr-refreshed-room .dr-owner-tools a:is(:focus-visible,:hover){outline:2px solid #2563eb}

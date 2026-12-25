@@ -1,0 +1,54 @@
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;color:#f1f6ff;background:#0b1324;font-size:17px;line-height:1.65}
+*{box-sizing:border-box}
+body{margin:0}
+[hidden]{display:none!important}
+main,#admin-access-gate{max-width:900px;margin:0 auto;padding:32px 24px 64px}
+nav{display:flex;justify-content:space-between;gap:16px;margin-bottom:32px}
+a{color:#d6e4ff;text-underline-offset:4px}
+h1{font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.3;margin:.25em 0 .6em}
+h2{font-size:1.25rem;margin:.25em 0 .8em}
+p{margin:.5em 0 1em}
+header>p:last-child{color:#d6e4ff;max-width:46rem}
+.eyebrow{font-size:.85rem;font-weight:700;letter-spacing:.03em;color:#a8c5fb}
+#tnk-policy-panel{margin-top:28px}
+#tnk-policy-panel form,#tnk-policy-panel fieldset{min-width:0}
+.tnk-policy-fields{padding:12px 20px;border:1px solid #1d4ed8;border-radius:16px;background:#1e3a8a;margin:20px 0}
+.tnk-policy-refresh{margin:8px 0 16px}
+.tnk-policy-saved-at,.tnk-policy-input-note,.tnk-policy-total-note{color:#a8c5fb;font-size:.9rem}
+#tnk-policy-panel input[aria-invalid="true"]{border-color:#ffadb9}
+#tnk-policy-panel fieldset{border:1px solid #1d4ed8;border-radius:16px;padding:20px;margin:20px 0;background:#1e3a8a}
+#tnk-policy-panel legend{font-weight:700;padding:0 8px;color:#d6e4ff}
+#tnk-policy-panel label{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:14px 0;color:#f1f6ff}
+#tnk-policy-panel input{width:140px;max-width:42%;padding:12px;border:1px solid #2563eb;border-radius:9px;background:#0b1324;color:#fff;font:inherit;text-align:right}
+#tnk-policy-panel input:disabled{opacity:.65}
+button{font:inherit;font-weight:700;cursor:pointer;border:1px solid #a8c5fb;border-radius:10px;padding:12px 18px;background:#3b82f6;color:#fff;min-height:48px}
+button+button{margin-left:10px}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #a8c5fb;outline-offset:3px}
+#tnk-policy-panel [role="status"]{min-height:1.65em;color:#d6e4ff;white-space:pre-line;overflow-wrap:anywhere}
+#tnk-policy-panel output{font-weight:700;color:#d6e4ff}
+.tnk-policy-actions{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+.tnk-policy-actions button+button{margin-left:0}
+.tnk-policy-meta,.tnk-policy-hint{color:#a8c5fb;font-size:.9rem}
+.tnk-policy-total{padding:16px 18px;border-radius:12px;background:#1e3a8a;border:1px solid #2563eb;margin:18px 0}
+.admin-access-actions{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:24px}
+@media(max-width:520px){:root{font-size:16px}main,#admin-access-gate{padding:24px 18px 48px}nav{margin-bottom:24px}#tnk-policy-panel fieldset{padding:16px}#tnk-policy-panel input{width:112px}#tnk-policy-panel label{gap:10px}.tnk-policy-actions button{flex:1 1 150px}}
+.tnk-overview{margin:28px 0 38px;padding-bottom:28px;border-bottom:1px solid #1d4ed8}
+.tnk-overview-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.tnk-overview-heading h2{margin:0}
+.tnk-overview [role="status"]{color:#d6e4ff;min-height:1.65em}
+.tnk-overview-control{display:flex;flex-wrap:wrap;gap:12px 24px;padding:14px 18px;border:1px solid #2563eb;border-radius:12px;background:#1e3a8a}
+.tnk-overview-control span,.tnk-overview-note{color:#a8c5fb;font-size:.9rem}
+.tnk-overview-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.tnk-overview-metrics>div{padding:16px;border:1px solid #1d4ed8;border-radius:14px;background:#1e3a8a;min-width:0}
+.tnk-overview-metrics dt{font-size:.9rem;color:#d6e4ff}
+.tnk-overview-metrics dd{margin:6px 0 0;font-size:1.4rem;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tnk-overview-points{border-collapse:collapse;width:100%;table-layout:fixed;margin:20px 0}
+.tnk-overview-points caption{font-weight:700;text-align:left;padding-bottom:10px}
+.tnk-overview-points th,.tnk-overview-points td{padding:10px 12px;border-bottom:1px solid #1d4ed8;text-align:left;overflow-wrap:anywhere}
+.tnk-overview-points td,.tnk-overview-points thead th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.tnk-overview-points th:first-child{width:38%}
+.tnk-overview-times{font-size:.9rem;color:#d6e4ff}
+.tnk-overview-times>div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0}
+.tnk-overview-times dd{margin:0}
+@media(max-width:620px){.tnk-overview-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.tnk-overview-metrics>div{padding:14px}.tnk-overview-control{display:grid;gap:4px}}

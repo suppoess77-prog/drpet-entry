@@ -1,0 +1,30 @@
+.dp-service-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.3rem;
+  padding: 1rem 0;
+  border-block-start: 1px solid #d6e4ff;
+}
+.dp-service-nav a {
+  color: #2563eb;
+  font: 650 1rem/1.6 system-ui, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  padding-block: .3rem;
+}
+.dp-service-nav a:hover { color: #1d4ed8; }
+.service-guide {
+  margin: 0; padding: 1.25rem;
+  background: #f5f7fc; color: #23283f;
+  font: 1rem/1.65 system-ui, sans-serif;
+  word-break: keep-all;
+}
+.service-guide main { max-width: 46rem; margin: 0 auto; }
+.service-guide header { padding: .75rem 0 1rem; }
+.service-guide header a { display: inline-flex; align-items: center; gap: .5rem; font-weight: 750; }
+.service-guide a { color: #2563eb; text-underline-offset: .2em; }
+.service-guide h1 { line-height: 1.2; margin: 1.3rem 0 .8rem; font-size: clamp(1.8rem, 5vw, 2.8rem); }
+.service-guide h2 { margin: 1.75rem 0 .5rem; font-size: 1.2rem; }
+.service-guide ul { padding-left: 1.4rem; }
+.service-guide li { padding-block: .2rem; }
+.service-guide .dp-service-nav { margin-top: 2rem; }

@@ -1,0 +1,23 @@
+[data-national-industry]{min-width:0;overflow-wrap:anywhere}
+.national-industry-coverage{padding:12px 14px;background:var(--brand-soft);border-radius:8px;font-weight:650}
+.national-industry-categories{flex-wrap:wrap;overflow:visible;margin:12px 0 22px}
+.national-industry-categories button{flex:1 1 145px;white-space:normal;min-height:50px}
+.national-industry-categories span{display:block;font-size:12px;font-weight:500}
+.national-industry-search{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) auto;align-items:end;gap:10px;margin:12px 0}
+.national-industry-search label{display:grid;gap:4px;min-width:0;font-weight:650}
+.national-industry-search input,.national-industry-search select,.national-industry-search button,
+.national-industry-pages button,[data-national-local],[data-national-return],[data-national-retry]{min-height:44px;padding:8px 10px;border:1px solid var(--pi-line);border-radius:7px;background:white;color:var(--pi-ink);font:inherit}
+.national-industry-search input,.national-industry-search select{width:100%;min-width:0}
+.national-industry-search button{background:var(--pi-green);color:white;font-weight:650}
+.national-industry-pages{display:flex;align-items:center;justify-content:center;gap:12px;margin:20px 0}
+.national-industry-pages button:disabled,.national-industry-search select:disabled{opacity:.55}
+.national-industry-card .pi-vendor-detail{margin-top:12px}
+[data-national-industry] .pi-provenance{margin-top:24px}
+@media(max-width:620px){
+ .national-industry-search{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .national-industry-search label:first-child,.national-industry-search button{grid-column:1/-1}
+}
+@media(max-width:420px){
+ [data-national-industry] .pi-grid{grid-template-columns:minmax(0,1fr)}
+ .national-industry-categories button{flex:1 1 30%;min-width:84px;padding:8px 4px}
+}

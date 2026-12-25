@@ -1,0 +1,30 @@
+export const UUID=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+export const REQUEST_STATUS={DRAFT:'작성 중',OPEN:'운영 검토 중',CHANGES_REQUESTED:'보완 요청',REVIEWED:'기업 제안 대기',CONNECTED:'지원 연결',PROVIDED:'제공 확인 대기',CONFIRMED:'수령·활동 확인',COMPLETED:'완료',CANCELLED:'취소',REJECTED:'검토 종료'};
+export const PROPOSAL_STATUS={DRAFT:'초안',PROPOSED:'제안 도착',SELECTED:'진행 희망',REJECTED:'선택 종료',CONNECTED:'연결 완료',PROVIDED:'제공 완료',COMPLETED:'완료',CANCELLED:'취소'};
+export const CAPS={READ:'요청 요약 열람',PROPOSE:'지원 제안',MATCH:'연결·제공 진행'};
+export function supportEntry(href){const q=new URL(href).searchParams,out={view:'requests'};const view=q.get('view')||q.get('supportView');if(['requests','create','enterprise','admin'].includes(view))out.view=view;for(const key of ['supportId','enterpriseId','hospitalId'])if(q.getAll(key).length===1&&UUID.test(q.get(key)||''))out[key]=q.get(key).toLowerCase();if(out.view==='create'&&q.getAll('programType').length===1&&q.get('programType')==='PRODUCT_DEMO')out.programType='PRODUCT_DEMO';return out;}
+export function supportUrl(entry={}){const q=new URLSearchParams();if(['requests','create','enterprise','admin'].includes(entry.view))q.set('view',entry.view);for(const key of ['supportId','enterpriseId','hospitalId'])if(UUID.test(entry[key]||''))q.set(key,entry[key]);if(entry.view==='create'&&entry.programType==='PRODUCT_DEMO')q.set('programType','PRODUCT_DEMO');return '/unified-1225/support-center/'+(q.size?'?'+q:'');}
+export function supportLogin(entry={}){const q=new URLSearchParams({community:'1',view:'support-center',supportView:['requests','create','enterprise','admin'].includes(entry.view)?entry.view:'requests'});for(const k of ['supportId','enterpriseId','hospitalId'])if(UUID.test(entry[k]||''))q.set(k,entry[k]);if(entry.view==='create'&&entry.programType==='PRODUCT_DEMO')q.set('programType','PRODUCT_DEMO');return '/unified-1225/login/?'+q;}
+export function supportError(error){const messages={SUPPORT_REQUEST_FORBIDDEN:'현재 회원·소속 권한으로 확인할 수 없는 요청입니다.',SUPPORT_SUBJECT_FORBIDDEN:'이 명의로 지원을 요청할 권한이 없습니다.',SUPPORT_GRANT_REQUIRED:'이 요청의 이용 권한이 없거나 기간이 종료되었습니다. 운영팀에 문의해 주세요.',SUPPORT_COMPANY_FORBIDDEN:'현재 이용할 수 있는 기업을 선택해 주세요.',SUPPORT_STATE_CHANGED:'진행 상태가 변경되었습니다. 최신 내용을 다시 확인해 주세요.',SUPPORT_SELECTION_EXISTS:'이미 진행 희망 제안이 있습니다. 현재 선택을 먼저 확인해 주세요.',SUPPORT_PROPOSAL_EXISTS:'이 기업이 등록한 제안이 있습니다. 기존 제안을 열어 주세요.',SUPPORT_AGENT_FORBIDDEN:'현재 소속과 제안 권한이 확인된 담당자를 선택해 주세요.',SUPPORT_OFFER_UNAVAILABLE:'현재 공개·승인된 우리 기업 상품이나 캠페인만 연결할 수 있습니다.',SUPPORT_CHAT_UNAVAILABLE:'현재 참여 상태로 대화를 열 수 없습니다. 문의함에서 진행 상태를 확인해 주세요.',SUPPORT_CHAT_ASSIGNMENT_CHANGED:'연결된 대화와 현재 담당자가 다릅니다. 운영팀 문의로 이어 주세요.',SUPPORT_FILE_FORBIDDEN:'현재 공유할 수 있는 자료를 선택해 주세요.',SUPPORT_FILE_LIMIT:'요청 또는 제안당 자료는 최대 10개입니다.',SUPPORT_INVALID_TERMS:'무료는 0원, 유료는 협의 금액과 이용 기간을 입력해 주세요.',SUPPORT_INVALID_TIME:'유효한 날짜와 권한 기간을 확인해 주세요.',SUPPORT_INVALID_SELECTION:'필요한 항목을 중복 없이 선택해 주세요.',SUPPORT_REQUEST_CONFLICT:'같은 처리 번호의 입력이 달라졌습니다. 내용을 새로 확인해 주세요.',WORKSPACE_VERSION_CHANGED:'다른 화면에서 내용이 변경되었습니다. 최신 내용을 다시 확인해 주세요.',ORG_PERMISSION_REQUIRED:'조직에서 이 기능을 사용할 권한이 변경되었습니다.'};return messages[error?.code]||(/^[A-Z_]+$/.test(error?.message||'')?'현재 권한과 진행 상태를 다시 확인해 주세요.':error?.message)||'연결을 확인한 뒤 다시 시도해 주세요.';}
+export function activeSupportCaps(grants,enterpriseId,now=Date.now()){const caps=new Set();for(const g of grants||[]){if(g.enterpriseId!==enterpriseId||g.revokedAt||!Number.isFinite(Date.parse(g.startsAt))||!Number.isFinite(Date.parse(g.expiresAt))||Date.parse(g.startsAt)>now||Date.parse(g.expiresAt)<=now)continue;for(const c of g.capabilities||[])if(Object.hasOwn(CAPS,c))caps.add(c);}return caps;}
+export function canWriteSupport(context,request){if(request.subjectType==='PERSON')return request.requesterPersonId===context.personId&&context.canPersonalRequest===true;return request.subjectType==='HOSPITAL'&&(context.hospitals||[]).some(h=>h.hospitalId===request.hospitalId&&h.canWrite===true);}
+export function assertSupportContext(value){if(!value||!UUID.test(value.personId||'')||!Array.isArray(value.hospitals)||!Array.isArray(value.enterprises)||!Array.isArray(value.needTypes)||!Array.isArray(value.programTypes)||!Array.isArray(value.categories))throw Error('지원센터 정보를 확인하지 못했습니다.');return value;}
+export function dateText(value){if(!value)return '일정 협의';const date=new Date(value);return Number.isFinite(date.getTime())?date.toLocaleDateString('ko-KR'):'일정 확인';}
+export function toDayTime(value,end=false){if(!value)return null;if(!/^\d{4}-\d{2}-\d{2}$/.test(value))throw Error('날짜를 확인해 주세요.');const d=new Date(value+(end?'T23:59:59+09:00':'T12:00:00+09:00'));if(!Number.isFinite(d.getTime()))throw Error('날짜를 확인해 주세요.');return d.toISOString();}
+export function intentKey(previous,operation,payload){const signature=JSON.stringify([operation,payload]);return previous?.signature===signature?previous:{signature,id:crypto.randomUUID()};}
+export function mergeRows(previous,next,key='id'){const rows=new Map();for(const row of [...previous,...next])if(UUID.test(row?.[key]||''))rows.set(row[key],row);return [...rows.values()];}
+
+// Entry intent is presentation only. Existing READ/PROPOSE/WRITE checks remain authoritative.
+export function supportWorkspace(entry,context,{companyIntent=false,embeddedOwner=false}={}){
+ const companies=Array.isArray(context?.enterprises)?context.enterprises:[];
+ const hospitals=Array.isArray(context?.hospitals)?context.hospitals:[];
+ const canRequest=context?.canPersonalRequest===true||hospitals.some(h=>h.canWrite===true);
+ const companyMode=!embeddedOwner&&companies.length>0&&(companyIntent||entry.view==='enterprise'||(!canRequest&&hospitals.length===0));
+ const validCompany=companies.some(e=>e.enterpriseId===entry.enterpriseId);
+ const enterpriseId=validCompany?entry.enterpriseId:companies.length===1?companies[0].enterpriseId:undefined;
+ if(companyMode&&entry.view!=='admin'){
+  if(entry.view==='enterprise')return {companyMode,canRequest,entry:{...entry,enterpriseId}};
+  return {companyMode,canRequest,entry:{view:'enterprise',enterpriseId}};
+ }
+ return {companyMode,canRequest,entry:entry.view==='create'&&!canRequest?{view:'requests'}:entry};
+}

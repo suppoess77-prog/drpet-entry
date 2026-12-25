@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://clgpzcjmchuingefjqfy.supabase.co; form-action 'none'; base-uri 'none'; object-src 'none'"><script src="/unified-1225/__preview-guard.js" data-dp-preview-guard></script><meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0b1324">
+  <meta name="description" content="반려동물의 건강과 일상 기록을 관리하는 닥터펫 보호자 건강수첩입니다."><title>내 건강수첩 | 닥터펫</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="notebook.css">
+  <script type="module" src="notebook.mjs"></script>
+<link rel="stylesheet" href="/unified-1225/shared/drpet-2026-theme.css?v=20261225-unified1" data-drpet-2026-theme></head>
+<body>
+  <header class="site-header">
+    <div class="site-width">
+      <a class="wordmark" href="../">Doctorpet</a>
+    </div>
+  </header>
+  <main class="site-width notebook">
+    <a class="back-link" href="../">보호자 건강관리실</a>
+    <h1>내 건강수첩</h1>
+    <section class="service notebook-account" aria-labelledby="account-heading">
+      <h2 id="account-heading">보호자 로그인</h2>
+      <p id="account-status" role="status">로그인 화면을 불러오고 있습니다.</p>
+      <form id="login-form" method="post" hidden>
+        <label>이메일 <input name="email" type="email" autocomplete="username" required></label>
+        <label>비밀번호 <input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary-action" type="submit">로그인</button>
+      </form>
+      <button class="secondary-action" id="logout" type="button" hidden>로그아웃</button>
+    </section>
+    <section class="service notebook-content" id="notebook-panel" aria-label="내 건강수첩 기록" hidden></section>
+    <noscript>건강수첩 로그인에 JavaScript가 필요합니다.</noscript>
+  </main>
+</body>
+</html>

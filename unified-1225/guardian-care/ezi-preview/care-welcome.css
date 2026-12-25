@@ -1,0 +1,70 @@
+/* Only the welcome page uses this skin. The chat document has its own styles. */
+body[data-welcome] {
+ --care-home-accent:#2563eb;--care-home-deep:#1e3a8a;--care-home-soft:#e8f0ff;--care-home-line:#a8c5fb;
+ background:#fdfcff;color:#0b1324;font-family:"Pretendard Variable",Pretendard,"Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;
+ word-break:keep-all;overflow-wrap:anywhere;
+}
+body[data-welcome] .wrap{width:min(100% - 24px,760px);margin-inline:auto}
+body[data-welcome] [hidden]{display:none!important}
+body[data-welcome] .direct-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:10px}
+body[data-welcome] .direct-hero{
+ gap:8px;padding:12px!important;background:linear-gradient(135deg,#fbfaff 10%,#f1f6ff 70%,#e8f0ff);
+ color:var(--care-home-deep);border:1px solid var(--care-home-line);border-radius:16px;
+}
+.welcome-topline{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 7px}
+body[data-welcome] .welcome-topline>small{color:var(--care-home-deep);font-size:.84rem;font-weight:800;letter-spacing:-.025em}
+body[data-welcome] :is(.welcome-topline #welcome-home,.dp-view-actions>.dp-fullview:not(.dp-fixed-after-scroll)){
+ background:#fff;border:1px solid var(--care-home-line);color:var(--care-home-deep);border-radius:8px;
+ font-family:inherit;font-size:.76rem;font-weight:750;line-height:1.2;text-decoration:none;white-space:nowrap;
+}
+body[data-welcome] #welcome-home{display:inline-flex;align-items:center;min-height:36px;padding:5px 8px;font-size:.74rem;font-weight:750}
+body[data-welcome] .welcome-topline .dp-view-actions{gap:5px}
+body[data-welcome] .direct-hero h1{margin:0;font-size:clamp(1.25rem,5vw,2rem)!important;line-height:1.15;letter-spacing:-.055em;font-weight:850}
+.welcome-banner{position:relative;isolation:isolate;height:clamp(136px,39vw,242px);margin:0;border-radius:12px;overflow:hidden;background:#b8bcc5}
+.welcome-banner img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 37%}
+.welcome-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b1324ed 0%,#0b1324b0 22%,transparent 68%);pointer-events:none}
+.welcome-banner figcaption{position:absolute;z-index:1;inset:auto 12px 10px;color:#fff;font-size:clamp(.98rem,4.3vw,1.45rem);font-weight:820;line-height:1.2;letter-spacing:-.043em;text-wrap:balance}
+body[data-welcome] .direct-hero .welcome-intro p{margin:0;font-size:.87rem;line-height:1.4;color:#1d4ed8}
+body[data-welcome] .direct-hero .welcome-intro .welcome-hours{margin-top:4px;color:#55617a;font-size:.77rem}
+body[data-welcome] .direct-panel{padding:12px;border-color:var(--care-home-line);border-radius:16px}
+body[data-welcome] .direct-panel h2{margin:0 0 3px;color:var(--care-home-deep);font-weight:820;letter-spacing:-.035em;font-size:1.12rem}
+body[data-welcome] .direct-hint{margin:0 0 8px;color:#55617a;font-size:.85rem;line-height:1.42}
+.welcome-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+body[data-welcome] .welcome-grid label{display:grid;gap:3px;margin:0;min-width:0;font-size:.84rem;font-weight:750;color:var(--care-home-deep)}
+body[data-welcome] .welcome-grid :is(input,select){width:100%;min-width:0;min-height:42px;margin:0;padding:6px 8px;border:1px solid var(--care-home-line);background:#fdfcff;border-radius:8px;font-size:16px}
+body[data-welcome] .welcome-grid :is(input,select)[aria-invalid="true"]{border-color:#a13528}
+#welcome-status{color:#8c3023;font-size:.86rem;margin:0 0 8px}#welcome-status:empty{display:none}
+body[data-welcome] .direct-actions{margin-top:8px;gap:6px}
+body[data-welcome] .direct-actions>button{min-height:43px}
+body[data-welcome] .direct-actions>button:not(.secondary){background:linear-gradient(125deg,#3b82f6,#2563eb 60%,#1d4ed8);border-color:transparent;color:#fff}
+body[data-welcome] :is(.direct-actions>button.secondary,#welcome-retry,#welcome-add-home,.dp-view-actions>.dp-fullview.dp-fixed-after-scroll){
+ background:var(--care-home-soft);border-color:var(--care-home-line);color:var(--care-home-deep);
+}
+body[data-welcome] :is(button,a):focus-visible{outline:2px solid var(--care-home-accent);outline-offset:2px}
+.dp-native-fullview body[data-welcome] .dp-view-actions{background:#f1f6ff}
+.dp-native-fullview body[data-welcome] .dp-view-actions>.dp-fullview.dp-fixed-after-scroll{background:#fff;color:var(--care-home-deep);border-color:var(--care-home-line)}
+[data-welcome] .welcome-example{margin-top:10px}
+[data-welcome] .welcome-example-window{overflow:hidden;border:1px solid var(--care-home-line);border-radius:12px;background:#fff}
+.welcome-example-header{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:8px;background:#fbfaff;border-bottom:1px solid var(--care-home-line)}
+[data-welcome] .welcome-example h2{margin:0;font-size:.95rem;line-height:1.25}
+.welcome-example-header p{margin:3px 0 0;color:#55617a;font-size:.74rem;line-height:1.25}
+#welcome-example-enter{min-height:40px;padding:5px 8px;border-color:var(--care-home-line);background:var(--care-home-soft);color:var(--care-home-deep);font-size:.81rem;white-space:nowrap}
+:is(#welcome-chat-frame,#welcome-example-empty) iframe{display:block;width:100%;height:clamp(300px,50vh,480px);height:clamp(300px,50svh,480px);border:0}
+.welcome-help{border:1px solid var(--care-home-line);border-radius:10px;background:#fbfaff;color:var(--care-home-deep);margin:9px 0 14px;padding:5px 7px}
+.welcome-help ol{display:flex;list-style:none;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px 10px;margin:0;padding:0}
+.welcome-help li{border:0;padding:0;justify-content:start;gap:4px;font-size:.75rem;white-space:nowrap}
+.welcome-help li>span{display:grid;place-items:center;flex:none;width:17px;height:17px;border-radius:50%;background:var(--care-home-soft);font-size:.67rem;font-weight:800}
+@media(min-width:651px){
+ body[data-welcome] .direct-hero{grid-template-columns:1fr;gap:10px;padding:16px!important}
+ body[data-welcome] .direct-panel{padding:16px}
+ .welcome-banner{height:208px}
+ .welcome-banner::after{background:linear-gradient(90deg,#0b1324e0,transparent 73%),linear-gradient(0deg,#1e3a8a7d,transparent 55%)}
+ .welcome-banner figcaption{inset:auto auto 21px 22px}
+}
+@media(max-width:360px){
+ body[data-welcome] .wrap{width:calc(100% - 16px)}
+ .welcome-help ol{gap:3px 6px}
+ .welcome-help li{font-size:.71rem}
+}
+
+body[data-welcome] .welcome-privacy{margin:8px 0 0}body[data-welcome] .welcome-privacy summary{min-height:32px;line-height:1.25;padding-block:7px;box-sizing:border-box}body[data-welcome] .direct-panel .welcome-consent-row{display:flex;align-items:center;gap:8px;min-height:40px;margin:0;line-height:1.3;font-size:.87rem;cursor:pointer}body[data-welcome] .welcome-consent-row #welcome-consent{width:18px;height:18px;min-width:18px;min-height:18px;padding:0;margin:0;flex:none;accent-color:var(--care-home-accent)}body[data-welcome] .welcome-consent-row #welcome-consent:focus-visible{outline:2px solid var(--care-home-accent);outline-offset:3px}body[data-welcome] .direct-actions.welcome-submit-row{margin-top:3px}body[data-welcome] .welcome-submit-row #welcome-submit{width:100%}

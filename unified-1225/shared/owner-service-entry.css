@@ -1,0 +1,3 @@
+html[data-owner-room-service="true"] body[data-owner-service-page] > header:first-child {
+  display: none;
+}

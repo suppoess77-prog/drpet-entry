@@ -1,0 +1,314 @@
+@import url("brand-theme.css");
+/* Hospital visual refinement. All rules are scoped; shared HOME and role styles stay intact. */
+.hospital-shell{--dp-navy:#142d3b;--preserved--dp-navy:#142d3b;--dp-text:var(--brand-ink);--dp-muted:#4d6267;--preserved--dp-muted:#4d6267;--dp-line:var(--brand-tint);--preserved--dp-line:#d9e4e3;--dp-paper:#fff;--dp-warm:var(--brand-faint);--dp-mint:var(--brand-surface);--preserved--dp-mint:#eaf4ef;--dp-teal:var(--brand-primary);--preserved--dp-teal:#087e89;--dp-teal-hover:var(--brand-hover);--dp-radius:14px;--dp-radius-sm:9px;--dp-shadow:none;--dp-sidebar:224px;--dp-top:72px;font-family:"Pretendard","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;line-height:1.6;color:var(--dp-text);font-synthesis:none}
+.hospital-shell button,.hospital-shell input,.hospital-shell select,.hospital-shell textarea{font-family:inherit;font-size:15px}
+.hospital-shell button,.hospital-shell a{touch-action:manipulation}
+.hospital-shell h1,.hospital-shell h2,.hospital-shell h3,.hospital-shell b,.hospital-shell strong{color:inherit;letter-spacing:-.035em}
+.hospital-shell h1,.hospital-shell h2,.hospital-shell h3{font-weight:750;line-height:1.4}
+.hospital-shell p,.hospital-shell small{color:var(--dp-muted)}
+.hospital-shell .dp-sidebar{background:var(--dp-navy);padding:24px 12px 16px}
+.hospital-shell .dp-brand{padding:0 12px 20px}
+.hospital-shell .dp-brand .logo-mark{background:#237d68;color:white}
+.hospital-shell .dp-sidebar-context{padding:12px;margin-bottom:12px}
+.hospital-shell .dp-sidebar-context small{letter-spacing:0;color:var(--brand-border);font-size:14px}
+.hospital-shell .dp-sidebar-context span{color:var(--brand-tint);font-size:14px}
+.hospital-shell .dp-nav{gap:4px}
+.hospital-shell .dp-nav button{min-height:46px;padding:10px 12px;font-size:15px;font-weight:550;color:var(--brand-tint);border-radius:9px}
+.hospital-shell .dp-nav button[aria-current=page]{background:var(--brand-body);color:#fff;box-shadow:inset 3px 0 var(--brand-highlight);font-weight:700}
+.hospital-shell .dp-nav button:hover{background:var(--brand-ink);color:white}
+.hospital-shell .dp-sidebar-home{margin-top:12px;padding-top:12px;font-size:14px;color:var(--brand-tint)}
+.hospital-shell .dp-top{padding:12px 28px;gap:18px;background:#fff;border-bottom:1px solid var(--dp-line)}
+.hospital-shell .hp-top-identity{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.hospital-shell .hp-hospital-symbol{width:42px;height:42px;display:grid;place-items:center;color:var(--brand-deep);background:var(--brand-surface);border-radius:12px;flex:none}
+.hospital-shell .hp-top-identity>div{min-width:0}
+.hospital-shell .hp-top-identity b{display:block;font-size:24px;font-weight:750;line-height:1.35;overflow-wrap:anywhere}
+.hospital-shell .hp-top-identity small:not(.sr-only){display:block;font-size:14px;margin-top:4px;line-height:1.45;color:#4d6267;overflow-wrap:anywhere}
+.hospital-shell .dp-top-actions{display:flex;align-items:center;gap:8px;flex:none}
+.hospital-shell .hp-notice-button,.hospital-shell .dp-top-actions>.dp-icon-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;min-width:66px;height:44px;min-height:44px;padding:8px 10px;border:1px solid transparent;background:transparent;color:var(--brand-ink);font-size:14px;font-weight:650;border-radius:8px;white-space:nowrap}
+.hospital-shell .hp-notice-button:hover,.hospital-shell .dp-top-actions>.dp-icon-button:hover{background:var(--brand-soft)}
+.hospital-shell .dp-context-label{position:relative;display:block;width:112px;min-width:112px;height:44px;border:1px solid var(--brand-tint);border-radius:9px;background:#fff;color:var(--brand-deep)}
+.hospital-shell .hp-context-caption{display:flex;align-items:center;justify-content:center;gap:6px;height:100%;font-size:15px;font-weight:700;pointer-events:none}
+.hospital-shell .hp-context-caption .dp-icon:last-child{width:14px;flex-basis:14px;transform:rotate(90deg)}
+.hospital-shell .context-switch{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-height:44px;max-width:none;cursor:pointer}
+.hospital-shell .dp-context-label:focus-within{outline:3px solid var(--brand-primary);outline-offset:3px}
+.hospital-shell .dp-profile{display:flex;justify-content:center;align-items:center;width:44px;min-width:44px;height:44px;padding:4px;border:1px solid var(--dp-line);border-radius:50%;background:var(--brand-soft)}
+.hospital-shell .dp-profile b{display:none}
+.hospital-shell .dp-profile>span{width:30px;height:30px;background:transparent;color:var(--brand-primary);font-size:15px}
+.hospital-shell .main.dp-main{padding:12px 28px 28px;max-width:1320px}
+.hospital-shell .dp-breadcrumb{margin-bottom:8px;font-size:14px}
+.hospital-shell .dp-breadcrumb button{min-height:44px;font-size:14px}
+.hospital-shell [aria-label="광고"]{margin-top:18px}
+.hospital-shell [aria-label="광고"] aside{padding:16px 0;border-bottom:1px solid var(--dp-line)}
+.hospital-shell [aria-label="광고"] aside:last-child{border:0}
+.hospital-shell [aria-label="광고"] small{display:inline-block;background:var(--brand-soft);color:var(--brand-body);padding:2px 8px;border-radius:5px;font-size:14px}
+.hospital-shell [aria-label="광고"] h3{font-size:19px;margin:10px 0 4px}
+.hospital-shell [aria-label="광고"] a{display:inline-flex;align-items:center;min-height:44px;color:var(--brand-deep);text-underline-offset:3px}
+/* Internal pages: presentation only; original fields, handlers and state contracts are retained. */
+.hospital-shell .panel,.hospital-shell .service-card,.hospital-shell .metric-card{box-shadow:none;border-color:var(--dp-line);border-radius:12px;padding:22px}
+.hospital-shell .page-head h1{font-size:28px;margin-bottom:7px}
+.hospital-shell .page-head p{font-size:15px;line-height:1.75;max-width:760px}
+.hospital-shell .page-head{gap:14px;margin-bottom:20px}
+.hospital-shell .bw-panel form{background:var(--brand-faint);border-color:var(--brand-tint);border-radius:12px;padding:22px;gap:18px}
+.hospital-shell label{color:var(--brand-body);font-size:15px;font-weight:600}
+.hospital-shell input,.hospital-shell select,.hospital-shell textarea{border-color:var(--brand-border);border-radius:8px;color:var(--brand-ink);min-height:44px}
+.hospital-shell .primary{background:var(--brand-primary);border-color:var(--brand-primary);color:#fff;font-weight:700;min-height:44px}
+.hospital-shell .primary:hover{background:var(--brand-hover)}
+.hospital-shell .secondary{border-color:var(--brand-tint);color:var(--brand-ink);min-height:44px;font-weight:600}
+.hospital-shell .text-button{color:var(--brand-primary);font-weight:600}
+.hospital-shell .dp-record-grid{gap:14px}
+.hospital-shell .dp-record{border-radius:12px;padding:20px;border-color:var(--brand-tint)}
+.hospital-shell .dp-record h3{font-size:20px}
+.hospital-shell .dp-record p,.hospital-shell .panel p,.hospital-shell .panel small,.hospital-shell .list-card small,.hospital-shell .dp-notification small{font-size:14px;line-height:1.7}
+.hospital-shell .dp-list-tools{background:var(--brand-soft);border:1px solid var(--brand-tint);border-radius:10px;padding:12px;gap:10px}
+.hospital-shell .dp-search{min-width:150px}
+.hospital-shell .dp-filter select{min-width:120px}
+.hospital-shell .dp-history{border-color:var(--brand-border);font-size:14px}
+.hospital-shell .dp-history p:before{background:var(--brand-primary)}
+.hospital-shell .dp-notification{padding:16px;border-color:var(--brand-tint);border-radius:10px;font-size:15px}
+.hospital-shell .dp-empty,.hospital-shell .empty{padding:20px 16px;border-color:var(--brand-tint);background:var(--brand-faint);border-radius:10px;font-size:15px}
+.hospital-shell .dp-empty strong{font-size:16px}
+.hospital-shell .notice,.hospital-shell .state-panel{background:#edf5f0;border-color:#d2e3d9;font-size:15px}
+.hospital-shell .notice.error,.hospital-shell .state-panel.error,.hospital-shell .state-panel.deny{background:#fff3ef;border-color:#f0d5cc}
+.hospital-shell .notice.success{background:#eaf8f1;color:#225b42}
+.hospital-shell .detail-panel dl>div,.hospital-shell .info-card dl>div{gap:16px;border-color:var(--brand-surface);font-size:15px}
+.hospital-shell .campaign-card,.hospital-shell .space-card{border-color:var(--brand-tint);border-radius:12px}
+.hospital-shell .filter-row .filter{min-height:44px;border-radius:8px;font-size:14px}
+.hospital-shell .filter-row .active{background:var(--brand-surface);color:var(--brand-deep);border-color:var(--brand-border)}
+.hospital-shell .dp-form-actions{gap:10px}
+.hospital-shell .dp-room-footer{margin-top:24px;font-size:14px}
+.hospital-shell summary{min-height:44px;display:list-item;align-content:center}
+.hospital-shell .dp-back{min-height:44px}
+.hospital-shell .bw-panel{min-width:0;overflow-wrap:anywhere}
+.hospital-shell .content-grid>*{min-width:0}
+.hospital-shell .dp-detail-top{flex-wrap:wrap}
+.hospital-shell .dp-detail-top h2{overflow-wrap:anywhere}
+.hospital-shell button:focus-visible,.hospital-shell a:focus-visible,.hospital-shell input:focus-visible,.hospital-shell select:focus-visible,.hospital-shell textarea:focus-visible{outline:3px solid var(--brand-primary);outline-offset:3px}
+
+@media(max-width:1199px){.hospital-shell{--dp-sidebar:210px}.hospital-shell .dp-top{padding-inline:20px;gap:12px}.hospital-shell .hp-top-identity b{font-size:21px}.hospital-shell .hp-hospital-symbol{display:none}.hospital-shell .dp-top-actions{gap:4px}}
+@media(max-width:900px){.hospital-shell .main.dp-main{padding-inline:20px}.hospital-shell .dp-top{flex-wrap:wrap}.hospital-shell .hp-top-identity{flex-basis:100%}.hospital-shell .dp-top-actions{margin-left:auto}}
+@media(max-width:760px){
+.hospital-shell{--dp-top:104px;font-size:15px}
+.hospital-shell .dp-top{height:auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:12px 16px 10px;position:sticky}
+
+.hospital-shell .hp-top-identity{gap:0;min-width:0}
+.hospital-shell .hp-top-identity b{font-size:21px;line-height:1.35}
+.hospital-shell .hp-top-identity small:not(.sr-only){font-size:14px;line-height:1.45;margin-top:3px}
+.hospital-shell .dp-top-actions{grid-column:1/-1;width:100%;display:flex;gap:6px;justify-content:flex-end;margin:0}
+.hospital-shell .hp-notice-button,.hospital-shell .dp-top-actions>.dp-icon-button{padding:8px;min-width:62px;gap:4px;font-size:14px}
+.hospital-shell .dp-top-actions .dp-icon{width:20px;height:20px;flex-basis:20px}
+.hospital-shell .dp-context-label{width:102px;min-width:102px}
+.hospital-shell .dp-profile{margin-left:auto}
+.hospital-shell .main.dp-main{padding:12px 16px calc(76px + env(safe-area-inset-bottom))}
+.hospital-shell .dp-breadcrumb{margin-bottom:4px}
+.hospital-shell .page-head{gap:12px;margin-bottom:18px}
+.hospital-shell .page-head h1{font-size:25px}
+.hospital-shell .page-head p{font-size:15px}
+.hospital-shell .panel,.hospital-shell .service-card{padding:18px}
+.hospital-shell .panel h2{font-size:20px}
+.hospital-shell .bw-panel form{grid-template-columns:1fr;padding:16px;gap:16px;margin-block:16px}
+.hospital-shell .bw-panel form>*{grid-column:1/-1}
+.hospital-shell input,.hospital-shell select,.hospital-shell textarea{font-size:16px;min-height:46px}
+.hospital-shell .context-switch{min-height:44px}
+.hospital-shell .dp-record-grid,.hospital-shell .content-grid,.hospital-shell .service-grid,.hospital-shell .campaign-grid{grid-template-columns:1fr;gap:12px}
+.hospital-shell .dp-list-tools{gap:10px;padding:10px}
+.hospital-shell .dp-search{flex-basis:100%;min-width:0}
+.hospital-shell .dp-filter{flex:1}
+.hospital-shell .dp-filter select{width:100%}
+.hospital-shell .dp-record{padding:17px}
+.hospital-shell .dp-record h3{font-size:19px}
+.hospital-shell .dp-form-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hospital-shell .dp-form-actions button{width:100%;padding:10px;min-height:46px;font-size:15px}
+.hospital-shell .dp-detail-top{gap:10px}
+.hospital-shell .dp-notification{padding:14px;gap:10px}
+.hospital-shell .detail-panel dl>div,.hospital-shell .info-card dl>div{grid-template-columns:85px minmax(0,1fr);gap:10px;font-size:14px}
+.hospital-shell .dp-room-footer{font-size:14px}
+.hospital-shell .dp-mobile-nav{background:#fff;border-top-color:var(--brand-tint);padding-bottom:env(safe-area-inset-bottom)}
+.hospital-shell .dp-mobile-nav button{color:var(--brand-body);min-height:60px;font-size:14px;letter-spacing:-.04em;padding-inline:4px}
+.hospital-shell .dp-mobile-nav button[aria-current=page]{color:var(--brand-deep);background:var(--brand-soft);font-weight:700}
+.hospital-shell .dp-nav button{min-height:46px;font-size:15px}
+.hospital-shell .dp-sidebar{padding-top:20px}
+.hospital-shell .dp-drawer-close{min-width:44px;min-height:44px}
+}
+
+/* Retained v12 shell/header alignment; main dashboard rules are defined separately below. */
+@media(min-width:761px){
+.hospital-shell{--dp-sidebar:224px;--dp-top:80px}
+.hospital-shell .dp-workspace{margin-left:var(--dp-sidebar);width:calc(100% - var(--dp-sidebar));min-width:0;padding:0}
+.hospital-shell .main.dp-main{width:100%;max-width:1380px;margin:0;padding:20px 24px 28px}
+.hospital-shell .dp-top{width:100%;max-width:1380px;height:80px;min-height:80px;margin:0;padding:12px 24px;gap:20px;flex-wrap:nowrap}
+.hospital-shell .hp-top-identity{flex:1 1 auto;min-width:0}
+.hospital-shell .hp-top-identity b{font-size:26px;line-height:1.35}
+.hospital-shell .hp-hospital-symbol{display:grid;width:44px;height:44px;color:var(--brand-primary);background:var(--brand-surface)}
+.hospital-shell .dp-top-actions{gap:10px;margin:0;flex:none}
+.hospital-shell .hp-notice-button,.hospital-shell .dp-top-actions>.dp-icon-button{font-size:15px;min-height:44px;padding:8px 12px;border:1px solid var(--brand-tint);background:#fff}
+.hospital-shell .hp-context-caption{font-size:15px}
+}
+@media(min-width:761px) and (max-width:1199px){
+.hospital-shell .hp-top-identity b{font-size:23px}
+.hospital-shell .hp-hospital-symbol{display:none}
+.hospital-shell .dp-top-actions{gap:6px}
+.hospital-shell .hp-notice-button,.hospital-shell .dp-top-actions>.dp-icon-button{padding:8px;font-size:14px}
+}
+@media(min-width:761px) and (max-width:959px){
+.hospital-shell .dp-top{height:auto;min-height:80px;flex-wrap:wrap;gap:8px;padding-block:12px}
+.hospital-shell .hp-top-identity{flex-basis:100%}
+.hospital-shell .dp-top-actions{margin-left:auto}
+}
+/* Main dashboard: one responsive composition, isolated from internal business pages. */
+.hospital-shell .hp-visual-dashboard{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;color:#153345}
+.hospital-shell .hp-visual-dashboard .hp-network{padding:8px 14px;background:var(--brand-soft);border:1px solid var(--brand-tint);border-radius:9px}
+.hospital-shell .hp-visual-dashboard .hp-network-values{display:flex;justify-content:center;align-items:baseline}
+.hospital-shell .hp-visual-dashboard .hp-network-values>div{display:flex;align-items:baseline;justify-content:center;flex:1;gap:10px;min-width:0;border-right:1px solid var(--brand-tint)}
+.hospital-shell .hp-visual-dashboard .hp-network-values>div:last-child{border:0}
+.hospital-shell .hp-visual-dashboard .hp-network-values>div>span{font-size:16px;color:var(--brand-body);font-weight:600}
+.hospital-shell .hp-visual-dashboard .hp-network strong{font-size:27px;color:#14576a;font-variant-numeric:tabular-nums}
+.hospital-shell .hp-visual-dashboard .hp-demo-label{display:block;text-align:center;font-size:14px;line-height:1.4;margin-top:2px;color:var(--brand-body)}
+.hospital-shell .hp-main-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-areas:"assistant assistant assistant assistant assistant assistant benefit benefit benefit benefit benefit benefit" "assistant assistant assistant assistant assistant assistant support support support support support support" "group group group group campaign campaign campaign campaign directory directory directory directory" "applications applications applications applications applications applications applications applications applications applications applications applications";gap:16px;align-items:stretch}
+.hospital-shell .hp-main-grid>.hp-services{display:contents}
+.hospital-shell .hp-assistant-slot{grid-area:assistant;min-width:0;display:flex}
+.hospital-shell .hp-assistant-slot>*{width:100%;margin:0;min-width:0}
+.hospital-shell .hp-main-grid .benefit{grid-area:benefit;--hp-accent:#9b6515;--hp-tint:#fff9ed;--hp-border:#ebdfc8}
+.hospital-shell .hp-main-grid .support{grid-area:support;--hp-accent:var(--brand-primary);--hp-tint:#edf8fb;--hp-border:#cde3eb}
+.hospital-shell .hp-main-grid .group{grid-area:group;--hp-accent:#2563eb;--hp-tint:#f1f6ff;--hp-border:#d6e4ff}
+.hospital-shell .hp-main-grid .campaign{grid-area:campaign;--hp-accent:#236d9d;--hp-tint:#eef6ff;--hp-border:#d5e5f3}
+.hospital-shell .hp-main-grid .directory{grid-area:directory;--hp-accent:var(--brand-primary);--hp-tint:var(--brand-soft);--hp-border:var(--brand-tint)}
+.hospital-shell .hp-main-grid .applications{grid-area:applications;--hp-accent:#486983;--hp-tint:#f1f6fb;--hp-border:#d9e5f0}
+.hospital-shell .hp-visual-dashboard .hp-service-card{display:flex;flex-direction:column;align-items:stretch;gap:5px;min-width:0;min-height:160px;padding:18px;border:1px solid var(--hp-border);border-radius:14px;background:var(--hp-tint);color:#18384a;text-align:left;box-shadow:0 2px 6px #193a4b03;transition:border-color .15s,box-shadow .15s;cursor:pointer}
+.hospital-shell .hp-visual-dashboard .hp-service-card:hover{border-color:var(--hp-accent);box-shadow:0 4px 12px #173b5110}
+.hospital-shell .hp-visual-dashboard .hp-service-heading{display:flex;align-items:center;gap:10px;min-width:0}
+.hospital-shell .hp-visual-dashboard .hp-service-icon{display:flex;flex:none;color:var(--hp-accent)}
+.hospital-shell .hp-visual-dashboard .hp-service-icon .dp-icon{width:29px;height:29px;flex-basis:29px;stroke-width:1.9}
+.hospital-shell .hp-visual-dashboard .hp-service-heading b{font-size:21px;line-height:1.4;font-weight:750;letter-spacing:-.045em;word-break:keep-all}
+.hospital-shell .hp-visual-dashboard .hp-card-forward{display:flex;margin-left:auto;color:var(--hp-accent);flex:none}
+.hospital-shell .hp-visual-dashboard .hp-card-forward .dp-icon{width:17px;height:17px;flex-basis:17px}
+.hospital-shell .hp-visual-dashboard .hp-service-description{display:block;margin:0 0 9px 39px;font-size:14px;line-height:1.5;color:#4c6471;word-break:keep-all}
+.hospital-shell .hp-visual-dashboard .hp-service-items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:auto}
+.hospital-shell .hp-visual-dashboard .hp-service-item{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;padding:11px 5px;background:#ffffffd9;border:1px solid #ffffff;border-radius:10px;min-width:0;color:var(--hp-accent)}
+.hospital-shell .hp-visual-dashboard .hp-service-item>.dp-icon{width:25px;height:25px;flex-basis:25px}
+.hospital-shell .hp-visual-dashboard .hp-service-item>span{font-size:14px;line-height:1.4;text-align:center;color:#304e60;font-weight:600;word-break:keep-all;overflow-wrap:anywhere}
+.hospital-shell .hp-visual-dashboard .hp-assistant{display:flex;flex-direction:column;gap:0;background:var(--brand-soft)!important;border:1px solid var(--brand-tint)!important;border-radius:14px;padding:22px!important;margin:0!important;box-shadow:none}
+.hospital-shell .hp-visual-dashboard .hp-assistant .dp-assistant-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.hospital-shell .hp-visual-dashboard .hp-assistant-heading{display:flex;align-items:center;gap:12px;min-width:0}
+.hospital-shell .hp-visual-dashboard .hp-assistant-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:var(--brand-tint);color:var(--brand-primary);flex:none}
+.hospital-shell .hp-visual-dashboard .hp-assistant-icon .dp-icon{width:29px;height:29px}
+.hospital-shell .hp-visual-dashboard .hp-assistant h2{font-size:24px;font-weight:750;line-height:1.35;margin:0}
+.hospital-shell .hp-visual-dashboard .hp-assistant .dp-assistant-top p{margin:5px 0 0;font-size:14px;color:#476776}
+.hospital-shell .hp-visual-dashboard .hp-assistant .text-button{font-size:14px;white-space:nowrap;min-height:44px;padding-inline:0;color:var(--brand-primary);gap:3px}
+.hospital-shell .hp-visual-dashboard .hp-assistant .text-button .dp-icon{width:17px;flex-basis:17px}
+.hospital-shell .hp-visual-dashboard .hp-private-note{white-space:nowrap}
+.hospital-shell .hp-visual-dashboard .hp-today-list{display:grid;gap:0;margin:0 0 16px;background:#fff;border:1px solid var(--brand-surface);border-radius:11px;padding:0 14px;flex:1}
+.hospital-shell .hp-visual-dashboard .hp-today-list .dp-schedule-item{display:flex;align-items:center;width:100%;gap:12px;min-height:66px;padding:12px 0;background:transparent;border:0;border-bottom:1px solid #e5ecee;border-radius:0;text-align:left}
+.hospital-shell .hp-visual-dashboard .hp-today-list .dp-schedule-item:last-child{border:0}
+.hospital-shell .hp-visual-dashboard .hp-today-list time{flex:none;width:48px;font-size:15px;font-weight:650;color:#376072;white-space:normal}
+.hospital-shell .hp-visual-dashboard .hp-today-list .dp-schedule-item>span{min-width:0;flex:1}
+.hospital-shell .hp-visual-dashboard .hp-today-list b{display:block;font-size:16px;overflow-wrap:anywhere}
+.hospital-shell .hp-visual-dashboard .hp-today-list small{display:block;font-size:14px;color:#4e6771}
+.hospital-shell .hp-visual-dashboard .hp-today-list .dp-icon{width:16px;flex-basis:16px}
+.hospital-shell .hp-visual-dashboard .hp-assistant-empty{display:flex;align-items:center;justify-content:center;flex:1;min-height:72px;padding:18px;margin:0 0 16px;border:1px solid var(--brand-surface);border-radius:11px;background:#ffffffd9;text-align:center}
+.hospital-shell .hp-visual-dashboard .hp-assistant-empty strong{font-size:15px;color:#49616d;font-weight:550}
+.hospital-shell .hp-visual-dashboard .hp-assistant-bottom{display:flex;flex-direction:column;gap:10px;margin-top:auto}
+.hospital-shell .hp-visual-dashboard .hp-assistant-bottom>p{font-size:14px;margin:0;color:#49616d}
+.hospital-shell .hp-visual-dashboard .hp-assistant-bottom .primary{width:100%;min-height:46px;font-size:16px;font-weight:700}
+.hospital-shell .hp-visual-dashboard .hp-activity{padding:20px!important;margin:0!important;border:1px solid #d9e6eb;border-radius:14px;background:#fff}
+.hospital-shell .hp-visual-dashboard .hp-activity .section-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.hospital-shell .hp-visual-dashboard .hp-activity h2{font-size:22px;margin:0}
+.hospital-shell .hp-visual-dashboard .hp-activity .text-button{font-size:14px;min-height:44px}
+.hospital-shell .hp-visual-dashboard .hp-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.hospital-shell .hp-visual-dashboard .hp-metrics>button{display:flex;align-items:baseline;justify-content:center;gap:8px;min-height:60px;padding:12px 8px;border:1px solid #dae6ed;border-radius:10px;background:#f7fafc;color:#23485c}
+.hospital-shell .hp-visual-dashboard .hp-metrics>button>span{font-size:15px;font-weight:600;word-break:keep-all}
+.hospital-shell .hp-visual-dashboard .hp-metrics strong{font-size:26px;line-height:1.2;color:#146679;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hospital-shell .hp-visual-dashboard .hp-metrics small{font-size:14px;margin-left:3px}
+.hospital-shell .hp-visual-dashboard .hp-count-help{position:relative;margin:0 0 0 auto;padding:0;border:0;background:transparent;flex:none}
+.hospital-shell .hp-visual-dashboard .hp-count-help summary{font-size:14px;min-height:44px;padding:10px 4px;line-height:24px;list-style:none;cursor:pointer;color:#436875}
+.hospital-shell .hp-visual-dashboard .hp-count-help summary::-webkit-details-marker{display:none}
+.hospital-shell .hp-visual-dashboard .hp-count-help[open] summary{text-decoration:underline;text-underline-offset:3px}
+.hospital-shell .hp-visual-dashboard .hp-count-help .hp-data-note{position:absolute;right:0;top:44px;z-index:5;width:min(310px,calc(100vw - 64px));padding:14px;background:white;border:1px solid #b9ccd1;border-radius:9px;box-shadow:0 5px 18px #17334515}
+.hospital-shell .hp-visual-dashboard .hp-data-note,.hospital-shell .hp-visual-dashboard .hp-empty{font-size:14px;line-height:1.7;color:#4d6267;margin:0}
+@media(min-width:761px) and (max-width:1199px){
+.hospital-shell .hp-main-grid{gap:12px}
+.hospital-shell .hp-visual-dashboard .hp-service-card{padding:14px}
+.hospital-shell .hp-visual-dashboard .hp-service-heading b{font-size:18px}
+.hospital-shell .hp-visual-dashboard .hp-service-items{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hospital-shell .hp-visual-dashboard .hp-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:761px) and (max-width:959px){
+.hospital-shell .hp-main-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"assistant assistant" "benefit support" "group campaign" "directory applications"}
+}
+@media(max-width:760px){
+.hospital-shell .hp-visual-dashboard{gap:14px}
+.hospital-shell .hp-main-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"assistant assistant" "benefit support" "group campaign" "directory applications";gap:10px}
+.hospital-shell .hp-visual-dashboard .hp-network{padding:7px 4px}
+.hospital-shell .hp-visual-dashboard .hp-network-values>div{flex-direction:column;align-items:center;gap:0;padding:0 3px}
+.hospital-shell .hp-visual-dashboard .hp-network-values>div>span{font-size:15px;letter-spacing:-.05em;white-space:nowrap}
+.hospital-shell .hp-visual-dashboard .hp-network strong{font-size:24px}
+.hospital-shell .hp-visual-dashboard .hp-demo-label{font-size:14px;margin-top:2px}
+.hospital-shell .hp-visual-dashboard .hp-assistant{padding:16px!important;margin-bottom:4px!important}
+.hospital-shell .hp-visual-dashboard .hp-assistant .dp-assistant-top{flex-wrap:nowrap;gap:4px;margin-bottom:12px;align-items:flex-start}
+.hospital-shell .hp-visual-dashboard .hp-assistant-heading{gap:7px}
+.hospital-shell .hp-visual-dashboard .hp-assistant-icon{width:28px;height:34px;background:transparent}
+.hospital-shell .hp-visual-dashboard .hp-assistant-icon .dp-icon{width:26px;height:26px}
+.hospital-shell .hp-visual-dashboard .hp-assistant h2{font-size:21px;white-space:nowrap}
+.hospital-shell .hp-visual-dashboard .hp-assistant .text-button{min-height:40px;gap:0}
+.hospital-shell .hp-visual-dashboard .hp-assistant .text-button .dp-icon{width:14px;flex-basis:14px}
+.hospital-shell .hp-visual-dashboard .hp-assistant .dp-assistant-top p{font-size:14px;line-height:1.5;margin-top:3px}
+.hospital-shell .hp-visual-dashboard .hp-assistant-empty{min-height:0;padding:13px 10px;margin-bottom:12px}
+.hospital-shell .hp-visual-dashboard .hp-assistant-empty strong{font-size:14px}
+.hospital-shell .hp-visual-dashboard .hp-today-list{padding-inline:10px;margin-bottom:12px}
+.hospital-shell .hp-visual-dashboard .hp-today-list .dp-schedule-item{min-height:58px;gap:8px;padding:10px 0}
+.hospital-shell .hp-visual-dashboard .hp-today-list b{font-size:15px}
+.hospital-shell .hp-visual-dashboard .hp-assistant-bottom .primary{min-height:46px;font-size:15px}
+.hospital-shell .hp-visual-dashboard .hp-service-card{padding:13px 10px;gap:7px;min-height:166px;border-radius:12px}
+.hospital-shell .hp-visual-dashboard .hp-service-heading{gap:6px;align-items:flex-start}
+.hospital-shell .hp-visual-dashboard .hp-service-heading b{font-size:16px;line-height:1.4;letter-spacing:-.06em;overflow-wrap:anywhere}
+.hospital-shell .hp-visual-dashboard .hp-service-icon .dp-icon{width:22px;height:22px;flex-basis:22px}
+.hospital-shell .hp-visual-dashboard .hp-card-forward{display:none}
+.hospital-shell .hp-visual-dashboard .hp-service-description{margin:0;font-size:14px;line-height:1.5;letter-spacing:-.04em}
+.hospital-shell .hp-visual-dashboard .hp-service-items{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:auto}
+.hospital-shell .hp-visual-dashboard .hp-service-item{padding:8px 3px;gap:5px;border-radius:8px}
+.hospital-shell .hp-visual-dashboard .hp-service-item:nth-child(n+3){display:none}
+.hospital-shell .hp-visual-dashboard .hp-service-item>.dp-icon{width:22px;height:22px;flex-basis:22px}
+.hospital-shell .hp-visual-dashboard .hp-service-item>span{font-size:14px;line-height:1.4;letter-spacing:-.055em}
+.hospital-shell .hp-visual-dashboard .hp-activity{padding:16px!important}
+.hospital-shell .hp-visual-dashboard .hp-activity h2{font-size:20px}
+.hospital-shell .hp-visual-dashboard .hp-activity .section-head{gap:6px;margin-bottom:8px}
+.hospital-shell .hp-visual-dashboard .hp-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.hospital-shell .hp-visual-dashboard .hp-metrics>button{min-height:48px;padding:9px 7px;gap:5px;justify-content:flex-start}
+.hospital-shell .hp-visual-dashboard .hp-metrics>button>span{font-size:14px;letter-spacing:-.05em}
+.hospital-shell .hp-visual-dashboard .hp-metrics strong{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){.hospital-shell .hp-visual-dashboard .hp-service-card{transition:none}}
+
+/* Hospital dashboard-only feedback. No timers, network requests or layout animation. */
+.hospital-shell .hp-visual-dashboard .hp-personal-purpose{font-size:14px;line-height:1.65;margin:0 0 14px;color:#405e6b;word-break:keep-all}
+.hospital-shell .hp-visual-dashboard .hp-assistant-empty{flex-direction:column;gap:7px}
+.hospital-shell .hp-visual-dashboard .hp-assistant-empty p{font-size:14px;line-height:1.6;margin:0;color:#4c6570;max-width:34em;word-break:keep-all}
+.hospital-shell .hp-visual-dashboard .hp-service-card,.hospital-shell .hp-visual-dashboard .hp-assistant{position:relative;isolation:isolate;--hp-motion-delay:0s}
+.hospital-shell .hp-visual-dashboard .benefit{--hp-motion-delay:1s}
+.hospital-shell .hp-visual-dashboard .support{--hp-motion-delay:2s}
+.hospital-shell .hp-visual-dashboard .group{--hp-motion-delay:3s}
+.hospital-shell .hp-visual-dashboard .campaign{--hp-motion-delay:4s}
+.hospital-shell .hp-visual-dashboard .directory{--hp-motion-delay:5s}
+.hospital-shell .hp-visual-dashboard .applications{--hp-motion-delay:6s}
+.hospital-shell .hp-visual-dashboard .hp-service-card::after,.hospital-shell .hp-visual-dashboard .hp-assistant::after{content:"";position:absolute;inset:0;border:1px solid var(--hp-accent,var(--brand-primary));border-radius:inherit;box-shadow:0 3px 12px #174b6320;opacity:0;pointer-events:none;z-index:1}
+.hospital-shell .hp-visual-dashboard .hp-service-card:active,.hospital-shell .hp-visual-dashboard .hp-service-card:focus-visible{border-color:var(--hp-accent);box-shadow:0 3px 12px #173b5120}
+.hospital-shell .hp-visual-dashboard .hp-assistant:focus-within{border-color:var(--brand-primary)!important;box-shadow:0 3px 12px #173b5115}
+@media(hover:hover){.hospital-shell .hp-visual-dashboard .hp-assistant:hover{border-color:var(--brand-hover)!important;box-shadow:0 3px 12px #173b5115}}
+@media(prefers-reduced-motion:no-preference){
+.hospital-shell .hp-visual-dashboard .hp-service-card::after,.hospital-shell .hp-visual-dashboard .hp-assistant::after{animation:hp-soft-emphasis 7s ease-in-out var(--hp-motion-delay) 1}
+.hospital-shell .hp-visual-dashboard .hp-service-icon>.dp-icon,.hospital-shell .hp-visual-dashboard .hp-assistant-icon>.dp-icon{animation:hp-soft-icon 7s ease-in-out var(--hp-motion-delay) 1;transform-origin:center}
+.hospital-shell .hp-visual-dashboard .hp-service-card:active::after,.hospital-shell .hp-visual-dashboard .hp-service-card:focus-visible::after,.hospital-shell .hp-visual-dashboard .hp-service-card:active .hp-service-icon>.dp-icon,.hospital-shell .hp-visual-dashboard .hp-service-card:focus-visible .hp-service-icon>.dp-icon{animation:none}
+}
+@keyframes hp-soft-emphasis{0%,16%,100%{opacity:0}7%{opacity:.8}}
+@keyframes hp-soft-icon{0%,16%,100%{transform:translateY(0) rotate(0);opacity:1}7%{transform:translateY(-2px) rotate(-3deg);opacity:.88}}
+@media(prefers-reduced-motion:reduce){
+.hospital-shell .hp-visual-dashboard .hp-service-card,.hospital-shell .hp-visual-dashboard .hp-assistant{transition:none}
+}
+@media(max-width:760px){.hospital-shell .hp-visual-dashboard .hp-personal-purpose{margin-bottom:10px}.hospital-shell .hp-visual-dashboard .hp-assistant-empty{padding:12px}}
+
+/* Final header/statistics finish; dashboard cards and internal pages retained. */
+.hospital-shell .hp-greeting{display:block;font-size:14px;line-height:1.45;margin-top:3px;color:#48616b;overflow-wrap:anywhere}
+.hospital-shell .hp-visual-dashboard .hp-count-number{display:inline-block;min-width:3ch;text-align:center;color:inherit;font:inherit;font-variant-numeric:tabular-nums}
+.hospital-shell .hp-visual-dashboard .hp-network-values>div{gap:12px}
+.hospital-shell .hp-visual-dashboard .hp-demo-label{font-size:13px;line-height:1.3;margin-top:2px;color:#536b70}
+@media(min-width:761px){.hospital-shell .dp-top{height:auto;min-height:80px;padding-block:10px}.hospital-shell .hp-top-identity b{font-size:25px}.hospital-shell .hp-greeting{font-size:15px}}
+@media(max-width:760px){.hospital-shell .dp-top{gap:3px;padding-block:10px 8px}.hospital-shell .hp-top-identity b{font-size:21px}.hospital-shell .hp-greeting{font-size:14px;margin-top:2px}.hospital-shell .dp-top-actions{gap:5px}.hospital-shell .hp-visual-dashboard .hp-network-values>div{gap:0}.hospital-shell .main.dp-main{padding-bottom:calc(72px + env(safe-area-inset-bottom))}}

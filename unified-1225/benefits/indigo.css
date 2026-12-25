@@ -1,0 +1,141 @@
+/* Approved bright DoctorPet clinic-room theme. Presentation only; data and application behavior unchanged. */
+:root {
+  color-scheme: light;
+  --paper: #f5f7fc;
+  --white: #ffffff;
+  --text: #23283f;
+  --sub: #6e7589;
+  --line: #e2e8f0;
+  --mint: #2563eb;
+  --mint-deep: #1d4ed8;
+  --raised: #eef4ff;
+  --field: #ffffff;
+  --control-line: #a8c5fb;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --focus: #a8c5fb;
+}
+body { background: radial-gradient(ellipse 54rem 23rem at 18% 4rem, #eef4ff 0%, transparent 85%), var(--paper); }
+.topbar { background: #ffffff; }
+.brand small, .notice-footer span, .foot { color: var(--sub); }
+.mark { border-radius: 50%; background: var(--primary); }
+.mark-dot, .dot { background: var(--mint); }
+.skip-link { color: var(--text); background: var(--white); z-index: 5; }
+.hero { padding: clamp(30px, 4vw, 52px) 0 26px; }
+.hero h1 { font-size: clamp(39px, 4.4vw, 65px); line-height: 1.13; letter-spacing: -.055em; }
+.hero p { max-width: 760px; font-size: 15px; }
+.hero-pills span, .type-count {
+  background: var(--raised);
+  border-color: var(--line);
+  color: var(--sub);
+}
+.hero-pills strong, .type-count strong { color: var(--mint-deep); }
+.hero .catalog-scope { margin-top: 10px; font-size: 13px; }
+.panel, .source-summary, .notice-card, .source-card, .table-wrap, .empty, .loading {
+  background: var(--white);
+  box-shadow: none;
+}
+.section-head h2, .results-head h2 { font-size: clamp(22px, 2.15vw, 31px); }
+.field input, .field select, option {
+  color: var(--text);
+  background: var(--field);
+  border-color: var(--control-line);
+}
+.field input::placeholder { color: #7b8192; opacity: 1; }
+.field select:disabled { color: #7b8192; background: #ffffff; }
+.check-field input { accent-color: var(--primary); }
+.button, .official-link { background: var(--primary); color: #fff; }
+.button:hover, .official-link:hover { background: var(--primary-hover); }
+.meta-grid > div { background: var(--white); border: 1px solid var(--line); }
+.source-summary a, .source-link, .nav-note { color: var(--mint-deep); }
+.toggle-group, .clear, .pager button, .load-more {
+  background: var(--raised);
+  color: var(--text);
+  border-color: var(--control-line);
+}
+.view-button[aria-pressed=true] { color: #fff; background: var(--primary); box-shadow: none; }
+.clear:hover, .pager button:hover, .load-more:hover { color: var(--mint-deep); background: #eef4ff; }
+.table-wrap { scrollbar-color: #6fa3f7 var(--field); }
+.notice-table, .coverage-table { font-size: 13px; }
+.notice-table caption, .notice-table thead th, .coverage-table thead th {
+  background: var(--raised);
+  color: var(--mint-deep);
+  border-color: var(--line);
+}
+.notice-table thead th { font-size: 13px; }
+.notice-table td { border-color: var(--line); }
+.notice-table tbody tr:hover td, .notice-table tbody tr:focus-within td { background: #f1f6ff; }
+.notice-title { font-size: 15px; }
+.cell-muted, .table-scroll-hint { color: var(--sub); font-size: 12px; }
+.tag, .tag.dim, .verification { color: #2563eb; background: #eef4ff; }
+.record-note { color: #80541d; }
+.status-badge, .status-service, .status-ended { background: #eef0f6; color: #5b6277; }
+.status-recruiting { background: #e5f6ec; color: #307c5a; border: 1px solid #a8d8bb; }
+.status-window, .status-upcoming { background: #eaf1fc; color: #345c89; }
+.status-unknown, .status-unconfirmed, .status-budget, .status-capacity, .status-rolling, .status-claim {
+  background: #fff4df;
+  color: #80541d;
+}
+.note { color: var(--sub); background: var(--raised); border-color: var(--line); }
+.note strong { color: var(--mint-deep); }
+.notice-card .card-fields { grid-template-columns: 74px minmax(0, 1fr); font-size: 14px; gap: 8px 10px; }
+.card-fields dd { color: var(--text); }
+.notice-card .notice-source { display: grid; gap: 2px; min-width: 0; font-size: 13px; overflow-wrap: anywhere; }
+.notice-source strong { color: var(--text); font-weight: 650; }
+.notice-evidence { border-top: 1px solid var(--line); padding-top: 4px; }
+.notice-evidence summary { min-height: 44px; padding: 11px 0; cursor: pointer; color: var(--mint-deep); font-size: 13px; }
+.notice-evidence dl { margin: 0 0 10px; }
+.notice-evidence > a { display: inline-block; margin: 4px 12px 4px 0; font-size: 13px; }
+:is(a,button,input,select,summary,[tabindex]):focus-visible,
+.source-summary > summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.table-wrap:focus-visible { outline-offset: -4px; }
+@media (max-width: 800px) {
+  .hero h1 { font-size: clamp(37px, 6.1vw, 50px); }
+  .filters { padding: 17px; }
+}
+@media (max-width: 560px) {
+  body { min-width: 0; }
+  .hero { padding: 27px 0 21px; }
+  .hero h1 { font-size: clamp(35px, 8.8vw, 44px); }
+  .field input, .field select { font-size: 16px; }
+  .coverage-table { min-width: 710px; }
+  .meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .record-type-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .type-count { display: grid; gap: 3px; font-size: 13px; }
+  .notice-card { padding: 18px; }
+  .notice-card h3 .notice-title { font-size: 18px; line-height: 1.45; overflow-wrap: anywhere; }
+  .notice-card .status-badge, .notice-card .tag { font-size: 12px; }
+  .notice-card .notice-footer { align-items: stretch; flex-direction: column; }
+  .notice-card .official-link { width: 100%; font-size: 14px; }
+}
+
+/* Shared DoctorPet clinic-room visual language */
+:root{font-family:Pretendard,"Noto Sans KR","Apple SD Gothic Neo",system-ui,-apple-system,sans-serif;font-synthesis:none}
+body{background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.65}
+.topbar{box-shadow:0 2px 14px rgb(29,78,216,.025)}
+.nav{min-height:82px;height:auto;padding-block:16px;gap:18px}
+.mark{border-radius:13px;box-shadow:0 8px 20px rgb(37,99,235,.16)}
+.brand{color:#23283f;font-weight:850;font-size:22px}
+.nav-note{padding:9px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;background:#fff;font-weight:700}
+.hero{margin:32px 0;padding:38px 40px;border:1px solid #d6e4ff;border-radius:28px;background:linear-gradient(120deg,#f1f6ff 0%,#faf9fe 76%,#edf6f4 100%);box-shadow:0 20px 60px rgb(29,78,216,.045)}
+.hero h1{font-size:clamp(34px,4vw,50px);line-height:1.25;font-weight:850;letter-spacing:-.055em}
+.hero p{font-size:15px;line-height:1.85}
+.hero-pills{margin-top:22px}.hero-pills span{background:#fff;border-color:#d6e4ff;color:#2563eb;padding:9px 14px}
+.type-count{border-radius:12px;background:#ffffffa8;color:var(--sub)}
+.panel,.source-summary,.notice-card,.source-card,.table-wrap,.empty,.loading{border-color:var(--line);box-shadow:0 8px 28px rgb(29,78,216,.035)}
+.panel{border-radius:22px}.filters{padding:28px}
+.section-head h2,.results-head h2{color:var(--text);font-weight:800;font-size:26px}
+.section-head span,.results-head p{font-size:13px;line-height:1.7}
+.field span{font-size:13px}.field input,.field select{min-height:48px;border-radius:11px;font-size:15px}
+.button,.official-link{min-height:48px;border-radius:12px;font-weight:750}.button{padding-inline:24px}
+.meta-grid>div{border-radius:14px;padding:16px}.meta-grid dt{color:var(--sub)}
+.notice-card{border-radius:20px;padding:25px;gap:15px}.notice-card h3{font-size:21px;font-weight:800}
+.source-summary{border-radius:18px}.toggle-group{border-radius:12px;padding:4px}.view-button{border-radius:9px;min-height:42px}
+.notice-table td{padding-block:17px}.notice-title{font-size:15px;line-height:1.65;font-weight:750}
+.tag,.verification{border-radius:7px}.note{border-radius:16px;background:#eef4ff}
+.clear,.pager button,.load-more{min-height:44px;border-radius:11px;background:#fff;color:#2563eb;font-weight:700}
+@media(max-width:800px){.hero{padding:30px 26px;margin:24px 0}.filters{padding:22px}.section-head{align-items:flex-start;flex-direction:column;gap:7px}.hero h1{font-size:clamp(32px,5.7vw,44px)}}
+@media(max-width:560px){.shell{width:calc(100% - 28px)}.nav{min-height:73px;padding-block:13px}.brand{font-size:20px}.nav-note{font-size:11px;padding:8px 10px}.hero{padding:26px 20px;border-radius:22px;margin:20px 0}.hero h1{font-size:32px;letter-spacing:-.055em}.hero p{font-size:14px}.hero-pills{gap:7px}.hero-pills span{font-size:11px;padding:8px 10px}.filters{padding:18px}.section-head h2,.results-head h2{font-size:23px}.field input,.field select{font-size:16px}.notice-card{padding:20px;border-radius:18px}.meta-grid>div{padding:12px}.type-count{font-size:12px}.notice-table{min-width:1000px}.table-wrap{max-width:100%;overflow-x:auto}.results-head{gap:16px}.note{font-size:13px}}

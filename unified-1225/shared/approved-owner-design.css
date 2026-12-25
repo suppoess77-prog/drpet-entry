@@ -1,0 +1,206 @@
+#app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) .hzip-sidebar {
+  background:#1d4ed8;
+  color:white;
+}
+#app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) .dr-side-link {
+  font-size:13px;
+  min-height:45px;
+  border-radius:8px;
+  padding:9px 10px;
+}
+#app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) .dr-hero,
+#app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) .dp25-welcome,
+#app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) .gc-hero,
+#app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) .dp7-hero,
+#app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) .dp-petcuray-hero {
+  background:linear-gradient(112deg,#e8f0ff,#e8f0ff);
+  border:1px solid #d6e4ff;
+  border-radius:17px;
+  box-shadow:0 3px 14px rgb(30,58,138,.045);
+}
+#app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) .dr-service-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+#app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) .dr-service-card,
+#app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) .dp25-card,
+#app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) .gc-panel,
+#app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) .dp7-benefit-card,
+#app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) .dp-petcuray-clips {
+  border:1px solid #dce3ef;
+  border-radius:14px;
+  box-shadow:0 3px 14px rgb(30,58,138,.045);
+  min-width:0;
+}
+#app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) .dr-hero-copy,
+#app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) .dp25-welcome-content,
+#app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) .gc-copy,
+#app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) .dp7-hero-copy,
+#app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) .dp-petcuray-hero-copy {
+  padding:25px 26px;
+  gap:11px;
+}
+#app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) .dr-card-action,
+#app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) .dp25-btn,
+#app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) .gc-button,
+#app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) .dp-petcuray-action {
+  border-radius:9px;
+  min-height:42px;
+  padding:9px 14px;
+  font-size:13px;
+}
+html[data-owner-room-service="true"] [data-owner-community] .owner-community-tabs {
+  align-items:center;
+}
+html[data-owner-room-service="true"] [data-owner-community] .owner-community-tab {
+  border-radius:9px;
+  min-height:42px;
+  font-size:13px;
+}
+html[data-owner-room-service="true"] .dp-market {
+  background:white;
+  border:1px solid #dce3ef;
+  border-radius:14px;
+  padding:20px;
+}
+html[data-owner-room-service="true"] .mk-button {
+  border-radius:9px;
+  min-height:42px;
+  padding:9px 14px;
+  font-size:13px;
+}
+html[data-owner-room-service="true"] [data-board="JOB"] .jobs-hero {
+  background:linear-gradient(112deg,#f1f6ff,#e2eff4);
+}
+html[data-owner-room-service="true"] [data-board="JOB"] .jobs-quick button {
+  border-radius:9px;
+  min-height:42px;
+  padding:9px 14px;
+  font-size:13px;
+}
+@media (max-width: 680px) {
+#app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) .dr-service-grid {
+  grid-template-columns:1fr;
+  gap:9px;
+}
+#app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) .dr-service-card,
+#app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) .dp25-card,
+#app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) .gc-panel,
+#app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) .dp7-benefit-card,
+#app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) .dp-petcuray-clips {
+  border-radius:12px;
+}
+html[data-owner-room-service="true"] [data-owner-community] .owner-community-tabs {
+  gap:6px;
+}
+html[data-owner-room-service="true"] .dp-market {
+  padding:14px;
+  border-radius:12px;
+}
+}
+@media (max-width: 680px) {
+  #app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) :is(.dr-hero,.dp25-welcome,.gc-hero,.dp7-hero,.dp-petcuray-hero) {
+    grid-template-columns: minmax(0,1fr);
+    border-radius: 13px;
+  }
+  #app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) :is(.dr-hero-actions,.dp25-actions,.gc-actions,.dp-petcuray-hero-actions) {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    gap: 8px;
+  }
+  #app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) [hidden] { display: none !important; }
+  html[data-owner-room-service="true"] .mk-button,
+  html[data-owner-room-service="true"] [data-board="JOB"] .jobs-quick button { min-height: 44px; white-space: normal; }
+}
+
+#app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) :is(.dr-hero,.dp25-welcome,.gc-hero,.dp7-hero,.dp-petcuray-hero) h1 {
+  font-size:clamp(24px,2.35vw,36px);
+  line-height:1.35;
+  letter-spacing:-.065em;
+}
+#app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) .dr-hero {min-height:250px}
+#app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) .dr-side-link {color:#f1f6ff}
+#app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) .dr-side-link[aria-current="page"] {
+  color:white;
+  background:#ffffff20;
+  box-shadow:inset 3px 0 #a8c5fb;
+}
+@media(max-width:680px) {
+  #app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) :is(.dr-hero-copy,.dp25-welcome-content,.gc-copy,.dp7-hero-copy,.dp-petcuray-hero-copy) {padding:17px!important;gap:9px}
+  #app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) :is(.dr-hero,.dp25-welcome,.gc-hero,.dp7-hero,.dp-petcuray-hero) h1 {font-size:25px!important}
+  #app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) .dr-hero-image {height:120px!important;margin:0 12px 12px;border-radius:9px}
+  #app .hzip-surface[data-dr-role="hospital"]:has(.dr-owner-feature-folder) :is(.dr-hero-actions,.dp25-actions,.gc-actions,.dp-petcuray-hero-actions) :is(button,a) {min-height:48px;width:100%}
+}
+
+/* Approved layout, remapped onto existing controls. No room data or actions are substituted. */
+#app .hzip-surface.dr-owner-room .dp-main:has(.dr-room-home){background:#f1f6ff;padding-inline:clamp(14px,2vw,28px)}
+#app .hzip-surface.dr-owner-room .dr-hero{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+#app .hzip-surface.dr-owner-room .dr-hero-copy{align-content:center;padding:25px 26px}
+#app .hzip-surface.dr-owner-room .dr-hero-image{margin:14px 14px 14px 0;border-radius:12px;min-height:210px}
+#app .hzip-surface.dr-owner-room .dr-hero-image img{object-position:65% center}
+#app .hzip-surface.dr-owner-room .dr-hero-image::before{display:none}
+#app .hzip-surface.dr-owner-room .dr-hero-image figcaption{left:12px;right:12px;bottom:10px;padding:9px 12px}
+#app .hzip-surface.dr-owner-room .dr-hero-actions{margin-top:11px}
+#app .hzip-surface.dr-owner-room .dr-hero-description{max-width:47ch;line-height:1.62}
+#app .hzip-surface.dr-owner-room .dr-quick-nav{grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;margin-top:15px;gap:0}
+#app .hzip-surface.dr-owner-room .dr-quick-link{justify-content:center;gap:6px;min-height:42px;margin:0;padding-inline:4px;font-size:13px;white-space:nowrap}
+#app .hzip-surface.dr-owner-room .dr-quick-link+.dr-quick-link{border-left:1px solid #dce3ef}
+#app .hzip-surface.dr-owner-room .dr-quick-link .dp-icon{width:16px;height:16px;flex:0 0 16px}
+#app .hzip-surface.dr-owner-room .dr-featured .dr-section-heading{margin:17px 0 12px}
+#app .hzip-surface.dr-owner-room .dr-featured .dr-section-heading>div{display:flex;flex-direction:column-reverse;gap:2px}
+#app .hzip-surface.dr-owner-room .dr-featured .dr-section-heading h2{font-size:clamp(20px,1.7vw,26px)}
+#app .hzip-surface.dr-owner-room .dr-featured .dr-section-heading .dr-eyebrow{font-size:12px;color:#6d7380}
+#app .hzip-surface.dr-owner-room .dr-featured .dr-service-card{position:relative;display:grid;grid-template-columns:43px minmax(0,1fr);grid-template-rows:auto auto 1fr;align-content:start;align-items:start;column-gap:12px;row-gap:4px;padding:17px;min-height:136px}
+#app .hzip-surface.dr-owner-room .dr-featured .dr-card-top{grid-column:1;grid-row:1/span 3;display:block;margin:0}
+#app .hzip-surface.dr-owner-room .dr-featured .dr-service-icon{width:43px;height:43px}
+#app .hzip-surface.dr-owner-room .dr-featured .dr-card-top .dr-tag{display:block;width:max-content;max-width:100%;padding:2px 3px;margin-top:7px;font-size:9px;white-space:normal}
+#app .hzip-surface.dr-owner-room .dr-featured .dr-service-card>h3{grid-column:2;grid-row:1;margin:0;font-size:15px;line-height:1.45}
+#app .hzip-surface.dr-owner-room .dr-featured .dr-service-card>p{grid-column:2;grid-row:2;margin:0;color:#6d7380;font-size:13px;line-height:1.52}
+#app .hzip-surface.dr-owner-room .dr-featured .dr-card-action{grid-column:2;grid-row:3;align-self:start;justify-self:start;min-height:40px;padding-inline:0;font-weight:740}
+#app .hzip-surface.dr-owner-room .dp25-welcome{align-items:center;min-width:0}
+#app .hzip-surface.dr-owner-room .dp25-cover,#app .hzip-surface.dr-owner-room .gc-pilot-landing .gc-image img{object-fit:cover;border-radius:12px}
+#app .hzip-surface.dr-owner-room .gc-pilot-share .gc-panel{padding:20px}
+#app .hzip-surface.dr-owner-room #dp7-root .dp7-hero{overflow:hidden}
+#app .hzip-surface.dr-owner-room .dp-petcuray-product{border-radius:12px;overflow:hidden}
+html[data-owner-room-service="true"] [data-owner-community] .owner-community-tabs{padding:11px 13px;gap:8px}
+html[data-owner-room-service="true"] .dp-market .mk-tabs{gap:7px}
+html[data-owner-room-service="true"] .dp-market .mk-empty{min-height:240px;border:1px dashed #dce3ef;background:#fcfbfd;border-radius:12px}
+html[data-owner-room-service="true"] [data-board="JOB"] .jobs-hero{border:1px solid #dce3ef;border-radius:14px;padding:20px}
+html[data-owner-room-service="true"] [data-board="JOB"] .career-compact-card{border-radius:12px;border-color:#dce3ef}
+@media(max-width:1180px) and (min-width:681px){
+ #app .hzip-surface.dr-owner-room .dr-featured .dr-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+ #app .hzip-surface.dr-owner-room .dp-main:has(.dr-room-home){padding:12px 12px 92px}
+ #app .hzip-surface.dr-owner-room .dr-owner-card{min-height:54px;padding:8px 13px}
+ #app .hzip-surface.dr-owner-room .dr-owner-card .dp-compact-identity strong{font-size:17px}
+ #app .hzip-surface.dr-owner-room .dr-hero{grid-template-columns:minmax(0,1fr)}
+ #app .hzip-surface.dr-owner-room .dr-hero-description{font-size:14px;line-height:1.57}
+ #app .hzip-surface.dr-owner-room .dr-hero-note{font-size:11px;line-height:1.5;margin-top:8px}
+ #app .hzip-surface.dr-owner-room .dr-hero-image{min-height:0;margin:0 14px 14px}
+ #app .hzip-surface.dr-owner-room .dr-hero-image figcaption{display:none}
+ #app .hzip-surface.dr-owner-room .dr-quick-nav{margin-top:11px;padding:3px 1px;border-radius:12px}
+ #app .hzip-surface.dr-owner-room .dr-quick-link{font-size:11px;min-height:45px}
+ #app .hzip-surface.dr-owner-room .dr-featured .dr-service-card{min-height:100px;padding:13px 14px}
+ #app .hzip-surface.dr-owner-room .dp25-cover,#app .hzip-surface.dr-owner-room .gc-pilot-landing .gc-image img{aspect-ratio:2.1;max-height:174px}
+ #app .hzip-surface.dr-owner-room .gc-pilot-share .gc-panel{padding:15px}
+ #app .hzip-surface.dr-owner-room .dp-petcuray-clip-grid{grid-template-columns:minmax(0,1fr)}
+ html[data-owner-room-service="true"] [data-owner-community] .owner-community-tabs{padding:7px 9px;gap:6px}
+ html[data-owner-room-service="true"] .dp-market .mk-tabs{display:flex;flex-wrap:wrap}
+ html[data-owner-room-service="true"] .dp-market .mk-tabs .mk-button{flex:1 0 29%}
+ html[data-owner-room-service="true"] [data-board="JOB"] .jobs-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:100%}
+ html[data-owner-room-service="true"] [data-board="JOB"] .jobs-hero{padding:15px}
+}
+
+/* Only the owner Home strip changes; the notification controls remain in room chrome. */
+#app .hzip-surface.dr-owner-room .dr-mobile-owner-services{display:none}
+@media(max-width:900px){
+ #app .hzip-surface.dr-owner-room .dr-mobile-owner-services{display:block}
+ #app .hzip-surface.dr-owner-room .dr-mobile-owner-services>summary{min-height:48px}
+ #app .hzip-surface.dr-owner-room .dr-mobile-owner-services nav{display:grid;gap:4px}
+}
+@media(max-width:650px){
+ #app .hzip-surface.dr-owner-room .dr-featured .dr-service-grid{grid-template-columns:1fr}
+ #app .hzip-surface.dr-owner-room .dr-featured .dr-service-card{min-height:0}
+}

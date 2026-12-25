@@ -1,0 +1,38 @@
+.dp-entry a { color: var(--dp-indigo-accent); }
+.dp-entry .site-header a:first-child { color: var(--dp-indigo-text); font-weight: 750; }
+.dp-entry .tabs button { min-width: 0; }
+.dp-entry .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+}
+.dp-entry fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--dp-indigo-border);
+  border-radius: 10px;
+}
+.dp-entry legend { padding-inline: 5px; font-weight: 700; }
+.hospital-search label { flex: 1 1 190px; }
+.dp-entry .notice-copy {
+  max-block-size: 19rem;
+  overflow: auto;
+  padding: 14px;
+  background: var(--dp-indigo-panel-raised);
+  border: 1px solid var(--dp-indigo-border);
+  border-radius: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.dp-entry .space { margin-top: 20px; }
+.dp-entry .space ul { padding-inline-start: 22px; }
+.dp-entry .space li + li { margin-top: 9px; }
+.dp-entry .secondary {
+  color: var(--dp-indigo-accent);
+  background: var(--dp-indigo-panel-raised);
+  border-color: var(--dp-indigo-control-border);
+}
+.dp-entry .status { background: var(--dp-indigo-panel-raised); }
+.dp-entry .status.error { background: #341c2b; color: var(--dp-indigo-error); }

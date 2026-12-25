@@ -1,0 +1,1 @@
+document.addEventListener('click',event=>{const link=event.target.closest('a[href="#enterprise-contact"]');if(link){document.querySelector('.guest-form-details')?.setAttribute('open','');}});

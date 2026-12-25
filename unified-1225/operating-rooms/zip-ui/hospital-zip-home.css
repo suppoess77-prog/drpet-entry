@@ -1,0 +1,276 @@
+.hospital-zip-home{--indigo:#2563eb;--indigo-dark:#1d4ed8;--indigo-soft:#eef4ff;--ink:#23283f;--muted:#6e7589;--line:#e2e8f0;--canvas:#f5f7fc;--white:#fff;--green:#e5f6ec;--green-ink:#307c5a;--shadow:0 20px 60px rgb(29,78,216,.065);--sidebar:246px}
+.hospital-zip-home *,.hospital-zip-home *::before,.hospital-zip-home *::after{box-sizing:border-box}
+.hospital-zip-home{scroll-behavior:smooth;scroll-padding-top:115px}
+.hospital-zip-home{margin:0;background:var(--canvas);font-family:Pretendard,"Noto Sans KR","Apple SD Gothic Neo",system-ui,-apple-system,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.hospital-zip-home a{color:inherit;text-decoration:none}
+.hospital-zip-home button{font:inherit}
+.hospital-zip-home button,.hospital-zip-home a{-webkit-tap-highlight-color:transparent}
+.hospital-zip-home button:focus-visible,.hospital-zip-home a:focus-visible{outline:3px solid #a8c5fb;outline-offset:3px}
+.hospital-zip-home .hzip-sprite{position:absolute;width:0;height:0;overflow:hidden}
+.hospital-zip-home .hzip-icon{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hospital-zip-home .hzip-icon.hzip-sm{width:18px;height:18px}
+.hospital-zip-home .hzip-icon.hzip-lg{width:27px;height:27px}
+.hospital-zip-home .hzip-preview-ribbon{height:39px;display:flex;align-items:center;justify-content:center;gap:10px;position:relative;z-index:40;background:#1e3a8a;color:#fff;font-size:12px;letter-spacing:.015em}
+.hospital-zip-home .hzip-preview-ribbon strong{font-size:11px;font-weight:800;padding:3px 8px;border-radius:30px;background:#6fa3f7;color:#fff}
+.hospital-zip-home .hzip-preview-ribbon span{opacity:.88}
+.hospital-zip-home .hzip-layout{display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);min-height:calc(100vh - 39px)}
+.hospital-zip-home .hzip-sidebar{background:#fff;border-right:1px solid var(--line);position:sticky;top:0;height:calc(100vh - 39px);padding:30px 17px 23px;display:flex;flex-direction:column;z-index:20}
+.hospital-zip-home .hzip-brand{display:flex;align-items:center;gap:11px;padding:1px 10px 32px}
+.hospital-zip-home .hzip-brand-mark{width:41px;height:41px;display:grid;place-items:center;border-radius:13px;background:var(--indigo);color:white;font-size:23px;font-weight:900;letter-spacing:-2px;box-shadow:0 8px 20px rgb(37,99,235,.16)}
+.hospital-zip-home .hzip-brand-name{font-size:22px;line-height:1.18;letter-spacing:-.07em;font-weight:900;color:#1e3a8a}
+.hospital-zip-home .hzip-brand-sub{display:block;font-size:10.8px;color:var(--muted);font-weight:650;letter-spacing:-.02em;margin-top:5px}
+.hospital-zip-home .hzip-nav-section{font-size:11px;font-weight:800;color:#6fa3f7;letter-spacing:.06em;padding:19px 14px 9px}
+.hospital-zip-home .hzip-side-item{display:flex;align-items:center;gap:12px;padding:13px 13px;min-height:48px;border-radius:13px;margin-bottom:3px;color:#596078;font-size:14px;font-weight:750;transition:background .2s,color .2s}
+.hospital-zip-home .hzip-side-item .hzip-icon{width:19px;height:19px}
+.hospital-zip-home .hzip-side-item.hzip-active{background:var(--indigo);color:#fff;box-shadow:0 8px 20px rgb(37,99,235,.14)}
+.hospital-zip-home .hzip-side-item:hover:not(.hzip-active){background:#f1f6ff;color:var(--indigo)}
+.hospital-zip-home .hzip-sidebar-note{margin-top:auto;padding:15px 14px;background:#f1f6ff;border:1px solid #e8f0ff;border-radius:16px}
+.hospital-zip-home .hzip-sidebar-note .hzip-note-overline{font-weight:800;color:var(--indigo);font-size:11px}
+.hospital-zip-home .hzip-sidebar-note strong{font-size:14px;display:block;margin:8px 0 4px;letter-spacing:-.035em}
+.hospital-zip-home .hzip-sidebar-note p{font-size:12px;line-height:1.6;color:#737c8d;margin:0}
+.hospital-zip-home .hzip-app{min-width:0}
+.hospital-zip-home .hzip-topbar{height:86px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:15px;padding:0 40px;position:sticky;top:0;z-index:19;backdrop-filter:blur(12px)}
+.hospital-zip-home .hzip-breadcrumb{font-size:15px;color:#8c94a3;font-weight:650;white-space:nowrap}
+.hospital-zip-home .hzip-breadcrumb strong{font-size:16px;color:#1e3a8a;letter-spacing:-.035em}
+.hospital-zip-home .hzip-breadcrumb .hzip-slash{color:#a8c5fb;padding:0 10px}
+.hospital-zip-home .hzip-header-actions{display:flex;align-items:center;gap:10px}
+.hospital-zip-home .hzip-hospital-name{padding:9px 18px 9px 14px;border-radius:15px;background:#f1f6ff;border:1px solid #e8f0ff;display:flex;align-items:center;gap:10px;min-width:0}
+.hospital-zip-home .hzip-hospital-symbol{width:36px;height:36px;border-radius:11px;background:#e8f0ff;display:grid;place-items:center;color:var(--indigo)}
+.hospital-zip-home .hzip-hospital-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.hospital-zip-home .hzip-hospital-copy small{font-size:10.5px;color:#3b82f6;font-weight:700}
+.hospital-zip-home .hzip-hospital-copy strong{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px;letter-spacing:-.025em}
+.hospital-zip-home .hzip-round-control,.hospital-zip-home .hzip-outline-control,.hospital-zip-home .hzip-avatar-control{border:1px solid #d6e4ff;background:#fff;color:#2563eb;min-height:46px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:transform .16s,background .16s,box-shadow .16s}
+.hospital-zip-home .hzip-round-control:hover,.hospital-zip-home .hzip-outline-control:hover,.hospital-zip-home .hzip-avatar-control:hover{background:#f1f6ff;transform:translateY(-1px)}
+.hospital-zip-home .hzip-round-control{width:46px;border-radius:14px;position:relative}
+.hospital-zip-home .hzip-outline-control{padding:0 14px;border-radius:14px;font-size:13px;font-weight:800;white-space:nowrap}
+.hospital-zip-home .hzip-avatar-control{width:46px;border-radius:50%;background:#e8f0ff;font-weight:900;color:#2563eb;border:0}
+.hospital-zip-home .hzip-mobile-logo{display:none}
+.hospital-zip-home{max-width:1510px;padding:33px 40px 80px;margin:auto}
+.hospital-zip-home .hzip-eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--indigo);font-size:13px;font-weight:850;letter-spacing:-.015em}
+.hospital-zip-home .hzip-eyebrow .hzip-mini-dot{height:8px;width:8px;background:#6fa3f7;border-radius:50%}
+.hospital-zip-home .hzip-hero{display:grid;grid-template-columns:1fr .98fr;min-height:365px;background:linear-gradient(116deg,#f1f6ff 0%,#f1f6ff 51%,#eef3fa 100%);border:1px solid #e8f0ff;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);position:relative}
+.hospital-zip-home .hzip-hero-copy{padding:50px 26px 45px 48px;display:flex;align-items:flex-start;justify-content:center;flex-direction:column;position:relative;z-index:2}
+.hospital-zip-home .hzip-hero h1{font-size:clamp(29px,2.55vw,43px);line-height:1.28;margin:19px 0 15px;letter-spacing:-.066em;font-weight:900;word-break:keep-all;color:#1e3a8a}
+.hospital-zip-home .hzip-hero h1 span{color:var(--indigo)}
+.hospital-zip-home .hzip-hero p{max-width:495px;margin:0;color:#707887;font-size:15px;line-height:1.8;letter-spacing:-.018em;word-break:keep-all}
+.hospital-zip-home .hzip-hero-actions{display:flex;gap:10px;align-items:center;margin-top:25px;flex-wrap:wrap}
+.hospital-zip-home .hzip-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:13px;min-height:47px;padding:0 18px;font-size:13.5px;font-weight:850;letter-spacing:-.026em;border:1px solid transparent;cursor:pointer;transition:transform .16s,box-shadow .16s}
+.hospital-zip-home .hzip-btn:hover{transform:translateY(-2px)}
+.hospital-zip-home .hzip-btn-primary{background:var(--indigo);color:#fff;box-shadow:0 10px 20px rgb(37,99,235,.18)}
+.hospital-zip-home .hzip-btn-secondary{background:#fff;border-color:#d6e4ff;color:#2563eb}
+.hospital-zip-home .hzip-btn-light{background:#fff;color:var(--indigo)}
+.hospital-zip-home .hzip-btn.hzip-disabled{background:#e8f0ff;color:#8a909d;border-color:#e6e9ee;box-shadow:none;cursor:not-allowed}
+.hospital-zip-home .hzip-btn.hzip-disabled:hover{transform:none}
+.hospital-zip-home .hzip-hero-photo{min-height:365px;position:relative;overflow:hidden}
+.hospital-zip-home .hzip-hero-photo::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,#f1f6ff 0%,rgb(241,246,255,.05) 20%,transparent 50%)}
+.hospital-zip-home .hzip-hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center;position:absolute;inset:0}
+.hospital-zip-home .hzip-hero-floating{position:absolute;z-index:2;right:23px;bottom:23px;display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.94);box-shadow:0 8px 25px rgb(30,58,138,.13);backdrop-filter:blur(7px);padding:11px 15px;border-radius:14px;font-size:12.5px;font-weight:800;color:#1d4ed8}
+.hospital-zip-home .hzip-hero-floating .hzip-icon{color:#59a58c}
+.hospital-zip-home .hzip-section{margin-top:55px;scroll-margin-top:115px}
+.hospital-zip-home .hzip-section-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 0 21px}
+.hospital-zip-home .hzip-section-kicker{font-size:11.5px;font-weight:900;color:#6fa3f7;letter-spacing:.05em;margin:0 0 7px}
+.hospital-zip-home .hzip-section h2{font-size:26px;margin:0;color:#1e3a8a;letter-spacing:-.065em;line-height:1.25}
+.hospital-zip-home .hzip-section-description{font-size:13.5px;color:#858c99;margin:9px 0 0;line-height:1.55}
+.hospital-zip-home .hzip-section-count{font-size:12px;color:#3b82f6;font-weight:800;white-space:nowrap;border:1px solid #d6e4ff;border-radius:30px;padding:8px 11px;background:#fff}
+.hospital-zip-home .hzip-benefit-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:19px}
+.hospital-zip-home .hzip-service-card{display:flex;flex-direction:column;background:#fff;border:1px solid #d6e4ff;border-radius:22px;overflow:hidden;min-width:0;box-shadow:0 6px 25px rgb(29,78,216,.035);transition:transform .2s,box-shadow .2s}
+.hospital-zip-home .hzip-service-card:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgb(29,78,216,.09)}
+.hospital-zip-home .hzip-service-cover{height:155px;position:relative;background:#e8f0ff;overflow:hidden}
+.hospital-zip-home .hzip-service-cover img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .28s}
+.hospital-zip-home .hzip-service-card:hover .hzip-service-cover img{transform:scale(1.045)}
+.hospital-zip-home .hzip-service-cover.hzip-cover-pictorial{background:radial-gradient(circle at 90% 10%,#d6e4ff 0 40px,transparent 42px),linear-gradient(140deg,#f1f6ff,#e8f0ff);display:grid;place-items:center}
+.hospital-zip-home .hzip-mini-browser{background:#fff;width:68%;height:105px;box-shadow:0 13px 30px rgb(29,78,216,.13);border:1px solid #d6e4ff;border-radius:10px;transform:rotate(-5deg);overflow:hidden}
+.hospital-zip-home .hzip-browser-chrome{height:18px;border-bottom:1px solid #e8f0ff;background:#faf9ff;display:flex;align-items:center;gap:4px;padding-left:8px}
+.hospital-zip-home .hzip-browser-chrome i{width:5px;height:5px;background:#a8c5fb;border-radius:50%}
+.hospital-zip-home .hzip-browser-pic{height:50px;background:linear-gradient(130deg,#a8c5fb,#c8e4e1);display:flex;align-items:center;justify-content:center;color:#3b82f6}
+.hospital-zip-home .hzip-browser-lines{display:flex;gap:6px;padding:10px}
+.hospital-zip-home .hzip-browser-lines i{height:7px;border-radius:10px;background:#d6e4ff;width:52%}
+.hospital-zip-home .hzip-browser-lines i:last-child{width:22%;background:#d1eadf}
+.hospital-zip-home .hzip-big-icon{width:84px;height:84px;display:grid;place-items:center;border-radius:26px;color:#3b82f6;background:rgba(255,255,255,.7);box-shadow:0 16px 34px rgb(37,99,235,.09)}
+.hospital-zip-home .hzip-big-icon .hzip-icon{width:41px;height:41px;stroke-width:1.45}
+.hospital-zip-home .hzip-cover-label{position:absolute;top:13px;left:13px;padding:7px 9px;border-radius:8px;background:rgba(255,255,255,.94);color:var(--indigo);font-size:11px;font-weight:850}
+.hospital-zip-home .hzip-service-body{padding:20px 20px 17px;display:flex;flex:1;flex-direction:column;min-height:168px}
+.hospital-zip-home .hzip-service-body h3{font-size:20px;line-height:1.38;letter-spacing:-.055em;margin:4px 0 9px;word-break:keep-all}
+.hospital-zip-home .hzip-service-body p{font-size:13px;line-height:1.58;color:#7d8194;margin:0;word-break:keep-all}
+.hospital-zip-home .hzip-card-footer{margin-top:auto;padding-top:22px;display:flex;justify-content:space-between;align-items:center;gap:7px}
+.hospital-zip-home .hzip-card-action{font-size:12.5px;font-weight:850;color:var(--indigo);display:flex;align-items:center;gap:7px;border:0;background:none;cursor:pointer;padding:0}
+.hospital-zip-home .hzip-card-action:hover{text-decoration:underline}
+.hospital-zip-home .hzip-card-action.hzip-muted{color:#949ba8;cursor:not-allowed}
+.hospital-zip-home .hzip-tag{font-size:10.5px;font-weight:800;padding:6px 9px;border-radius:20px;background:#eef6f2;color:#47836b;white-space:nowrap}
+.hospital-zip-home .hzip-tag.hzip-check{background:#fff4e1;color:#a47a38}
+.hospital-zip-home .hzip-tag.hzip-future{background:#e8f0ff;color:#818a9b}
+.hospital-zip-home .hzip-feature-panel{display:grid;grid-template-columns:.88fr 1.12fr;border-radius:25px;overflow:hidden;background:#f1f6ff;border:1px solid #d6e4ff;min-height:288px}
+.hospital-zip-home .hzip-feature-copy{padding:38px 34px 34px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.hospital-zip-home .hzip-feature-copy h3{font-size:27px;letter-spacing:-.055em;line-height:1.32;margin:14px 0 10px}
+.hospital-zip-home .hzip-feature-copy p{font-size:14px;color:#747d8e;line-height:1.65;margin:0;max-width:440px}
+.hospital-zip-home .hzip-feature-panel img{width:100%;height:100%;object-fit:cover;min-height:288px}
+.hospital-zip-home .hzip-feature-copy .hzip-btn{margin-top:23px}
+.hospital-zip-home .hzip-care-grid{display:grid;grid-template-columns:1fr 1fr;gap:19px}
+.hospital-zip-home .hzip-care-card{display:flex;align-items:stretch;min-height:235px;border-radius:22px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.hospital-zip-home .hzip-care-copy{padding:25px 25px 22px;min-width:0;flex:1;display:flex;align-items:flex-start;flex-direction:column}
+.hospital-zip-home .hzip-care-copy .hzip-service-num{font-size:11px;font-weight:900;color:#6fa3f7}
+.hospital-zip-home .hzip-care-copy h3{font-size:21px;letter-spacing:-.06em;margin:11px 0 10px}
+.hospital-zip-home .hzip-care-copy p{font-size:13px;line-height:1.68;color:#7d8293;margin:0}
+.hospital-zip-home .hzip-care-copy .hzip-card-footer{width:100%}
+.hospital-zip-home .hzip-care-photo{width:39%;object-fit:cover;object-position:53% center;min-width:145px}
+.hospital-zip-home .hzip-calendar-visual{width:39%;min-width:145px;background:linear-gradient(145deg,#e8f0ff,#dceeea);display:flex;justify-content:center;align-items:center;padding:20px}
+.hospital-zip-home .hzip-calendar-sheet{background:#fff;border-radius:14px;width:100%;max-width:170px;min-height:155px;padding:15px 11px;box-shadow:0 14px 30px rgb(29,78,216,.11);transform:rotate(5deg)}
+.hospital-zip-home .hzip-calendar-sheet strong{display:block;font-size:10px;color:#2563eb;margin-bottom:10px}
+.hospital-zip-home .hzip-calendar-sheet i{display:block;background:#e8f0ff;height:9px;border-radius:9px;margin-top:10px}
+.hospital-zip-home .hzip-calendar-sheet i:nth-child(3){width:70%;background:#d8eede}
+.hospital-zip-home .hzip-calendar-sheet i:nth-child(4){width:85%}
+.hospital-zip-home .hzip-info-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.hospital-zip-home .hzip-info-card{background:#fff;min-height:191px;padding:20px 19px;border:1px solid var(--line);border-radius:20px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.hospital-zip-home .hzip-info-card .hzip-tile-icon{width:51px;height:51px;border-radius:15px;background:#f1f6ff;color:#2563eb;display:grid;place-items:center}
+.hospital-zip-home .hzip-info-card:nth-child(2) .hzip-tile-icon{background:#e9f3f1;color:#488f7b}
+.hospital-zip-home .hzip-info-card:nth-child(3) .hzip-tile-icon{background:#f8f0e6;color:#b48146}
+.hospital-zip-home .hzip-info-card:nth-child(4) .hzip-tile-icon{background:#edf1fe;color:#627bb9}
+.hospital-zip-home .hzip-info-card h3{font-size:18px;line-height:1.35;letter-spacing:-.045em;margin:20px 0 7px}
+.hospital-zip-home .hzip-info-card p{font-size:12.5px;line-height:1.5;color:#85889b;margin:0;padding-right:18px}
+.hospital-zip-home .hzip-info-card .hzip-right-arrow{position:absolute;right:17px;bottom:19px;color:#6fa3f7}
+.hospital-zip-home .hzip-work-grid{display:grid;grid-template-columns:1fr 1fr 1.28fr;gap:18px}
+.hospital-zip-home .hzip-work-card{min-height:195px;background:#fff;border:1px solid var(--line);padding:25px 23px;border-radius:21px;display:flex;flex-direction:column}
+.hospital-zip-home .hzip-work-card .hzip-icon{width:30px;height:30px;color:#3b82f6}
+.hospital-zip-home .hzip-work-card h3{font-size:20px;line-height:1.35;margin:21px 0 9px;letter-spacing:-.05em}
+.hospital-zip-home .hzip-work-card p{font-size:13px;color:#868d9b;line-height:1.6;margin:0}
+.hospital-zip-home .hzip-work-card.hzip-sponsor{background:linear-gradient(125deg,#2563eb,#3b82f6);color:#fff;border-color:transparent;position:relative;overflow:hidden}
+.hospital-zip-home .hzip-work-card.hzip-sponsor::after{content:"";position:absolute;width:210px;height:210px;border:1px solid rgba(255,255,255,.2);border-radius:50%;right:-80px;top:-100px;box-shadow:0 0 0 35px rgba(255,255,255,.04),0 0 0 75px rgba(255,255,255,.03)}
+.hospital-zip-home .hzip-work-card.hzip-sponsor p{color:#e8f0ff}
+.hospital-zip-home .hzip-work-card.hzip-sponsor .hzip-icon{color:#fff}
+.hospital-zip-home .hzip-work-card .hzip-card-action{margin-top:auto;padding-top:20px}
+.hospital-zip-home .hzip-work-card.hzip-sponsor .hzip-card-action{color:#fff}
+.hospital-zip-home .hzip-footer{margin-top:57px;padding:24px 0 5px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;color:#9396a7;font-size:12px;line-height:1.6}
+.hospital-zip-home .hzip-bottom-nav{display:none}
+.hospital-zip-home .hzip-toast{position:fixed;z-index:90;bottom:28px;left:50%;transform:translate(-50%,30px);background:#1e3a8a;color:#fff;padding:14px 19px;font-size:13px;line-height:1.45;border-radius:13px;box-shadow:0 16px 44px rgba(0,0,0,.16);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:min(440px,calc(100vw - 24px));text-align:center}
+.hospital-zip-home .hzip-toast.hzip-visible{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1430px){.hospital-zip-home{padding:30px 30px 70px}
+.hospital-zip-home .hzip-topbar{padding:0 30px}
+.hospital-zip-home .hzip-benefit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hospital-zip-home .hzip-service-cover{height:172px}
+.hospital-zip-home .hzip-service-body{min-height:143px}
+.hospital-zip-home .hzip-hero-copy{padding:44px 25px 44px 37px}
+.hospital-zip-home .hzip-hero h1{font-size:36px}
+.hospital-zip-home .hzip-hospital-copy strong{max-width:175px}
+.hospital-zip-home .hzip-info-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:1100px){.hospital-zip-home{--sidebar:207px}
+.hospital-zip-home .hzip-sidebar{padding-left:10px;padding-right:10px}
+.hospital-zip-home .hzip-side-item{font-size:12.5px;gap:9px}
+.hospital-zip-home .hzip-brand-name{font-size:19px}
+.hospital-zip-home .hzip-hero{grid-template-columns:1.05fr .95fr}
+.hospital-zip-home .hzip-hero h1{font-size:31px}
+.hospital-zip-home .hzip-hero p{font-size:13px}
+.hospital-zip-home .hzip-hospital-name{max-width:210px}
+.hospital-zip-home .hzip-hospital-copy strong{max-width:136px}
+.hospital-zip-home .hzip-care-grid{grid-template-columns:1fr}
+.hospital-zip-home .hzip-care-card{min-height:212px}
+.hospital-zip-home .hzip-work-grid{grid-template-columns:repeat(2,1fr)}
+.hospital-zip-home .hzip-work-card.hzip-sponsor{grid-column:span 2}
+}
+@media(max-width:850px){.hospital-zip-home .hzip-layout{grid-template-columns:minmax(0,1fr)}
+.hospital-zip-home .hzip-sidebar{display:none}
+.hospital-zip-home .hzip-topbar{height:72px;padding:0 23px}
+.hospital-zip-home .hzip-breadcrumb{display:none}
+.hospital-zip-home .hzip-mobile-logo{display:flex;align-items:center;gap:9px;font-size:20px;font-weight:900;letter-spacing:-.06em;color:#1e3a8a}
+.hospital-zip-home .hzip-mobile-logo .hzip-brand-mark{width:35px;height:35px;border-radius:10px;font-size:18px}
+.hospital-zip-home .hzip-hospital-name{margin-left:auto}
+.hospital-zip-home .hzip-round-control{height:43px;width:43px;min-height:43px}
+.hospital-zip-home .hzip-outline-control{min-height:43px}
+.hospital-zip-home .hzip-avatar-control{height:43px;width:43px;min-height:43px}
+.hospital-zip-home{padding:25px 23px 110px}
+.hospital-zip-home .hzip-hero{min-height:320px}
+.hospital-zip-home .hzip-hero-photo{min-height:320px}
+.hospital-zip-home .hzip-hero-copy{padding:35px 24px 35px 30px}
+.hospital-zip-home .hzip-hero h1{font-size:clamp(29px,4vw,36px)}
+.hospital-zip-home .hzip-section{margin-top:43px}
+.hospital-zip-home .hzip-bottom-nav{display:flex;align-items:center;justify-content:space-around;position:fixed;z-index:30;bottom:0;left:0;right:0;height:75px;background:#fff;border-top:1px solid #d6e4ff;padding-bottom:env(safe-area-inset-bottom)}
+.hospital-zip-home .hzip-bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex:1;color:#8a919e;font-size:10px;font-weight:850}
+.hospital-zip-home .hzip-bottom-nav a.hzip-active{color:var(--indigo)}
+.hospital-zip-home .hzip-bottom-nav .hzip-icon{width:22px;height:22px}
+.hospital-zip-home .hzip-footer{margin-bottom:20px}
+}
+@media(max-width:600px){.hospital-zip-home .hzip-preview-ribbon{height:auto;min-height:38px;padding:8px 12px;text-align:center;font-size:10.5px;gap:7px}
+.hospital-zip-home .hzip-topbar{height:66px;padding:0 15px;gap:6px}
+.hospital-zip-home .hzip-mobile-logo{font-size:17px;gap:6px}
+.hospital-zip-home .hzip-mobile-logo .hzip-brand-mark{width:30px;height:30px;font-size:17px;border-radius:9px}
+.hospital-zip-home .hzip-header-actions{gap:6px}
+.hospital-zip-home .hzip-hospital-name{background:transparent;border:0;padding:0 3px 0 0;max-width:156px;gap:5px}
+.hospital-zip-home .hzip-hospital-symbol{display:none}
+.hospital-zip-home .hzip-hospital-copy small{font-size:9px}
+.hospital-zip-home .hzip-hospital-copy strong{font-size:12px;max-width:120px}
+.hospital-zip-home .hzip-round-control{width:40px;height:40px;min-height:40px;border:0;background:#f1f6ff}
+.hospital-zip-home .hzip-outline-control{display:none}
+.hospital-zip-home .hzip-avatar-control{width:39px;height:39px;min-height:39px}
+.hospital-zip-home .hzip-topbar .hzip-round-control:nth-of-type(1){display:none}
+.hospital-zip-home{padding:17px 15px 110px}
+.hospital-zip-home .hzip-hero{grid-template-columns:1fr;border-radius:23px}
+.hospital-zip-home .hzip-hero-copy{padding:30px 24px 24px}
+.hospital-zip-home .hzip-hero h1{font-size:31px;line-height:1.3;margin:13px 0 12px}
+.hospital-zip-home .hzip-hero p{font-size:13px;line-height:1.65}
+.hospital-zip-home .hzip-hero-actions{margin-top:20px}
+.hospital-zip-home .hzip-hero-actions .hzip-btn{flex:1;min-width:120px;padding:0 10px;font-size:12px;min-height:44px}
+.hospital-zip-home .hzip-hero-photo{min-height:210px;order:2}
+.hospital-zip-home .hzip-hero-photo::before{display:none}
+.hospital-zip-home .hzip-hero-photo img{object-position:center 42%}
+.hospital-zip-home .hzip-hero-floating{right:12px;bottom:12px;padding:8px 11px;font-size:10px}
+.hospital-zip-home .hzip-section{margin-top:40px}
+.hospital-zip-home .hzip-section h2{font-size:23px}
+.hospital-zip-home .hzip-section-description{font-size:12.5px;margin-top:7px}
+.hospital-zip-home .hzip-section-heading{margin-bottom:15px}
+.hospital-zip-home .hzip-section-count{display:none}
+.hospital-zip-home .hzip-benefit-grid,.hospital-zip-home .hzip-care-grid,.hospital-zip-home .hzip-info-grid,.hospital-zip-home .hzip-work-grid{grid-template-columns:1fr;gap:13px}
+.hospital-zip-home .hzip-service-cover{height:172px}
+.hospital-zip-home .hzip-service-body{padding:17px 19px 17px;min-height:137px}
+.hospital-zip-home .hzip-service-body h3{font-size:20px;margin-top:0}
+.hospital-zip-home .hzip-service-body p{font-size:13px}
+.hospital-zip-home .hzip-card-footer{padding-top:17px}
+.hospital-zip-home .hzip-feature-panel{display:flex;flex-direction:column}
+.hospital-zip-home .hzip-feature-panel img{min-height:0;height:200px;order:-1}
+.hospital-zip-home .hzip-feature-copy{padding:24px 22px 25px}
+.hospital-zip-home .hzip-feature-copy h3{font-size:24px}
+.hospital-zip-home .hzip-feature-copy p{font-size:13px}
+.hospital-zip-home .hzip-feature-copy .hzip-btn{margin-top:16px}
+.hospital-zip-home .hzip-care-card{min-height:206px}
+.hospital-zip-home .hzip-care-copy{padding:21px 17px}
+.hospital-zip-home .hzip-care-copy h3{font-size:18px;line-height:1.4}
+.hospital-zip-home .hzip-care-copy p{font-size:12px}
+.hospital-zip-home .hzip-care-photo,.hospital-zip-home .hzip-calendar-visual{width:36%;min-width:115px}
+.hospital-zip-home .hzip-calendar-visual{padding:10px}
+.hospital-zip-home .hzip-info-card{min-height:136px;padding:16px 17px}
+.hospital-zip-home .hzip-info-card .hzip-tile-icon{width:42px;height:42px}
+.hospital-zip-home .hzip-info-card h3{margin:12px 0 4px;font-size:18px}
+.hospital-zip-home .hzip-info-card p{font-size:12px}
+.hospital-zip-home .hzip-info-card .hzip-right-arrow{right:17px;bottom:15px}
+.hospital-zip-home .hzip-work-card{min-height:165px;padding:21px 19px}
+.hospital-zip-home .hzip-work-card.hzip-sponsor{grid-column:auto}
+.hospital-zip-home .hzip-work-card h3{margin-top:15px}
+.hospital-zip-home .hzip-footer{display:block;font-size:11px}
+.hospital-zip-home .hzip-footer span{display:block;margin-bottom:7px}
+.hospital-zip-home .hzip-toast{bottom:89px}
+}
+.hospital-zip-home .hzip-info-card{cursor:pointer;transition:transform .18s,box-shadow .18s}
+.hospital-zip-home .hzip-info-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+@media(max-width:600px){.hospital-zip-home .hzip-hero-actions{width:100%;display:grid;grid-template-columns:1fr;gap:9px}
+.hospital-zip-home .hzip-hero-actions .hzip-btn{width:100%;min-width:0;white-space:nowrap}
+}
+@media(max-width:600px){.hospital-zip-home .hzip-topbar .hzip-round-control:nth-of-type(1){display:flex;width:36px;height:36px;min-height:36px}
+.hospital-zip-home .hzip-topbar .hzip-avatar-control{width:36px;height:36px;min-height:36px}
+.hospital-zip-home .hzip-hospital-name{max-width:132px}
+.hospital-zip-home .hzip-hospital-copy strong{max-width:102px}
+.hospital-zip-home .hzip-bottom-nav button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;flex:1;border:0;background:transparent;color:#8a919e;font-size:10px;font-weight:850;padding:0;cursor:pointer}
+.hospital-zip-home .hzip-bottom-nav button .hzip-icon{width:22px;height:22px}
+}
+@media(max-width:360px){.hospital-zip-home .hzip-topbar{padding:0 10px;gap:3px}
+.hospital-zip-home .hzip-mobile-logo{font-size:16px}
+.hospital-zip-home .hzip-mobile-logo .hzip-brand-mark{width:27px;height:27px}
+.hospital-zip-home .hzip-hospital-name{max-width:118px}
+.hospital-zip-home .hzip-hospital-copy small{max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:8px}
+.hospital-zip-home .hzip-hospital-copy strong{font-size:11px;max-width:91px}
+.hospital-zip-home .hzip-header-actions{gap:2px}
+.hospital-zip-home .hzip-topbar .hzip-round-control:nth-of-type(1){width:34px;height:34px;min-height:34px}
+.hospital-zip-home .hzip-topbar .hzip-avatar-control{width:34px;height:34px;min-height:34px}
+}
+@media(prefers-reduced-motion:reduce){.hospital-zip-home{scroll-behavior:auto}
+.hospital-zip-home *,.hospital-zip-home *::before,.hospital-zip-home *::after{transition:none!important}
+}
+.hospital-zip-home{width:100%;min-width:0;background:var(--canvas);margin:0 auto;scroll-padding-top:115px}.hospital-zip-home .hzip-info-card{text-align:left;font:inherit;color:inherit;cursor:pointer}.hospital-zip-home button:disabled{cursor:not-allowed;box-shadow:none}.hospital-zip-home button:disabled:hover{transform:none;text-decoration:none}.hospital-zip-home .hzip-card-action:disabled{color:#949ba8}.hospital-zip-home .hzip-info-card:disabled{opacity:1}.hospital-zip-home .hzip-service-runtime-status{display:block;font-size:11px;line-height:1.6;color:#818999;margin-top:12px}.hospital-zip-home .hzip-work-card.hzip-sponsor .hzip-service-runtime-status{color:#e8f0ff}.hospital-zip-home .hzip-info-card .hzip-service-runtime-status{padding-right:12px}.hospital-zip-home .hzip-btn:disabled{background:#e8f0ff;color:#8a909d;border-color:#e6e9ee}.hospital-zip-home .hzip-sprite{display:block}

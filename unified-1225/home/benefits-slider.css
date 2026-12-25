@@ -1,0 +1,76 @@
+/* DoctorPet home: additive full-width carousel. All styles are scoped. */
+.dp-benefits-showcase{--dp-view-width:100vw;--dp-slide-width:294px;--dp-slide-gap:20px;width:var(--dp-view-width);margin-left:calc((100% - var(--dp-view-width))/2);margin-bottom:26px;isolation:isolate;}
+.dp-benefits-tools{width:min(1280px,calc(100% - 80px));margin:0 auto 12px;display:flex;justify-content:space-between;align-items:center;gap:14px;}
+.dp-benefits-caption{color:#757c8a;font-size:13px;display:flex;align-items:center;gap:9px;}
+.dp-benefits-caption strong{color:#2563eb;font-weight:800;}
+.dp-benefits-live-dot{width:6px;height:6px;border-radius:50%;background:#6fa3f7;box-shadow:0 0 0 4px #eef4ff;flex:none;}
+.dp-benefits-controls{display:flex;gap:7px;align-items:center;flex:none;}
+.dp-benefits-controls button{height:42px;min-width:42px;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#fff;border:1px solid #d6e4ff;color:#2563eb;border-radius:13px;font:inherit;font-size:13px;font-weight:750;cursor:pointer;}
+.dp-benefits-controls button:hover:not(:disabled){background:#eef4ff;border-color:#a8c5fb;}
+.dp-benefits-controls button:disabled{opacity:.35;cursor:default;}
+.dp-benefits-controls .dp-benefits-play{padding:0 14px;min-width:119px;}
+.dp-benefits-controls svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.dp-benefits-viewport{position:relative;width:100%;overflow-x:auto;overflow-y:hidden;padding:10px 0 25px;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y;cursor:grab;scroll-behavior:auto;}
+.dp-benefits-viewport::-webkit-scrollbar{display:none;}
+.dp-benefits-viewport:focus-visible{outline:3px solid #6fa3f7;outline-offset:-3px;}
+.dp-benefits-viewport.dp-dragging{cursor:grabbing;user-select:none;}
+.dp-benefits-track{width:max-content;display:flex;align-items:stretch;gap:var(--dp-slide-gap);padding:0 26px;}
+.dp-benefit-slide{flex:0 0 var(--dp-slide-width);width:var(--dp-slide-width);margin:0;}
+.dp-benefit-slide[hidden]{display:none!important;}
+.dp-benefit-card{display:flex;flex-direction:column;width:100%;height:100%;min-height:344px;padding:0;text-align:left;background:#fff;border:1px solid #d6e4ff;border-radius:21px;overflow:hidden;box-shadow:0 6px 23px #1d4ed807;color:#23283f;font-family:inherit;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s;}
+.dp-benefit-card:hover{transform:translateY(-3px);border-color:#a8c5fb;box-shadow:0 14px 28px #1d4ed814;}
+.dp-benefit-card:focus-visible{outline:3px solid #6fa3f7;outline-offset:4px;}
+.dp-benefit-image{display:block;position:relative;overflow:hidden;flex:none;height:154px;background:#eef4ff;width:100%;}
+.dp-benefit-image>img{width:100%;height:100%;object-fit:cover;user-select:none;pointer-events:none;}
+.dp-benefit-image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#1d4ed80b,transparent 60%);pointer-events:none;}
+.dp-benefit-badge{position:absolute;left:13px;top:13px;z-index:2;display:inline-flex;align-items:center;gap:6px;background:#fffffff2;color:#2563eb;border-radius:8px;padding:5px 9px;font-size:10px;letter-spacing:.015em;font-weight:800;box-shadow:0 3px 9px #1d4ed809;}
+.dp-benefit-copy{padding:18px 20px 17px;display:flex;flex-direction:column;flex:1;min-width:0;}
+.dp-benefit-category{color:#3b82f6;font-size:11px;font-weight:750;margin-bottom:7px;}
+.dp-benefit-card[data-group="community"] .dp-benefit-category{color:#438c77;}
+.dp-benefit-card[data-group="partnership"] .dp-benefit-category{color:#b18054;}
+.dp-benefit-title{font-weight:850;font-size:20px;line-height:1.4;letter-spacing:-.05em;word-break:keep-all;overflow-wrap:anywhere;margin:0;}
+.dp-benefit-description{font-size:13px;line-height:1.75;color:#7a808d;margin:9px 0 14px;word-break:keep-all;}
+.dp-benefit-open{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:800;color:#2563eb;margin-top:auto;gap:8px;}
+.dp-benefit-open svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.dp-benefits-foot{width:min(1280px,calc(100% - 80px));margin:0 auto;display:flex;align-items:center;gap:14px;justify-content:space-between;}
+.dp-benefits-hint{font-size:11px;line-height:1.6;color:#858c9a;}
+.dp-benefits-position{font-size:12px;font-weight:800;color:#3b82f6;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.dp-benefits-progress{height:3px;background:#d6e4ff;flex:1;max-width:220px;border-radius:9px;overflow:hidden;}
+.dp-benefits-progress i{display:block;width:30%;height:100%;background:#6fa3f7;border-radius:9px;}
+.dp-benefits-detail-head{display:flex;align-items:center;gap:11px;margin:30px 0 16px;color:#1d4ed8;font-size:14px;font-weight:750;}
+.dp-benefits-detail-head:after{content:"";height:1px;flex:1;background:#d6e4ff;}
+.dp-benefit-image .dp-browser-art{position:absolute;inset:0;padding:21px 27px 0;background:linear-gradient(130deg,#d6e4ff,#eef4f8);}
+.dp-browser-art .browser-frame{height:145px;transform:rotate(-3deg);border-width:4px;}
+.dp-browser-art .browser-top{height:14px;}
+.dp-browser-art .browser-preview{height:79px;}
+.dp-browser-art .browser-copy{font-size:10px;}
+.dp-browser-art .browser-bottom{padding:9px;}
+.dp-browser-art .browser-bottom i{height:20px;}
+.dp-benefits-showcase[data-autoplay="playing"] .dp-benefits-live-dot{background:#4b9d80;box-shadow:0 0 0 4px #e7f3ed;}
+@media(max-width:1000px){.dp-benefits-tools,.dp-benefits-foot{width:calc(100% - 48px);}}
+@media(max-width:600px){
+ .dp-benefits-showcase{--dp-slide-width:min(286px,calc(var(--dp-view-width) - 52px));--dp-slide-gap:14px;margin-bottom:22px;}
+ .dp-benefits-tools,.dp-benefits-foot{width:calc(100% - 32px);}
+ .dp-benefits-tools{align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
+ .dp-benefits-caption{font-size:11px;gap:7px;}
+ .dp-benefits-controls{margin-left:auto;gap:5px;}
+ .dp-benefits-controls button{min-width:38px;height:40px;border-radius:11px;font-size:11px;}
+ .dp-benefits-controls .dp-benefits-play{min-width:101px;padding:0 10px;}
+ .dp-benefits-controls svg{width:16px;height:16px;}
+ .dp-benefits-track{padding-inline:16px;}
+ .dp-benefits-viewport{padding-bottom:20px;}
+ .dp-benefit-card{min-height:331px;border-radius:19px;}
+ .dp-benefit-image{height:145px;}
+ .dp-benefit-copy{padding:17px 18px 16px;}
+ .dp-benefit-title{font-size:19px;}
+ .dp-benefit-description{font-size:13px;}
+ .dp-benefits-foot{gap:8px;flex-wrap:wrap;}
+ .dp-benefits-progress{max-width:110px;}
+ .dp-benefits-hint{flex-basis:100%;order:3;font-size:10px;}
+ .dp-benefits-detail-head{font-size:13px;margin-top:25px;}
+}
+@media(max-width:359px){.dp-benefits-tools{align-items:flex-start}.dp-benefits-caption{padding-top:4px;flex-basis:100%}.dp-benefits-controls{margin-left:0;}.dp-benefits-showcase{--dp-slide-width:calc(var(--dp-view-width) - 48px)}.dp-benefit-title{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.dp-benefit-card{transition:none!important}.dp-benefits-viewport{scroll-behavior:auto!important}}
+@media print{.dp-benefits-showcase,.dp-benefits-detail-head{display:none!important}}
+/* Keep live announcements available to assistive technology without extra visual text. */
+.dp-benefits-showcase [data-dp-status]{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;}

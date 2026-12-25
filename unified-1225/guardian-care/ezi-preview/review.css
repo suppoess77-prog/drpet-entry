@@ -1,0 +1,74 @@
+:root{font:16px/1.55 system-ui,sans-serif;color:#123632;background:#f1f7f3;color-scheme:light}*{box-sizing:border-box}body{margin:0}.wrap{width:min(100% - 28px,760px);margin:auto}.top{display:flex;justify-content:space-between;align-items:center;min-height:54px;font-size:.88rem}header{background:#fff;border-bottom:1px solid #d5e6dd}.brand{font-size:1.2rem;font-weight:900;text-decoration:none;color:#0e6251}.hero{margin:18px 0 12px;background:#103d34;color:#fff;border-radius:20px;padding:clamp(20px,5vw,42px)}.hero small{color:#b6eee1;font-weight:750}.hero h1{margin:6px 0;line-height:1.2;font-size:clamp(1.6rem,5vw,2.4rem)}.hero p{margin:8px 0 0}nav,.buttons,.line,.composer{display:flex;gap:8px;align-items:center;flex-wrap:wrap}nav a,button{min-height:42px;padding:9px 13px;border:1px solid #19634f;border-radius:9px;font:inherit;font-weight:700;background:#12614f;color:#fff;text-decoration:none;cursor:pointer}nav a:not([aria-current]),.secondary{background:#fff;color:#125348;border-color:#86aa9e}.hint,#status{font-size:.92rem;color:#3b5a50}#status:empty{display:none}#register,#inbox,#chat{background:#fff;padding:clamp(14px,4vw,23px);border:1px solid #cfe2d8;border-radius:14px;margin:14px 0}h2{margin:0 0 12px;font-size:1.25rem}.line{justify-content:space-between}.line h2{margin:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{font-weight:650;display:block}input:not([type=checkbox]),select{margin-top:4px;width:100%;min-height:44px;padding:8px;border:1px solid #89aba0;border-radius:8px;color:#113a32;background:white;font:inherit}.agree{margin:16px 0}.composer{flex-wrap:nowrap}.composer input{margin:0}.composer button{white-space:nowrap}#messages{margin:14px 0;min-height:90px;max-height:360px;overflow:auto;background:#eff8f3;border-radius:10px;padding:12px}.bubble{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:8px 10px;border-radius:8px;margin:6px 0;max-width:92%}.bubble.mine{margin-left:auto;background:#d1efe2}.bubble small{display:block;font-weight:700;color:#345f50}#rooms{list-style:none;padding:0;margin:8px 0 0}li{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid #e6efe9}button:disabled{opacity:.55;cursor:wait}[hidden]{display:none!important}@media(max-width:390px){.grid{grid-template-columns:1fr}nav a{padding:7px 9px;font-size:.91rem}}
+
+#details,#copy-panel{background:#fff;padding:14px;border:1px solid #cfe2d8;border-radius:12px;margin:12px 0}#chat-frame{display:block;width:100%;height:clamp(520px,80dvh,820px);border:1px solid #b8d5cb;border-radius:10px;margin-bottom:12px}#profile{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}dt{font-weight:700}dd{margin:0;overflow-wrap:anywhere}#copy-list label{padding:7px;white-space:pre-wrap;overflow-wrap:anywhere}#copy-list{max-height:340px;overflow:auto}
+
+#care-links{margin:0 0 14px}#clinic-home{color:#0f5e4b;font-weight:700;padding:8px 0;text-underline-offset:.2em}#care-inline{margin-bottom:16px;border:1px solid #b8d5cb;background:#fff;border-radius:14px;overflow:hidden}#care-inline .care-inline-header{padding:9px 12px}#care-inline iframe{display:block;width:100%;height:clamp(480px,80dvh,850px);border:0;border-top:1px solid #b8d5cb}#care-inline h2{font-size:1rem}@media(max-width:600px){#care-inline{margin-inline:-10px}.care-inline-header button{min-height:42px}}
+
+/* Existing doctor inboxes share the card layout. Guardian and admin rows use their original styles. */
+#rooms .owner-room {
+ --room-ink:#193c34; --room-muted:#49645c; --room-line:#d2e2da; --room-wash:#f3f8f5;
+ display:grid; grid-template-columns:minmax(0,1fr); align-items:start; gap:.68rem;
+ margin:.7rem 0 0; padding:.9rem; background:white; border:1px solid var(--room-line); border-radius:12px;
+ color:var(--room-ink); text-align:left; word-break:keep-all; overflow-wrap:anywhere;
+}
+#rooms .owner-room>.owner-identity {display:grid;justify-content:stretch;gap:.22rem;min-width:0}
+.owner-pets {display:grid;gap:.15rem}
+.owner-pet {display:flex;align-items:baseline;flex-wrap:wrap;gap:0 .5rem;margin:0}
+.owner-pet-name {font-size:1.25rem;line-height:1.32;font-weight:780}
+.owner-pet-breed {font-size:.91rem;color:var(--room-muted)}
+.owner-contact,.owner-queue {display:flex;align-items:center;flex-wrap:wrap;gap:.12rem .55rem;min-width:0}
+.owner-guardian,.owner-phone {font-size:.96rem}
+.owner-contact {padding:.3rem .55rem;background:var(--room-wash);border-radius:8px}
+.owner-guardian,.owner-phone {font-weight:700}
+.owner-phone-detail {display:inline-flex;align-items:baseline;gap:.3rem;flex-wrap:wrap}
+.owner-phone-label {font-size:.85rem;color:var(--room-muted)}
+.owner-phone {font-variant-numeric:tabular-nums;user-select:all}
+#rooms .owner-room .owner-copy-phone {
+ background:transparent;color:var(--room-ink);border:1px solid var(--room-line);
+ min-height:2.75rem;padding:.3rem .6rem;font-size:.84rem;font-weight:650;
+}
+.owner-copy-status,.owner-queue .ready-time,.intake-meta,.intake-recording .intake-received {font-size:.81rem;color:var(--room-muted)}
+.owner-copy-status:empty {display:none}
+.owner-queue .ready-state,.owner-queue .ready-time {margin:0}
+#rooms .owner-room>.owner-actions {display:flex;flex-wrap:wrap;justify-content:flex-start;gap:.35rem;min-width:0}
+#rooms .owner-actions button {min-height:2.75rem;font-size:.9rem}
+.owner-room .ready-intake {margin:0;padding:.65rem .75rem;background:var(--room-wash);border:1px solid var(--room-line);border-radius:8px;min-width:0;line-height:1.46}
+.intake-title {display:block;font-size:.92rem;font-weight:730}
+.intake-case {margin:.42rem 0 0;padding:0;border:0}
+.intake-case+.intake-case,.intake-recording+.intake-case,.intake-case+.intake-recording {margin-top:.55rem;padding-top:.55rem;border-top:1px solid var(--room-line)}
+.intake-case-title {display:flex;align-items:baseline;flex-wrap:wrap;gap:.12rem .7rem}
+.intake-subject {font-size:1rem;font-weight:725}
+.intake-meta,.intake-recording {display:flex;align-items:baseline;flex-wrap:wrap;gap:.15rem .55rem}
+.intake-source {font-weight:680}
+.intake-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem .8rem;margin:.45rem 0 0}
+.intake-field {min-width:0}
+.intake-label {font-size:.82rem;font-weight:660;color:var(--room-muted)}
+.intake-value {margin:0;color:var(--room-ink);font-size:1rem}
+.intake-unknown {color:var(--room-muted)}
+.intake-status {display:block;color:#774b17;font-size:.88rem}
+#inbox #connect-filter {margin-top:.8rem}
+@media(max-width:400px) {
+ #rooms .owner-room {padding:.68rem}
+ .owner-room .ready-intake {padding:.57rem}
+ .intake-fields {column-gap:.55rem}
+}
+
+[data-owner-inbox=on] header .top {min-height:54px;gap:.65rem}
+[data-owner-inbox=on] header .top>span:not(.dp-view-actions) {display:none}
+.owner-heading {display:flex;align-items:baseline;gap:.55rem;min-width:0}
+.owner-clinic-link {color:inherit;text-decoration:none}
+.owner-clinic-link:hover {text-decoration:underline}
+.owner-heading h1 {margin:0;font-size:clamp(1.04rem,3vw,1.35rem);line-height:1.22;overflow-wrap:anywhere}
+[data-owner-inbox=on] .dp-fullview {color:#153b57;background:#f1f7fb;border-color:#a7bbcb;min-height:44px}
+[data-owner-inbox=on] #inbox>.line {min-height:44px}
+[data-owner-inbox=on] #inbox #connect-filter {margin:.45rem 0}
+[data-owner-inbox=on] #inbox #connect-count {margin:.25rem 0;color:#4e6270;font-size:.84rem}
+.owner-room .intake-field:first-child .intake-value:not(.intake-unknown) {font-weight:720}
+.owner-copy-quiet {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:530px) {
+ [data-owner-inbox=on] header .top {min-height:52px}
+ [data-owner-inbox=on] #inbox {margin:8px 0;padding:.65rem}
+ .owner-heading {gap:.42rem}
+}
+
+[data-owner-inbox=on] :is(button,input,a,summary):focus-visible {outline:3px solid #2363a1;outline-offset:2px}

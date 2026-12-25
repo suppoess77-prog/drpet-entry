@@ -1,0 +1,8 @@
+/* Legacy contracts stay available in a low-priority cascade layer.
+   R2 components own presentation without specificity escalation. */
+@layer legacy;
+@import url('style.css') layer(legacy);
+@import url('admin-onboarding.css') layer(legacy);
+@import url('design-tokens.css') layer(legacy);
+@import url('ui-system.css') layer(legacy);
+@import url('internal-business-ui.css') layer(legacy);

@@ -1,0 +1,5 @@
+2026-11-17 후속: 기존 로컬 작업물이 현재 workspace에 없어 Library 인계 ZIP libfile_2e65e69337e8819191899cfe8a1b2409를 정식 복원. SHA1b239948... 일치 확인. Sites 최신 목록 v94 commit8ba7bce... 유지.
+새 수정: owner-scope-guard.mjs 및 owner-integration.mjs. 요청 도중 이탈/로그아웃한 응답 차단, 실제 adapter가401/403 반환하면 현재 편집폼·병원명 표시 제거 및 메뉴 잠금. 503은 권한회수로 오판하지 않음. 원본 request journal/DB/저장·게시 계약은 변경하지 않음.
+신규 단위시험6PASS, JS문법PASS. 최종UI브라우저미검수. 기존27시험 전체는 현재 복원 ZIP에 포함 안 된 최신 로컬 자료 때문에 재실행 안 함. 기존 결과를 이번 수정 검수로 대체해 주장하지 않음.
+운영/공용배포0, DB쓰기0, private review site 재배포0.
+남은 차단:6번 최신 공용정본 조율/전체실계정흐름, 사진·의료진상세·다중뉴스 미연결, private review 접근 시 로그인원점 보안경계. 실제404/네트워크와권한403 구분 유지.

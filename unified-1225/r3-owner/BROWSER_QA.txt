@@ -1,0 +1,7 @@
+실제 Chrome + 합성 계정, CSP connect-src none, 실제 API/DB쓰기 없음.
+PC: 원장9메뉴 렌더, 소개 입력 후 병원소식 탭 이동 입력보존 확인. 기존 controller save→모의 revision2/해시영수증 검증→저장완료. 공개확인→명시checkbox→모의PUBLISH→공개중 표시 확인.
+권한회수 후 저장시 featureRequest 도달0 (로그 POST 증가없음), 입력 disabled와 저장결과미확인 안내 유지. 기존 controller는 전송전 권한차단도 pending journal로 보수적으로 유지하므로 권한복구/원인판별 UX 추가검토 필요. 임의 pending 삭제 안함. 로그아웃 후 원장전체 화면 제거 확인.
+모바일: 405px iframe의390px 예상내용폭, 실제 소개 메뉴 클릭→해당 입력 focus/scroll 및 세로 폼·버튼 렌더 screenshot 확인. DOM 정확 clientWidth/scrollWidth 측정은 readonlyAPI/timeout 실패. 가로overflow 없음 단정안함. 실제휴대폰아님.
+타병원차단은 Node 실제v94 adapter 모의시험 통과, 브라우저 타병원 실계정 미검수.
+최종원장CSS/사진완전일치·전체9기능/E2E 아님. 사진/의료진/복수뉴스 계약미연결 그대로. 공개v12 회귀9PASS 재실행. preview stop.
+QA fixture 폴더 clinic-r3-owner-qa는 인계/운영 payload에서 제외.

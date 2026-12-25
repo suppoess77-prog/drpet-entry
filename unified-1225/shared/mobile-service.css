@@ -1,0 +1,29 @@
+/* Opt-in only. Existing submit, state and access logic untouched. */
+body.dp-compact-service{--sc-brand:#2563eb}
+body.dp-compact-service>header,body.dp-compact-service>header *{box-sizing:border-box}
+body.dp-compact-service :is(.sc-button,.trial-button,.nw-button,.admin-primary,.admin-outline,.sc-tabs button,.network-admin-tabs button,.editor-toolbar button){min-height:44px;border-radius:11px;font-size:14px;line-height:1.45;font-weight:700;word-break:keep-all}
+body.dp-compact-service :is(.sc-button.primary,.trial-button.primary,.nw-button.primary,.admin-primary,.sc-tabs button[aria-current=page],.network-admin-tabs button[aria-pressed=true]){background:#2563eb;border-color:#2563eb;color:#fff}
+body.dp-compact-service :is(.sc-form,.trial-editor,.enterprise-editor form,.nw-form) :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]),select,textarea){min-height:44px;border-radius:10px;max-width:100%;font-size:16px;box-sizing:border-box}
+body.dp-compact-service :is(.sc-tabs,.network-admin-tabs,.nw-tabs,.editor-toolbar){gap:8px}
+body.dp-compact-service :is(.sc-tabs,.network-admin-tabs,.nw-tabs) button{white-space:nowrap}
+body.dp-compact-service :is(.sc-button,.trial-button,.nw-button,.admin-primary,.admin-outline,.sc-tabs button,.network-admin-tabs button):focus-visible{outline:3px solid #6fa3f7;outline-offset:3px}
+body.dp-compact-service [hidden]{display:none!important}
+@media(max-width:800px){
+ body.dp-compact-service>header:is(.sc-top,.dp-service-header,.trial-top){display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;min-height:56px!important;height:auto!important;padding:6px 12px!important;gap:8px!important;max-width:none!important;overflow:hidden;box-sizing:border-box}
+ body.dp-compact-service>header:is(.sc-top,.dp-service-header,.trial-top)>a:first-child{display:inline-flex!important;flex:0 0 auto;min-height:44px;align-items:center;font-size:14px!important;white-space:nowrap;color:#2563eb;max-width:110px;overflow:hidden;text-overflow:ellipsis}
+ body.dp-compact-service>header:is(.sc-top,.dp-service-header,.trial-top)>a:first-child>span[aria-hidden=true]{display:none!important}
+ body.dp-compact-service>header:is(.sc-top,.dp-service-header,.trial-top)>nav{display:flex!important;flex:1 1 0;min-width:0!important;width:auto!important;max-width:none!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden;gap:5px!important;margin:0!important;padding:0!important}
+ body.dp-compact-service>header:is(.sc-top,.dp-service-header,.trial-top)>nav>a{display:inline-flex!important;flex:0 0 auto;min-height:44px;padding:8px 10px!important;align-items:center;font-size:14px!important;white-space:nowrap!important;word-break:keep-all}
+ body.dp-compact-service .sc-shell{padding-top:16px}
+ body.dp-compact-service :is(.sc-hero,.admin-hero){padding:20px 17px;border-radius:17px}
+ body.dp-compact-service :is(.sc-hero,.admin-hero) h1{font-size:23px;line-height:1.3}
+ body.dp-compact-service .sc-hero p{font-size:16px;line-height:1.55}
+ body.dp-compact-service :is(.sc-tabs,.network-admin-tabs,.nw-tabs){display:flex;flex-wrap:nowrap;overflow:auto;padding:3px 0;margin-block:14px}
+ body.dp-compact-service :is(.sc-tabs,.network-admin-tabs,.nw-tabs) button{flex:none}
+ body.dp-compact-service #admin-protected-content>header{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;min-height:58px!important;height:auto!important;padding:7px 12px!important;gap:8px!important}
+ body.dp-compact-service #admin-protected-content>header :is(.admin-brand-mark,.admin-header-label,.brand>span){display:none!important}
+ body.dp-compact-service #admin-protected-content>header :is(.admin-brand,.brand){font-size:17px!important;white-space:nowrap;flex:none}
+ body.dp-compact-service #admin-protected-content>header nav{display:flex!important;flex-wrap:nowrap!important;min-width:0;overflow:auto;gap:7px!important}
+ body.dp-compact-service #admin-protected-content>header nav a{flex:none;white-space:nowrap;min-height:44px;display:flex;align-items:center;font-size:14px}
+ body.dp-compact-service :is(.sc-muted,.sc-card p,.sc-detail-body,.sc-notice){font-size:16px;line-height:1.6}
+}

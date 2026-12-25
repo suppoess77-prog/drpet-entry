@@ -1,0 +1,14 @@
+.signup form:not([hidden]) { display: grid; gap: .6rem; }
+.signup form + form { margin-top: 1rem; }
+.signup label { font-weight: 700; }
+.signup input {
+  width: 100%;
+  min-height: 44px;
+  padding: .55rem .75rem;
+  border: 1px solid #3b82f6;
+  border-radius: 10px;
+  font: inherit;
+}
+.signup input:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+.signup button { justify-self: start; }
+.signup [role="status"] { margin-bottom: 0; }

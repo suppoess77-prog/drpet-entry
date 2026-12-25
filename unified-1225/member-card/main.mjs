@@ -1,0 +1,6 @@
+import {el,button,empty} from '../network-workspace/ui.mjs?v=20261124-workspace2';
+import {CARD_SLUG} from '../network-workspace/model.mjs?v=20261124-expansion1';
+import {readPublicCard,renderCard,publicCardActions} from '../network-workspace/cards.mjs?v=20261124-expansion1';
+const host=document.getElementById('member-card');let controller,generation=0;
+async function load(){const run=++generation;controller?.abort();controller=new AbortController();const q=new URL(location.href).searchParams,slug=q.getAll('id').length===1?q.get('id'):null;if(!CARD_SLUG.test(slug||'')){empty(host,'명함 주소를 확인해 주세요','공유받은 명함 링크 전체로 다시 접속해 주세요.');return;}try{const card=await readPublicCard(slug,{signal:controller.signal});if(run!==generation)return;renderCard(host,card,{extraActions:publicCardActions(card)});host.append(el('p','명함 주인이 선택한 항목만 공개됩니다. 저장과 연결 요청은 닥터펫 회원으로 로그인한 뒤 이용할 수 있습니다.','nw-muted'));document.title=(card.fields.displayName||'공개 전자명함')+' | 닥터펫';}catch(error){if(run!==generation||error.name==='AbortError')return;const p=empty(host,'현재 명함을 확인할 수 없습니다',error.message);p.append(button('다시 확인',()=>void load()));}}
+window.addEventListener('pagehide',()=>{generation++;controller?.abort();host.replaceChildren();});window.addEventListener('pageshow',event=>{if(event.persisted)void load();});void load();

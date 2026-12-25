@@ -1,0 +1,8 @@
+// Reused from healthroom v15 a154c72c395029cc5a7672919e3bda98d9821aaa; operating context adaptation.
+// Exact four contract declarations from frozen PH-01 R2; no fixture bytes/decoder import.
+import {text} from './photo-common.mjs';
+const require=(v,c)=>{if(!v)throw Error(c);};
+export const CATEGORIES=Object.freeze({eye:'눈',skin:'피부',ear:'귀',oral:'구강',wound:'외관상 상처·부종'});
+export const PROMPTS=Object.freeze({eye:['충혈·분비물','좌우 차이','눈 주변 모습'],skin:['붉은 부위','털 빠짐','피부 표면 모습'],ear:['귓바퀴 모습','분비물 유무','좌우 차이'],oral:['보이는 잇몸','치아 표면','구강 주변 모습'],wound:['외관상 상처','부은 부위','발생 시점']});
+export function questionnaire(q){require(q&&Object.keys(q).sort().join(',')==='category,duration,notes,observations','QUESTION_FIELDS');require(Object.hasOwn(CATEGORIES,q.category),'CATEGORY_REQUIRED');require(['today','days','weeks','unknown'].includes(q.duration),'DURATION_REQUIRED');require(Array.isArray(q.observations)&&q.observations.length>0&&q.observations.every(x=>PROMPTS[q.category].includes(x)),'OBSERVATIONS_REQUIRED');return {category:q.category,duration:q.duration,notes:text(q.notes,'문진',1000,false),observations:[...new Set(q.observations)]};}
+export function observationCandidate(q,photos){return {status:'UNVERIFIED_STUB',model:null,modelCalled:false,quality:{source:'LOCAL_SYNTHETIC_HEURISTIC',results:photos.map(x=>x.quality),clinicalQuality:'NOT_VALIDATED'},observableFeatures:{source:'GUARDIAN_QUESTIONNAIRE_ONLY',category:q.category,reported:[...q.observations],imageInferred:[]},uncertainty:'이미지 모델·데이터·라이선스·임상 검증 없음. 사진 특징을 추론하지 않았습니다.',careNeed:{status:'NOT_ASSESSED',message:'진료 필요성은 평가하지 않았습니다. 병원 확인이 필요합니다.'},diagnosis:null,internalOrganAssessment:null,patellarLuxationAssessment:null};}

@@ -1,0 +1,16 @@
+/* DoctorPet shared blue brand palette. Status colors and logo identity are independent. */
+:root,:host{
+  --brand-primary:#115596;
+  --brand-hover:#0d4277;
+  --brand-ink:#18324b;
+  --brand-deep:#153e69;
+  --brand-body:#34536f;
+  --brand-muted:#526b82;
+  --brand-accent:#3d7fb8;
+  --brand-highlight:#80acd4;
+  --brand-border:#bad2e9;
+  --brand-tint:#dceaf7;
+  --brand-surface:#eaf2fa;
+  --brand-soft:#f3f8fc;
+  --brand-faint:#f8fbfe;
+}

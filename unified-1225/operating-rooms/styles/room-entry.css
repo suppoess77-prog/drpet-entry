@@ -1,0 +1,14 @@
+body.operating-room-open>header,body.operating-room-open>main{display:none!important}body.operating-room-open{margin:0!important;background:#f5f6fb!important}.operating-room-session{padding:10px 18px;background:#f1f6ff;display:flex;align-items:center;gap:12px;font-size:12px}.operating-room-session span{flex:1}.operating-room-session button{padding:7px 12px;border:1px solid #a8c5fb;border-radius:8px;background:white}#operating-room-host[hidden]{display:none!important}#operating-room-host button:disabled{opacity:1;cursor:not-allowed}#operating-room-host a[aria-disabled=true]{opacity:1;cursor:default}.operating-room-overlay{position:fixed;inset:0;background:#12162a66;border:0;z-index:40}.operating-room-overlay[hidden]{display:none}.drawer-open .dp-sidebar{z-index:50!important}
+#operating-room-host .product-service:disabled::after{content:"운영 연결 전";display:block;position:absolute;right:16px;bottom:12px;font-size:11px;font-weight:500;color:var(--dp-indigo-muted,#656c7a)}#operating-room-host .product-service:disabled{position:relative;padding-bottom:32px}
+@media(max-width:767px){
+#operating-room-host .dp-frame01.dp-r2 .workspace-mobile-brand{display:block;white-space:nowrap;min-width:0}
+#operating-room-host .dp-frame01.dp-r2 .workspace-mobile-brand small{display:block;white-space:nowrap}
+#operating-room-host .dp-frame01.dp-r2 .dp-top-actions>.workspace-popover{padding:0;border:0;background:transparent;box-shadow:none}
+}
+
+/* Existing TNK owner entry, same target and account checks. */
+.tnk-owner-entry.secondary { display:flex; align-items:center; justify-content:space-between; gap:12px; max-width:420px; width:100%; margin:10px 0; padding:10px 15px; border:1px solid #6fa3f7; border-radius:16px; color:#fff; background:linear-gradient(112deg,#1e3a8a,#2563eb); text-decoration:none; text-align:left; }
+.tnk-owner-entry.secondary strong,.tnk-owner-entry.secondary small { display:block; color:#fff; }
+.tnk-owner-entry.secondary small { margin-top:4px; color:#f1f6ff; font-size:.875rem; }
+.tnk-owner-entry.secondary img { width:72px; height:auto; flex:none; }
+.tnk-owner-entry.secondary:focus-visible { outline:3px solid #3b82f6; outline-offset:3px; }

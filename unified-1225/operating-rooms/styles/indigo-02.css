@@ -1,0 +1,391 @@
+/* Caregiver routes only. Keep access, form controls, and state transitions in their existing code. */
+:is(body:has([data-dp04-guardian-healthroom]), body:has(.mobile-frame), body:has(.guardian-reader),
+    body:has(#g-filters), body:has(#pet-title):has(#workspace)),
+:is(.guardian-entry, #guardian, .top-guardian) {
+  --health02-background: var(--dp-indigo-bg, #0b1324);
+  --health02-panel: var(--dp-indigo-panel, #0b1324);
+  --health02-raised: var(--dp-indigo-panel-raised, #0b1324);
+  --health02-text: var(--dp-indigo-text, #f1f5ff);
+  --health02-muted: var(--dp-indigo-muted, #94a3b8);
+  --health02-border: var(--dp-indigo-border, #1e293b);
+  --health02-accent: var(--dp-indigo-accent, #a8c5fb);
+  --health02-action: var(--dp-indigo-action, #6fa3f7);
+  --health02-focus: var(--dp-indigo-focus, #d6e4ff);
+  --health02-warning: #f3d29c;
+  --health02-warning-background: #302522;
+  --health02-warning-border: #725544;
+  --health02-error: #ffc4cb;
+  --health02-error-background: #321f2b;
+  --health02-error-border: #784b5a;
+  --health02-action-text: #0b1324;
+}
+
+:is(body:has([data-dp04-guardian-healthroom]), body:has(.mobile-frame), body:has(.guardian-reader),
+    body:has(#g-filters), body:has(#pet-title):has(#workspace)) {
+  color-scheme: dark;
+  color: var(--health02-text);
+  background: var(--health02-background);
+}
+
+/* Entry within the clinic homepage. The rest of the homepage keeps its own theme. */
+body:has(.guardian-entry) .connect-strip,
+:is(.guardian-entry, #guardian) .guardian,
+.guardian-entry {
+  color: var(--health02-text, var(--dp-indigo-text, #f1f5ff));
+  background: var(--health02-panel, var(--dp-indigo-panel, #0b1324));
+  border-color: var(--health02-border, var(--dp-indigo-border, #1e293b));
+}
+
+:is(.guardian-entry, #guardian) :is(h2, strong) { color: var(--health02-text); }
+:is(.guardian-entry, #guardian) :is(p, small) { color: var(--health02-muted); }
+#guardian .guardian .eyebrow { color: var(--health02-accent); }
+
+:is(.guardian-entry > a, #guardian .guardian-review-link, .top-guardian) {
+  color: var(--health02-accent);
+  background: var(--health02-raised);
+  border-color: var(--health02-border);
+  min-height: 44px;
+}
+
+#guardian .guardian button:disabled {
+  color: var(--health02-muted);
+  background: var(--health02-raised);
+  border-color: var(--health02-border);
+  cursor: not-allowed;
+}
+
+/* Caregiver room and educational article list/detail. */
+:is(body:has(.guardian-reader), body:has(#g-filters)) :is(.review-bar, .review-fixture, .g-stats > div, .g-gates, .g-item, .g-detail, .g-empty) {
+  color: var(--health02-text);
+  background: var(--health02-panel);
+  border-color: var(--health02-border);
+}
+
+:is(body:has(.guardian-reader), body:has(#g-filters)) :is(.review-lead, .review-muted, .review-footer, .g-item p, .g-detail .g-meta, #g-search-help) {
+  color: var(--health02-muted);
+}
+
+:is(body:has(.guardian-reader), body:has(#g-filters)) :is(.review-bar a, .review-link, .eyebrow, .g-stats b, .g-detail a) {
+  color: var(--health02-accent);
+}
+
+:is(body:has(.guardian-reader), body:has(#g-filters)) :is(.review-link, .g-tag, #g-pagination button, .g-filters .secondary) {
+  color: var(--health02-accent);
+  background: var(--health02-raised);
+  border-color: var(--health02-border);
+}
+
+body:has(.guardian-reader) .guardian-reader {
+  border-color: var(--health02-border);
+  background: var(--health02-background);
+}
+
+body:has(#g-filters) .g-item[data-selected="true"] { border-color: var(--health02-action); }
+body:has(#g-filters) .g-item h2 button { color: var(--health02-text); }
+body:has(#g-filters) .g-item h2 button:hover { color: var(--health02-accent); }
+body:has(#g-filters) :is(.g-filters input, .g-filters select) {
+  color: var(--health02-text);
+  background: var(--health02-background);
+  border-color: var(--health02-border);
+  min-height: 44px;
+}
+
+body:has(#g-filters) :is(.g-tag.warning, .g-detail .g-warning, .g-detail .g-urgent) {
+  color: var(--health02-warning);
+  background: var(--health02-warning-background);
+  border-color: var(--health02-warning-border);
+}
+
+/* Guardian review shell and the 390px iframe wrapper. */
+:is(body:has([data-dp04-guardian-healthroom]), body:has(.mobile-frame)) :is(.qa-top, .qa-shell aside, .qa-controls, .qa-aside-note) {
+  color: var(--health02-text);
+  background: var(--health02-panel);
+  border-color: var(--health02-border);
+}
+
+:is(body:has([data-dp04-guardian-healthroom]), body:has(.mobile-frame)) :is(.qa-brand strong, .qa-aside-note strong, .qa-controls a, .qa-top a) {
+  color: var(--health02-accent);
+}
+
+body:has([data-dp04-guardian-healthroom]) .qa-brand svg { fill: var(--health02-accent); }
+body:has([data-dp04-guardian-healthroom]) :is(.qa-brand span, .qa-side-eyebrow, .qa-aside-note p, .qa-controls summary, .qa-shell nav a),
+body:has(.mobile-frame) .mobile-note { color: var(--health02-muted); }
+
+body:has([data-dp04-guardian-healthroom]) .qa-shell nav :is(a:hover, .qa-nav-active) {
+  color: var(--health02-accent);
+  background: var(--health02-raised);
+}
+
+body:has([data-dp04-guardian-healthroom]) .qa-preview-badge {
+  color: var(--health02-warning);
+  background: var(--health02-warning-background);
+  border-color: var(--health02-warning-border);
+}
+
+body:has(.mobile-frame) .mobile-frame {
+  border-color: var(--health02-border);
+  background: var(--health02-background);
+}
+
+/* The health note form is the existing form and keeps its actual disabled state. */
+[data-dp04-guardian-healthroom][data-dp04-polish] {
+  --dp04-green: var(--health02-action);
+  --dp04-green-deep: var(--health02-accent);
+  --dp04-mint: var(--health02-raised);
+  --dp04-ink: var(--health02-text);
+  --dp04-muted: var(--health02-muted);
+  --dp04-border: var(--health02-border);
+  --dp04-surface: var(--health02-panel);
+  --dp04-page: var(--health02-background);
+  color: var(--health02-text);
+  background: var(--health02-background);
+}
+
+[data-dp04-guardian-healthroom][data-dp04-polish] [data-dp04-hero]:not([hidden]) {
+  background: radial-gradient(ellipse at top left, #1e3a8a, var(--health02-panel) 66%);
+  border-color: var(--health02-border);
+}
+
+[data-dp04-guardian-healthroom][data-dp04-polish] :is([data-dp04-guide], [data-dp04-panel], [data-dp04-context], [data-guardian-notebook-list], .info-card) {
+  color: var(--health02-text);
+  background: var(--health02-panel);
+  border-color: var(--health02-border);
+  box-shadow: none;
+}
+
+[data-dp04-guardian-healthroom][data-dp04-polish] :is([data-dp04-eyebrow], [data-dp04-card-heading] p, [data-own-photo-case-detail] h4, [data-native-photo-case-list] > h3, [data-guardian-notebook-fields] legend) {
+  color: var(--health02-accent);
+}
+
+[data-dp04-guardian-healthroom][data-dp04-polish] :is([data-dp04-hero-description], [data-dp04-caption], [data-dp04-guide] > p, [data-dp04-guide] small,
+    [data-dp04-context-item] small, [data-dp04-intro], [data-dp04-footnote], [data-dp04-footer], [data-dp04-photo-area] > label > span,
+    [data-dp04-photo-area] > p, [data-basic-photo-questionnaire] > p) {
+  color: var(--health02-muted);
+}
+
+[data-dp04-guardian-healthroom][data-dp04-polish] :is([data-dp04-guide] li > span, [data-dp04-avatar], [data-dp04-context-icon], [data-dp04-heading-icon],
+    [data-dp04-neutral-badge], [data-dp04-private-label], [data-guardian-notebook-fields] p, [data-basic-photo-questionnaire] fieldset > label,
+    [data-basic-photo-questionnaire] > label:has(> input[type="checkbox"]), [role="status"], [data-dp04-note]) {
+  color: var(--health02-accent);
+  background: var(--health02-raised);
+  border-color: var(--health02-border);
+}
+
+[data-dp04-guardian-healthroom][data-dp04-polish] :is([data-dp04-preview-note], [data-dp04-synthetic-label]) {
+  color: var(--health02-warning);
+  background: var(--health02-warning-background);
+  border-color: var(--health02-warning-border);
+}
+
+[data-dp04-guardian-healthroom][data-dp04-polish] :is([data-basic-photo-questionnaire], [data-dp04-photo-area], [data-dp04-footnote], [data-guardian-notebook-fields], [data-native-photo-case-list="guardian"] > h3) {
+  border-color: var(--health02-border);
+}
+
+[data-dp04-guardian-healthroom][data-dp04-polish] :is(select, textarea, input:not([type="checkbox"], [type="radio"], [type="hidden"])) {
+  color: var(--health02-text);
+  background: var(--health02-background);
+  border-color: var(--health02-border);
+  font-size: 16px;
+}
+
+[data-dp04-guardian-healthroom][data-dp04-polish] :is(input, textarea)::placeholder { color: var(--health02-muted); }
+[data-dp04-guardian-healthroom][data-dp04-polish] input[type="file"]::file-selector-button {
+  color: var(--health02-accent);
+  background: var(--health02-raised);
+  border-color: var(--health02-border);
+}
+
+[data-dp04-guardian-healthroom][data-dp04-polish] button,
+body:has(#pet-title):has(#workspace) button {
+  color: var(--health02-accent);
+  background: var(--health02-raised);
+  border-color: var(--health02-border);
+}
+
+[data-dp04-guardian-healthroom][data-dp04-polish] button:not(:disabled):hover,
+body:has(#pet-title):has(#workspace) button:not(:disabled):hover { border-color: var(--health02-action); }
+
+[data-dp04-guardian-healthroom][data-dp04-polish] [data-dp04-write-link]:not([hidden]),
+[data-dp04-guardian-healthroom][data-dp04-polish] button[data-dp04-primary-action]:not(:disabled),
+body:has(#pet-title):has(#workspace) button.primary:not(:disabled) {
+  color: var(--health02-action-text);
+  background: var(--health02-action);
+  border-color: var(--health02-action);
+}
+
+[data-dp04-guardian-healthroom][data-dp04-polish] button:disabled,
+body:has(#pet-title):has(#workspace) button:disabled {
+  color: var(--health02-muted);
+  background: var(--health02-raised);
+  border-color: var(--health02-border);
+  cursor: not-allowed;
+}
+
+[data-dp04-guardian-healthroom][data-dp04-polish] [data-native-photo-case-list="guardian"] [data-own-photo-case-detail]:not(:empty) {
+  color: var(--health02-text);
+  background: var(--health02-raised);
+  border-color: var(--health02-border);
+}
+
+/* Earlier isolated guardian fixture. Its consent concerns a specific intake. */
+body:has(#pet-title):has(#workspace) :is(header, .local-banner, main > section, #intake-view, #review-view, #timeline-view, #consents) {
+  color: var(--health02-text);
+  background: var(--health02-panel);
+  border-color: var(--health02-border);
+}
+
+body:has(#pet-title):has(#workspace) :is(a, summary) { color: var(--health02-accent); }
+body:has(#pet-title):has(#workspace) :is(#context, #case-state, #reply-state, #media-status, .muted) { color: var(--health02-muted); }
+body:has(#pet-title):has(#workspace) :is(#empty, #status, #review-input, #answers article, #plans article) {
+  color: var(--health02-text);
+  background: var(--health02-raised);
+  border-color: var(--health02-border);
+}
+
+body:has(#pet-title):has(#workspace) :is(textarea, select, input:not([type="checkbox"], [type="radio"], [type="hidden"])) {
+  color: var(--health02-text);
+  background: var(--health02-background);
+  border-color: var(--health02-border);
+  min-height: 44px;
+  font-size: 16px;
+}
+
+:is([data-dp04-guardian-healthroom][data-dp04-polish], body:has(#pet-title):has(#workspace)) [role="alert"] {
+  color: var(--health02-error);
+  background: var(--health02-error-background);
+  border-color: var(--health02-error-border);
+}
+
+:is([data-dp04-guardian-healthroom][data-dp04-polish], body:has(#pet-title):has(#workspace)) [aria-invalid="true"] {
+  border-color: var(--health02-error-border);
+}
+
+:is(body:has([data-dp04-guardian-healthroom]), body:has(.guardian-reader), body:has(#g-filters), body:has(#pet-title):has(#workspace),
+    .guardian-entry, #guardian) :is(a, button, input, select, textarea, summary):focus-visible,
+.top-guardian:focus-visible {
+  outline: 3px solid var(--health02-focus);
+  outline-offset: 2px;
+}
+
+:is([data-dp04-guardian-healthroom][data-dp04-polish], body:has(#pet-title):has(#workspace)) input:is([type="checkbox"], [type="radio"]) {
+  accent-color: var(--health02-action);
+}
+
+@media (max-width: 600px) {
+  body:has(#g-filters) :is(.g-filters input, .g-filters select) { font-size: 16px; }
+  body:has([data-dp04-guardian-healthroom]) .qa-shell nav a {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  [data-dp04-guardian-healthroom][data-dp04-polish] :is([data-dp04-layout], [data-dp04-rail], [data-dp04-panel], #guardianCheckForm) {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+/* Site032 guardian member panes. Role and page are both provided by the existing shell. */
+.dp-shell[data-role="guardian"] .main.dp-main:is([data-current-page="home"], [data-current-page="pets"], [data-current-page="health"],
+    [data-current-page="guardianCheck"], [data-current-page="guardianReturnCare"], [data-current-page="guardianInquiry"], [data-current-page="guardianInformation"]) {
+  --health02-text: var(--dp-indigo-text, #f1f5ff);
+  --health02-muted: var(--dp-indigo-muted, #94a3b8);
+  --health02-background: var(--dp-indigo-bg, #0b1324);
+  --health02-panel: var(--dp-indigo-panel, #0b1324);
+  --health02-raised: var(--dp-indigo-panel-raised, #0b1324);
+  --health02-border: var(--dp-indigo-border, #1e293b);
+  --health02-accent: var(--dp-indigo-accent, #a8c5fb);
+  --health02-action: var(--dp-indigo-action, #6fa3f7);
+  --health02-focus: var(--dp-indigo-focus, #d6e4ff);
+  color-scheme: dark;
+  color: var(--health02-text);
+  background: var(--health02-background);
+}
+
+.dp-shell[data-role="guardian"] .dp-main:is([data-current-page="home"], [data-current-page="pets"], [data-current-page="health"],
+    [data-current-page="guardianCheck"], [data-current-page="guardianReturnCare"], [data-current-page="guardianInquiry"], [data-current-page="guardianInformation"])
+  :is(.panel, .pet-card, .info-card, .health-timeline > *, .guardian-priority-grid > *) {
+  color: var(--health02-text);
+  background: var(--health02-panel);
+  border-color: var(--health02-border);
+  box-shadow: none;
+}
+
+.dp-shell[data-role="guardian"] .dp-main:is([data-current-page="home"], [data-current-page="pets"], [data-current-page="health"],
+    [data-current-page="guardianCheck"], [data-current-page="guardianReturnCare"], [data-current-page="guardianInquiry"], [data-current-page="guardianInformation"])
+  :is(.guardian-hero, .empty, .now-badge, .notice:not(.error), .guardian-note, .metrics > *) {
+  color: var(--health02-text);
+  background: var(--health02-raised);
+  border-color: var(--health02-border);
+}
+
+.dp-shell[data-role="guardian"] .dp-main:is([data-current-page="home"], [data-current-page="pets"], [data-current-page="health"],
+    [data-current-page="guardianCheck"], [data-current-page="guardianReturnCare"], [data-current-page="guardianInquiry"], [data-current-page="guardianInformation"])
+  :is(.page-head p, .guardian-note, .muted, .friendly-dl dt, .health-timeline time, .detail-panel dt) {
+  color: var(--health02-muted);
+}
+
+.dp-shell[data-role="guardian"] .dp-main:is([data-current-page="home"], [data-current-page="pets"], [data-current-page="health"],
+    [data-current-page="guardianCheck"], [data-current-page="guardianReturnCare"], [data-current-page="guardianInquiry"], [data-current-page="guardianInformation"])
+  :is(.page-head h1, .panel h2, .panel h3, .health-timeline strong, .detail-panel dd) {
+  color: var(--health02-text);
+}
+
+.dp-shell[data-role="guardian"] .dp-main:is([data-current-page="home"], [data-current-page="pets"], [data-current-page="health"],
+    [data-current-page="guardianCheck"], [data-current-page="guardianReturnCare"], [data-current-page="guardianInquiry"], [data-current-page="guardianInformation"])
+  :is(.pet-switcher select, form textarea, form select, form input:not([type="checkbox"], [type="radio"], [type="hidden"])) {
+  color: var(--health02-text);
+  background: var(--health02-background);
+  border-color: var(--health02-border);
+  font-size: 16px;
+  min-height: 44px;
+}
+
+.dp-shell[data-role="guardian"] .dp-main:is([data-current-page="home"], [data-current-page="pets"], [data-current-page="health"],
+    [data-current-page="guardianCheck"], [data-current-page="guardianReturnCare"], [data-current-page="guardianInquiry"], [data-current-page="guardianInformation"])
+  :is(a, .eyebrow, .secondary, .light-button) {
+  color: var(--health02-accent);
+}
+
+.dp-shell[data-role="guardian"] .dp-main:is([data-current-page="home"], [data-current-page="pets"], [data-current-page="health"],
+    [data-current-page="guardianCheck"], [data-current-page="guardianReturnCare"], [data-current-page="guardianInquiry"], [data-current-page="guardianInformation"])
+  :is(button.secondary, button.light-button) {
+  background: var(--health02-raised);
+  border-color: var(--health02-border);
+}
+
+.dp-shell[data-role="guardian"] .dp-main:is([data-current-page="home"], [data-current-page="pets"], [data-current-page="health"],
+    [data-current-page="guardianCheck"], [data-current-page="guardianReturnCare"], [data-current-page="guardianInquiry"], [data-current-page="guardianInformation"])
+  button.primary:not(:disabled) {
+  color: #0b1324;
+  background: var(--health02-action);
+  border-color: var(--health02-action);
+}
+
+.dp-shell[data-role="guardian"] .dp-main:is([data-current-page="home"], [data-current-page="pets"], [data-current-page="health"],
+    [data-current-page="guardianCheck"], [data-current-page="guardianReturnCare"], [data-current-page="guardianInquiry"], [data-current-page="guardianInformation"])
+  button:disabled {
+  color: var(--health02-muted);
+  background: var(--health02-raised);
+  border-color: var(--health02-border);
+  cursor: not-allowed;
+}
+
+.dp-shell[data-role="guardian"] .dp-main:is([data-current-page="home"], [data-current-page="pets"], [data-current-page="health"],
+    [data-current-page="guardianCheck"], [data-current-page="guardianReturnCare"], [data-current-page="guardianInquiry"], [data-current-page="guardianInformation"])
+  :is(.notice.error, [role="alert"]) {
+  color: #ffc4cb;
+  background: #321f2b;
+  border-color: #784b5a;
+}
+
+.dp-shell[data-role="guardian"] .dp-main:is([data-current-page="home"], [data-current-page="pets"], [data-current-page="health"],
+    [data-current-page="guardianCheck"], [data-current-page="guardianReturnCare"], [data-current-page="guardianInquiry"], [data-current-page="guardianInformation"])
+  :is(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--health02-focus);
+  outline-offset: 2px;
+}
+
+.dp-shell[data-role="guardian"] .dp-main[data-current-page="guardianCheck"] :is(#guardianCheckForm, .guardian-check-grid > *) {
+  min-width: 0;
+  max-width: 100%;
+}

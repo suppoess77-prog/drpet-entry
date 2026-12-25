@@ -1,0 +1,53 @@
+/* Customer-facing copy and readability, using the approved home palette. */
+:root{color-scheme:light}
+body{font-size:1rem}
+.desktop-nav,.btn-small,.eyebrow,.filter,.role-card small,.section-sub,.service-body p,.compact-card p,.community-copy p,.text-action,.dialog-points li,.dialog-copy{font-size:1rem}
+.brand-sub,.service-label,.cover-label,.kicker,.soft-tag,.small-note,.photo-note,.result-note,.source-link,.sources p,.footer-note,.footer-links,.dialog-notice,.dialog-eyebrow,.data-note,.number-card .data-label,.number-card .data-sub,.dp-partner-strip-kicker,.dp-partner-strip-small-note{font-size:.875rem}
+.hero h1{font-size:clamp(2.25rem,3.8vw,3.25rem)}
+.hero-description{font-size:1.0625rem;color:#5f6776}
+.hero-copy{padding-right:24px}.hero-photo>img{object-position:58% center}
+.role-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.role-card{display:grid;grid-template-columns:40px minmax(0,1fr);padding:21px 18px;gap:13px;align-items:start}
+.role-icon{width:40px;height:40px;border-radius:13px}
+.role-card strong{font-size:1rem}.role-card small{font-size:.875rem;line-height:1.6;word-break:keep-all;color:#676b80;margin-top:6px}
+.role-card:nth-child(4) .role-icon{background:#eef4ff;color:#2563eb}
+.service-number{display:none}.service-body h3{font-size:1.375rem;margin-top:0;line-height:1.45}
+.service-body p,.compact-card p{color:#656a80;line-height:1.8}
+.compact-card h3{font-size:1.125rem}
+.compact-card{padding:23px;min-height:230px}
+.support-invitation{display:flex;align-items:center;gap:20px;background:linear-gradient(112deg,#eef4ff,#f1f6ff);padding:26px 28px;border:1px solid #d6e4ff;border-radius:22px;margin:22px 0}
+.support-invitation-icon{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:17px;background:white;color:#2563eb;box-shadow:0 6px 20px #1d4ed809}
+.support-invitation h3{font-size:1.25rem;letter-spacing:-.035em;margin:5px 0 7px;line-height:1.5}
+.support-invitation p{font-size:1rem;line-height:1.7;color:#646c7b}
+.support-invitation .eyebrow{font-size:.875rem;color:#2563eb;font-weight:750}
+.support-invitation .eyebrow:before{display:none}
+.support-invitation .btn{margin-left:auto;flex:none}
+.number-card strong,.number-card:last-child strong{font-size:1.5rem;line-height:1.5;letter-spacing:-.04em}
+.number-card{min-height:205px}.number-card .data-sub{max-width:100%;line-height:1.7}
+.dp-partner-strip h2{font-size:clamp(1.625rem,2.5vw,2rem)}
+.dp-partner-strip-copy>p,.dp-partner-strip-action{font-size:1rem}.dp-partner-strip-copy>p{line-height:1.85}
+.dp-partner-strip-small-note{line-height:1.8;margin-top:16px}
+.dp-partner-strip-action svg{display:none}
+.dp-benefit-category,.dp-benefit-badge,.dp-benefit-open,.dp-benefits-caption,.dp-benefits-controls button{font-size:.875rem!important}
+.dp-benefit-description{font-size:1rem!important;color:#63677a!important}
+.dp-benefits-live-dot{display:none}
+.source-service-details{font-size:.875rem;line-height:1.9}
+@media(max-width:1100px){.role-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.role-card small{display:block}.role-card{padding:20px}.hero-description{font-size:1rem}.support-invitation{flex-wrap:wrap}.support-invitation .btn{margin-left:76px}.desktop-nav{font-size:.875rem;gap:18px}}
+@media(max-width:650px){.header-actions .btn-small{font-size:.875rem}.hero-copy{padding:29px 24px}.hero h1{font-size:2rem;line-height:1.4;letter-spacing:-.055em}.hero-description{font-size:1rem;line-height:1.85}.hero-description br{display:none}.hero-actions .btn{font-size:1rem;min-height:48px}.role-grid{gap:10px}.role-card{padding:17px 14px;grid-template-columns:1fr;gap:11px}.role-card strong{font-size:1rem}.role-card small{font-size:.875rem}.role-icon{width:39px;height:39px}.section-sub,.service-body p,.compact-card p,.community-copy p{font-size:1rem}.section h2{font-size:1.625rem}.filter{font-size:.875rem;padding:10px 14px}.compact-card{min-height:0;padding:22px}.compact-grid{gap:14px}.support-invitation{display:grid;grid-template-columns:1fr;padding:24px;gap:14px}.support-invitation-icon{width:46px;height:46px}.support-invitation h3{font-size:1.25rem;word-break:keep-all}.support-invitation .btn{margin:2px 0 0;width:100%}.number-card{padding:21px 18px;min-height:200px}.number-card strong,.number-card:last-child strong{font-size:1.25rem}.number-card .data-label,.number-card .data-sub{font-size:.875rem}.dp-partner-strip-copy{padding:28px 24px}.dp-partner-strip-copy>p{font-size:1rem}.dp-partner-strip-action{font-size:1rem}.bottom-bar .btn{font-size:.875rem}.photo-note{font-size:.875rem}.dialog-body{padding:26px 22px}.dialog-body h2{font-size:1.5rem}.dialog-points li{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.role-card,.service-card,.number-card{transition:none}.btn:hover,.role-card:hover,.service-card:hover,.number-card:hover{transform:none}}
+/* DoctorPet / TNK: a single public entry; illustration is not ad inventory. */
+.offerwall-home-action {
+  display:grid; grid-template-columns:minmax(0,1fr) clamp(70px,26%,128px);
+  align-items:center; width:100%; max-width:450px; gap:.45rem; margin-top:16px;
+  padding:13px 14px 13px 16px; border:1px solid #a8c5fb; border-radius:18px;
+  color:#fff; background:linear-gradient(115deg,#1e3a8a 0%,#1d4ed8 65%,#2563eb 100%);
+  box-shadow:0 8px 20px #1d4ed826; text-decoration:none; word-break:keep-all;
+}
+.offerwall-home-copy { display:grid; justify-items:start; gap:.3rem; min-width:0; }
+.offerwall-home-label { color:#e8f0ff; font-size:.875rem; font-weight:750; }
+.offerwall-home-action strong { color:#fff; font-size:clamp(1.125rem,2.35vw,1.5rem); line-height:1.25; font-weight:850; }
+.offerwall-home-detail { color:#f1f6ff; font-size:.875rem; line-height:1.4; }
+.offerwall-home-cta { margin-top:2px; padding:4px 11px; border-radius:999px; background:#e2ffef; color:#184938; font-size:.875rem; font-weight:850; }
+.offerwall-home-action img { display:block; width:100%; height:auto; }
+.offerwall-home-action:hover .offerwall-home-cta { background:#fff; }
+.offerwall-home-action:focus-visible { outline:3px solid #2563eb; outline-offset:3px; }

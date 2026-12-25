@@ -1,0 +1,37 @@
+/* Shared display treatment, scoped to authenticated room containers only. */
+.operating-room-open .dp-verified-identity{display:grid;gap:7px;padding:16px;margin:4px 0 20px;background:linear-gradient(135deg,#f1f6ff,#faf9ff);border:1px solid #d6e4ff;border-radius:16px;min-width:0}
+.operating-room-open .dp-identity-label{font-size:11px;letter-spacing:.035em;color:#2563eb;font-weight:700}
+.operating-room-open .dp-identity-name{font-size:17px;line-height:1.5;color:#0b1324;overflow-wrap:anywhere}
+.operating-room-open .dp-identity-role{font-size:12px;color:#2563eb;font-weight:750}
+.operating-room-open .dp-profile-identity{display:grid;gap:7px;padding:12px 6px 16px;margin-bottom:8px;border-bottom:1px solid #e2e8f0;text-align:left}
+.operating-room-open .dp-identity-email{font-size:13px;line-height:1.5;overflow-wrap:anywhere;color:#0b1324}
+.operating-room-open .dp-sidebar{background:#fff;border-right:1px solid #e2e8f0}
+.operating-room-open .dp-nav button{border-radius:12px;font-size:14px;min-height:46px}
+.operating-room-open .dp-nav button:hover:not(:disabled){background:#eef4ff;color:#2563eb}
+.operating-room-open .dp-nav button.active,.operating-room-open .dp-nav button[aria-current=page]{background:#2563eb;color:#fff}
+.operating-room-open .hzip-side-item{font-size:15px;min-height:49px}
+.operating-room-open .hzip-nav-section{color:#2563eb;letter-spacing:.015em}
+@media(max-width:600px){.operating-room-open .dp-verified-identity{padding:13px;margin-bottom:13px}.operating-room-open .dp-identity-name{font-size:16px}.operating-room-open .dp-profile-identity{max-width:calc(100vw - 72px)}}
+.operating-room-open .dp-identity-rooms{padding-left:17px;margin:0;font-size:12px;color:#2563eb;line-height:1.7;overflow-wrap:anywhere}
+/* Match the existing veterinarian header controls, without changing permissions. */
+.operating-room-open .hzip-header-actions{margin-left:auto}
+.operating-room-open .dp-unified-actions{gap:8px}
+.operating-room-open .dp-unified-actions .workspace-popover{position:relative}
+.operating-room-open .dp-unified-actions .workspace-popover summary,.operating-room-open .dp-unified-actions .dp-header-action{display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid #d6e4ff;background:#fff;border-radius:12px;color:#2563eb;padding:9px 12px;min-height:44px;font-size:12px;font-weight:700;white-space:nowrap;list-style:none;cursor:pointer}
+.operating-room-open .dp-unified-actions summary::-webkit-details-marker{display:none}
+.operating-room-open .dp-unified-actions .dp-icon{width:20px;height:20px;flex:none}
+.operating-room-open .dp-unified-actions .workspace-popover-panel{position:absolute;top:calc(100% + 6px);right:0;width:min(320px,80vw);max-width:calc(100vw - 24px);box-sizing:border-box;background:#fff;z-index:70;border:1px solid #d6e4ff;padding:16px;border-radius:12px;box-shadow:0 14px 42px #0b13241c}
+.operating-room-open .dp-unified-actions .workspace-popover:not([open]) .workspace-popover-panel{display:none}
+.operating-room-open .dp-unified-actions select{width:100%;padding:10px;box-sizing:border-box}
+.operating-room-open .workspace-selected{display:grid;gap:5px;margin:0 0 12px}
+.operating-room-open .dp-profile-session-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid #d6e4ff}
+.operating-room-open .dp-profile-session-actions button{padding:8px 12px;border:1px solid #d6e4ff;border-radius:8px;background:#fff;color:#2563eb;cursor:pointer}
+@media(max-width:600px){.operating-room-open .hzip-topbar{height:auto;min-height:76px;flex-wrap:wrap;gap:10px;padding:12px}.operating-room-open .hzip-header-actions{flex-wrap:wrap;justify-content:flex-end;max-width:100%}.operating-room-open .hzip-hospital-name{max-width:100%;min-width:0}.operating-room-open .dp-unified-actions .workspace-action-label{display:inline}.operating-room-open .dp-unified-actions .workspace-popover summary,.operating-room-open .dp-unified-actions .dp-header-action{padding:8px;font-size:11px}}
+.operating-room-open .hzip-hospital-name{display:flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid #e8f0ff;border-radius:15px;background:#f1f6ff;max-width:280px;min-width:0}
+.operating-room-open .hzip-hospital-symbol{display:grid;place-items:center;width:35px;height:35px;flex:none;border-radius:11px;background:#e8f0ff;color:#2563eb}
+.operating-room-open .hzip-hospital-copy small{font-size:10px;line-height:1.5}.operating-room-open .hzip-hospital-copy strong{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.operating-room-open .dp-unified-actions .workspace-popover-panel>button{display:block;width:100%;padding:10px 12px;margin-top:7px;text-align:left;border:1px solid #d6e4ff;border-radius:9px;background:#fff;color:#2563eb;cursor:pointer}
+.operating-room-open .dp-unified-actions .workspace-popover-panel>small{display:block;margin-top:7px;line-height:1.6;color:#2563eb}
+
+/* Public home stays in this tab so the existing login session can be resumed. */
+.operating-room-open .dp-profile-session-actions .operating-public-home-link{display:flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid #e2e8f0;border-radius:8px;background:#fff;color:#2563eb;font-size:14px;text-decoration:none}

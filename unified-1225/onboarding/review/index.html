@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head><script src="/unified-1225/__preview-guard.js" data-dp-preview-guard></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>원장·수의사 가입 심사 | 닥터펫</title>
+  <link rel="stylesheet" href="../public-onboarding.css">
+  <link rel="stylesheet" href="../indigo-foundation.css">
+  <link rel="stylesheet" href="../onboarding.css">
+<link rel="stylesheet" href="/unified-1225/shared/drpet-2026-theme.css?v=20261225-unified1" data-drpet-2026-theme></head>
+<body class="dp-entry">
+  <header class="site-header"><a href="/unified-1225/">닥터펫</a><a href="/unified-1225/#member">회원 서비스</a></header>
+  <main>
+    <h1>원장·수의사 가입 심사</h1>
+    <p class="status" id="review-status" role="status" aria-live="polite">가입 심사 상태를 확인하고 있습니다.</p>
+    <section class="card" id="review-login" hidden aria-labelledby="review-login-title">
+      <h2 id="review-login-title">운영 계정 로그인</h2>
+      <form id="review-login-form" class="grid" method="post">
+        <label class="wide">이메일 <input name="email" type="email" autocomplete="username" maxlength="254" required></label>
+        <label class="wide">비밀번호 <input name="password" type="password" autocomplete="current-password" maxlength="1024" required></label>
+        <div class="wide actions"><button type="submit">로그인</button></div>
+      </form>
+    </section>
+    <section class="card" id="review-queue" hidden aria-labelledby="review-queue-title">
+      <div class="actions">
+        <h2 id="review-queue-title">심사할 신청</h2>
+        <button type="button" class="secondary" id="review-refresh">목록 새로고침</button>
+      </div>
+      <p id="review-empty" hidden>심사할 신청이 없습니다.</p>
+      <ul id="review-applications" class="choices"></ul>
+    </section>
+    <section class="card" id="review-selection" hidden aria-labelledby="review-selected-title">
+      <h2 id="review-selected-title" tabindex="-1"></h2>
+      <dl id="review-details"></dl>
+      <form id="review-decision" class="grid" method="post">
+        <label>심사 결과
+          <select name="decision" required>
+            <option value="">결과를 선택해 주세요</option>
+            <option value="APPROVE">승인하고 공간 연결</option>
+            <option value="HOLD">검토 중</option>
+            <option value="REJECT">반려</option>
+          </select>
+        </label>
+        <fieldset id="review-enterprise-fields" class="wide" hidden>
+          <legend>기업 소속 확인</legend>
+          <p id="review-enterprise-duplicate"></p>
+          <label>연결할 기업 <select name="enterpriseTarget"><option value="">직접 선택해 주세요</option></select></label>
+          <label><input name="enterpriseConfirmed" type="checkbox"> 기업 정보와 담당자 소속을 확인했습니다.</label>
+          <label><input name="enterpriseSeparate" type="checkbox"> 동명 기업과 별개 기업임을 확인했습니다. (새 기업 생성 시)</label>
+        </fieldset>
+        <label class="wide">사유 <textarea name="reason" rows="3" maxlength="300"></textarea></label>
+        <div class="wide actions"><button type="submit">심사 결과 저장</button></div>
+      </form>
+    </section>
+    <div class="actions"><button type="button" id="review-logout" class="secondary" hidden>로그아웃</button></div>
+  </main>
+  <script type="module" src="./review.mjs?v=20261206-review-contact2"></script>
+</body>
+</html>

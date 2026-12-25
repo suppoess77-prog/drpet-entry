@@ -1,0 +1,6 @@
+[data-admin-protected][hidden], #admin-access-gate[hidden] { display: none !important; }
+#admin-access-gate { max-width: 620px; margin: 64px auto; padding: 28px; border: 1px solid #dce1ef; border-radius: 16px; background: #fff; color: #1e293b; font: 1rem/1.6 system-ui, sans-serif; }
+#admin-access-gate h1 { margin: 0 0 14px; font-size: 1.5rem; }
+#admin-access-gate .admin-access-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+#admin-access-gate a, #admin-access-gate button { display: inline-block; border: 1px solid #cbd5e1; border-radius: 10px; padding: 11px 16px; color: #2563eb; background: #fff; font: inherit; text-decoration: none; cursor: pointer; }
+#admin-access-gate a:focus-visible, #admin-access-gate button:focus-visible { outline: 3px solid #6fa3f7; outline-offset: 3px; }

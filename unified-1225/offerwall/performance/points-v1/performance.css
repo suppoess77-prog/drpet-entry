@@ -1,0 +1,58 @@
+[data-operating-performance] {
+  color: inherit;
+  font: inherit;
+  line-height: 1.6;
+  min-width: 0;
+}
+
+[data-operating-performance] form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+}
+
+[data-operating-performance] input,
+[data-operating-performance] button {
+  min-height: 2.75rem;
+  padding: .5rem .75rem;
+  font: inherit;
+}
+
+[data-operating-performance] table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+[data-operating-performance] caption {
+  padding: .5rem 0;
+  text-align: left;
+}
+
+[data-operating-performance] th,
+[data-operating-performance] td {
+  padding: .5rem .2rem;
+  overflow-wrap: anywhere;
+}
+
+[data-operating-performance] thead th {
+  border-bottom: 1px solid currentColor;
+}
+
+[data-operating-performance] td {
+  text-align: center;
+}
+
+[data-operating-performance] dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: .5rem 1rem;
+}
+
+[data-operating-performance] dd {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+

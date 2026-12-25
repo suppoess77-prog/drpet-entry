@@ -1,0 +1,11 @@
+.clinic-participation{display:grid;gap:13px;margin-block:14px;padding:clamp(14px,3vw,24px);border:1px solid #2563eb70;border-radius:16px}
+.clinic-participation h3,.clinic-participation p{margin:0}
+.clinic-participation form{display:grid;grid-template-columns:minmax(120px,2fr) minmax(95px,1fr) minmax(72px,.7fr) auto;gap:10px;align-items:end}
+.clinic-participation label{display:grid;gap:6px;min-width:0}
+.clinic-participation button{min-height:40px;max-width:100%;justify-self:start}
+.clinic-participation select,.clinic-participation input{box-sizing:border-box;width:100%;min-height:40px;padding:6px 9px}
+.clinic-participation>div{display:grid;gap:10px;min-width:0}.clinic-participation-table{max-width:100%;overflow-x:auto;border:1px solid #2563eb70;border-radius:10px}
+.clinic-participation table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}
+.clinic-participation th,.clinic-participation td{padding:9px;text-align:left;border-bottom:1px solid #2563eb50}.clinic-participation thead th{background:#3b82f61c}
+.clinic-participation details{padding:8px 0}.clinic-participation summary{cursor:pointer;font-weight:600}
+@media(max-width:640px){.clinic-participation form{grid-template-columns:1fr 1fr}.clinic-participation form label:first-child{grid-column:1/-1}.clinic-participation form button{width:100%;grid-column:1/-1}.clinic-participation th,.clinic-participation td{padding:8px;font-size:.9rem}}

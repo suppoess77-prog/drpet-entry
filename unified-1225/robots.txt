@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://drpet.kr/sitemap.xml
+Sitemap: https://drpet.kr/clinic-sitemap.xml

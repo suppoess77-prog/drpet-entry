@@ -1,0 +1,37 @@
+@import url("../approved-homepage.css?v=20261128-distinct-map-actions");
+
+.public-mobile-fullview{margin-left:auto;align-self:center}.public-mobile-fullview button{border:1px solid #e3d9ef;border-radius:9px;background:#fff;color:#4b317e;min-height:36px;padding:0 8px;font:inherit;font-size:12px;font-weight:700;line-height:1.2;white-space:nowrap}.public-mobile-fullview p{position:absolute;top:100%;right:12px;left:12px;margin:0;padding:8px 12px;border-radius:9px;background:#fff;color:#382658;box-shadow:0 2px 12px #2222;z-index:5}.public-mobile-fullview:has(button[hidden]){display:none}
+@media(max-width:760px),(pointer:coarse){:host{display:block;min-height:100dvh}}
+@media(max-width:760px),(pointer:coarse){
+ :host([data-mobile-expanded="true"]) .hero{padding-top:10px}
+ :host([data-mobile-expanded="true"]) .hero-grid{width:100%;max-width:none}
+ :host([data-mobile-expanded="true"]) .hero-copy{padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+ :host([data-mobile-expanded="true"]) .hero-media{border-radius:0}
+}
+
+.with-reading{grid-template-columns:repeat(2,minmax(0,1fr))}
+.with-reading .health-shortcut,.with-reading .reading-shortcut{grid-column:auto;min-width:0;min-height:104px;box-sizing:border-box;display:flex;align-items:center;justify-content:flex-start;gap:16px;padding:14px 20px}
+.with-reading .reading-shortcut{border-color:#cdbbe9;background:#f7f2ff}
+.with-reading .reading-shortcut:hover{background:#eee5fd;border-color:#936bc9}
+.with-reading :is(.health-shortcut,.reading-shortcut) .quick-copy{display:block;min-width:0}
+.with-reading :is(.health-shortcut,.reading-shortcut) .quick-copy strong{font-size:clamp(16px,2.45vw,25px);white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.with-reading :is(.health-shortcut,.reading-shortcut) .quick-copy>span{font-size:clamp(12px,1.6vw,16px);text-align:left;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;margin-top:4px}
+.with-reading :is(.health-shortcut,.reading-shortcut)>.icon{width:29px;height:29px;flex:none;padding:0;border:0}
+.with-reading :is(.health-shortcut,.reading-shortcut)>.quick-arrow{display:none}
+@media(max-width:620px){
+ .with-reading .health-shortcut,.with-reading .reading-shortcut{min-height:84px;padding:9px 10px;gap:0}
+ .with-reading :is(.health-shortcut,.reading-shortcut)>.icon{display:none}
+}
+@media(max-width:760px){
+ .nav>.brand{flex:1 1 0;min-width:0;max-width:none;font-size:clamp(17px,4.7vw,21px)}
+ .nav>.brand>span{white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all;overflow-wrap:anywhere}
+ .quick-links.with-reading{grid-auto-rows:auto;row-gap:8px}
+ .quick-links.with-reading>.quick-link:is(.phone-shortcut,.map-shortcut){display:none}
+}
+
+:host([data-compact-clinic-copy]) :is(#about,#notice) .body-copy{font-size:1rem}
+.hero-media.hero-video-media{position:relative;display:block;margin:0;padding:0;width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:16/9;overflow:hidden;background:#121820}
+.hero-video-media [hidden]{display:none!important}
+.clinic-hero-video{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:contain;background:#121820}
+.clinic-hero-replay{position:absolute;z-index:2;top:50%;left:50%;transform:translate(-50%,-50%);min-height:44px;padding:.65rem 1.1rem;border:1px solid white;border-radius:999px;background:#14243aeb;color:white;font:700 1rem/1.25 system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+.clinic-hero-replay:focus-visible{outline:3px solid #8bc2ff;outline-offset:4px}

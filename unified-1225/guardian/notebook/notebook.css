@@ -1,0 +1,104 @@
+[hidden] {
+  display: none !important;
+}
+
+.notebook {
+  max-width: 48rem;
+}
+
+.wordmark {
+  text-decoration: none;
+}
+
+.back-link,
+.notebook-content a {
+  color: #d6e4ff;
+  text-underline-offset: .2em;
+}
+
+.notebook h1 {
+  margin-top: .75rem;
+}
+
+.notebook-account,
+.notebook-content {
+  display: block;
+  min-height: 0;
+}
+
+.notebook-content {
+  margin-top: 1rem;
+}
+
+.notebook-account p,
+.notebook-content p,
+.notebook-content form,
+.notebook-content details {
+  margin-block: .75rem;
+}
+
+.notebook-account form,
+.notebook-content .fields {
+  display: grid;
+  gap: 1rem;
+}
+
+.notebook-account label,
+.notebook-content label {
+  display: block;
+}
+
+.notebook input:not([type="checkbox"]),
+.notebook select,
+.notebook textarea {
+  display: block;
+  width: 100%;
+  padding: .7rem .9rem;
+  margin-top: .25rem;
+  border: 1px solid #2563eb;
+  border-radius: .5rem;
+  color: inherit;
+  background: #0b1324;
+  font: inherit;
+}
+
+.notebook fieldset {
+  min-inline-size: 0;
+  border: 1px solid #1d4ed8;
+  border-radius: .5rem;
+}
+
+.notebook button {
+  width: fit-content;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.notebook .primary-action,
+.notebook .primary {
+  border: 0;
+}
+
+.notebook-content button,
+.notebook .secondary-action {
+  padding: .5rem .85rem;
+  min-height: 2.75rem;
+  margin-block: .35rem;
+  border: 1px solid #3b82f6;
+  border-radius: .5rem;
+  background: #1e3a8a;
+  color: inherit;
+}
+
+.notebook button:disabled {
+  cursor: wait;
+  opacity: .7;
+}
+
+.notebook-content pre,
+.notebook-content .notice,
+.notebook-content .record-body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

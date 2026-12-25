@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="132" viewBox="0 0 180 132" fill="none">
+  <defs>
+    <linearGradient id="ticket" x1="30" y1="28" x2="142" y2="104" gradientUnits="userSpaceOnUse"><stop stop-color="#F9F1FF"/><stop offset="1" stop-color="#C8ACF9"/></linearGradient>
+    <linearGradient id="coin" x1="92" y1="55" x2="140" y2="112" gradientUnits="userSpaceOnUse"><stop stop-color="#F8FFF6"/><stop offset="1" stop-color="#96F0C5"/></linearGradient>
+  </defs>
+  <circle cx="93" cy="67" r="54" fill="#BCA0F7" opacity=".2"/>
+  <g transform="rotate(-11 84 63)">
+    <path d="M33 36h91a10 10 0 0 1 10 10v10a9 9 0 1 0 0 18v11a10 10 0 0 1-10 10H33a10 10 0 0 1-10-10V74a9 9 0 1 0 0-18V46a10 10 0 0 1 10-10Z" fill="url(#ticket)"/>
+    <path d="M104 43v44" stroke="#713CA9" stroke-width="2" stroke-dasharray="3 5" opacity=".5"/>
+    <rect x="39" y="49" width="45" height="32" rx="8" fill="#4E287F"/>
+    <path d="m57 56 13 9-13 9V56Z" fill="#F2E7FF"/>
+  </g>
+  <circle cx="123" cy="91" r="26" fill="#2B604D" opacity=".35"/>
+  <circle cx="119" cy="86" r="26" fill="url(#coin)" stroke="#E3FFF2" stroke-width="2"/>
+  <circle cx="119" cy="86" r="19" stroke="#2A704F" stroke-opacity=".25" stroke-width="2"/>
+  <path d="M113 96V76h7a5.5 5.5 0 1 1 0 11h-7" stroke="#205B48" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M148 29v18m-9-9h18M38 98v14m-7-7h14" stroke="#E1D1FF" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="157" cy="66" r="3" fill="#C5FFE1"/><circle cx="31" cy="26" r="2.5" fill="#C5FFE1"/>
+</svg>

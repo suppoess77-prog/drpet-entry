@@ -1,0 +1,13 @@
+/* Only new required live consent/error controls; original R2 stylesheet unchanged. */
+#dp7-root .if-submit-panel{grid-column:1/-1;padding:18px 0;min-width:0}
+#dp7-root .if-submit-status{padding:16px;border:1px solid #d6e4ff;border-radius:12px;background:#f1f6ff;color:#23283f;line-height:1.7}
+#dp7-root .if-submit-status[data-state=error]{border-color:#b44343;color:#732121;background:#fff7f7}
+#dp7-root .if-submit-status[data-state=success]{border-color:#348465;color:#18543e;background:#f1fbf6}
+#dp7-root .if-privacy-review-notice{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.7;padding:16px;background:#f5f7fc}
+#dp7-root .if-privacy-review-checkbox{display:flex;align-items:flex-start;gap:10px;padding:18px 0}
+#dp7-root .if-privacy-review-checkbox input{flex:none;width:20px;height:20px}
+#dp7-root .if-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+#dp7-root .dp7-live-list{padding:22px;border:1px solid #e2e8f0;border-radius:18px;margin-top:24px;background:#fff}
+
+#dp7-hospital-form :is(input,select,textarea):disabled {background:#eef1f4;color:#475569;border-color:#cbd5e1;cursor:not-allowed;opacity:1}
+#dp7-hospital-form :is(input,textarea):disabled::placeholder {color:#64748b}

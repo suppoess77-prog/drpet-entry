@@ -1,0 +1,35 @@
+/* C안: authenticated home heroes only. Do not import the demonstration HTML or controls. */
+#app .dr-refreshed-room[data-dr-role] {
+  --dp-c-background:radial-gradient(circle at 78% 18%,#6fa3f777,transparent 34%),radial-gradient(ellipse at 24% 112%,#6fa3f788,transparent 64%),linear-gradient(126deg,#1e3a8a,#1d4ed8 69%,#2563eb);
+}
+#app .dr-refreshed-room:is([data-dr-role="vet"],.dr-owner-room[data-dr-role="hospital"],[data-dr-role="enterprise"]) :is(.hzip-sidebar,.vr-sidebar,.dp-sidebar){
+  background:linear-gradient(173deg,#1e3a8a,#1d4ed8 86%);
+}
+#app .dr-refreshed-room:is([data-dr-role="vet"],.dr-owner-room[data-dr-role="hospital"],[data-dr-role="enterprise"]):has(.dp-main[data-current-page="home"]) :is(.dr-room-home>.dr-hero,.dr-room-home>.dr-home-top>.dr-hero,.dr-enterprise-work>.dr-enterprise-hero:not(.dr-enterprise-category)){
+  position:relative;isolation:isolate;background:var(--dp-c-background);border-color:#2563eb;
+  box-shadow:0 16px 28px #1d4ed829;color:#f1f6ff;
+}
+#app .dr-refreshed-room[data-dr-role]:has(.dp-main[data-current-page="home"]) :is(.dr-room-home>.dr-hero,.dr-room-home>.dr-home-top>.dr-hero,.dr-enterprise-work>.dr-enterprise-hero:not(.dr-enterprise-category))::after{
+  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+  background:radial-gradient(#f1f6ff36 .75px,transparent .75px);background-size:15px 15px;
+  mask-image:linear-gradient(to right,transparent 15%,black);
+}
+#app .dr-refreshed-room:is([data-dr-role="vet"],.dr-owner-room[data-dr-role="hospital"],[data-dr-role="enterprise"]) .dp-main[data-current-page="home"] :is(.dr-hero,.dr-enterprise-hero:not(.dr-enterprise-category)) h1{color:#fff}
+#app .dr-refreshed-room:is([data-dr-role="vet"],.dr-owner-room[data-dr-role="hospital"],[data-dr-role="enterprise"]) .dp-main[data-current-page="home"] :is(.dr-hero,.dr-enterprise-hero:not(.dr-enterprise-category)) :is(.dr-eyebrow,.dr-hero-description,.dr-hero-note,div>h1+p){color:#f1f6ff}
+#app .dr-refreshed-room:is([data-dr-role="vet"],.dr-owner-room[data-dr-role="hospital"],[data-dr-role="enterprise"]) .dp-main[data-current-page="home"] :is(.dr-hero,.dr-enterprise-hero:not(.dr-enterprise-category)) .dr-eyebrow{display:inline-flex;border:1px solid #ffffff59;border-radius:100px;padding:4px 10px;background:#ffffff15}
+#app .dr-refreshed-room:is([data-dr-role="vet"],.dr-owner-room[data-dr-role="hospital"],[data-dr-role="enterprise"]) .dp-main[data-current-page="home"] :is(.dr-hero,.dr-enterprise-hero:not(.dr-enterprise-category)) .dr-primary:not(:disabled){color:#1d4ed8;background:#f1f6ff;border-color:#fff;box-shadow:0 5px 12px #1e3a8a4d}
+#app .dr-refreshed-room:is([data-dr-role="vet"],.dr-owner-room[data-dr-role="hospital"],[data-dr-role="enterprise"]) .dp-main[data-current-page="home"] :is(.dr-hero,.dr-enterprise-hero:not(.dr-enterprise-category)) .dr-secondary:not(:disabled){color:#fff;background:#ffffff12;border-color:#ffffff75}
+#app .dr-refreshed-room:is([data-dr-role="vet"],.dr-owner-room[data-dr-role="hospital"],[data-dr-role="enterprise"]) .dp-main[data-current-page="home"] :is(.dr-hero-image,.dr-enterprise-hero:not(.dr-enterprise-category)>figure){margin:12px;border:1px solid #ffffff64;border-radius:15px;overflow:hidden;box-shadow:0 10px 25px #1e3a8a55}
+#app .dr-refreshed-room[data-dr-role] .dp-main[data-current-page="home"] .dr-hero-image img{object-position:57% 45%}
+#app .dr-refreshed-room:is([data-dr-role="vet"],.dr-owner-room[data-dr-role="hospital"],[data-dr-role="enterprise"]) .dp-main[data-current-page="home"] .dr-hero-image::before{display:none}
+#app .dr-refreshed-room:is([data-dr-role="vet"],.dr-owner-room[data-dr-role="hospital"],[data-dr-role="enterprise"]) .dp-main[data-current-page="home"] .dr-hero-image figcaption{border-radius:99px}
+#app .dr-refreshed-room:is([data-dr-role="vet"],.dr-owner-room[data-dr-role="hospital"],[data-dr-role="enterprise"]) .dp-main[data-current-page="home"] :is(.dr-quick-nav,.dr-service-card){box-shadow:0 6px 13px #1e3a8a08}
+#app .dr-refreshed-room:is([data-dr-role="vet"],.dr-owner-room[data-dr-role="hospital"],[data-dr-role="enterprise"]) .dp-main[data-current-page="home"] .dr-service-icon{background:linear-gradient(140deg,#f1f6ff,#d6e4ff);color:#2563eb}
+#app :is(.dr-owner-room,.dr-vet-room) .dr-side-nav>details.dr-owner-feature-folder>summary{border:1px solid #ffffff34;border-radius:9px}
+@media(max-width:650px){
+  #app .dr-refreshed-room:is([data-dr-role="vet"],.dr-owner-room[data-dr-role="hospital"],[data-dr-role="enterprise"]) .dp-main[data-current-page="home"] :is(.dr-hero-image,.dr-enterprise-hero:not(.dr-enterprise-category)>figure){margin:0 12px 12px}
+  #app .dr-refreshed-room:is([data-dr-role="vet"],.dr-owner-room[data-dr-role="hospital"],[data-dr-role="enterprise"]) .dp-main[data-current-page="home"] :is(.dr-hero-image,.dr-enterprise-hero:not(.dr-enterprise-category)>figure){height:151px!important;min-height:0}
+}
+@media(forced-colors:active){
+  #app .dr-refreshed-room[data-dr-role] .dp-main[data-current-page="home"] :is(.dr-hero,.dr-enterprise-hero:not(.dr-enterprise-category)) :is(h1,p,a,button){color:CanvasText!important}
+}

@@ -1,0 +1,268 @@
+/* DoctorPet vet room R1. Presentation only. All rules scoped to #dp-vet-room.
+   Palette is inherited from the approved clinic-room prototype, not from live auth/permissions. */
+#dp-vet-room{--vr-indigo:#2563eb;--vr-indigo-dark:#1d4ed8;--vr-indigo-soft:#eef4ff;--vr-ink:#23283f;--vr-muted:#6e7589;--vr-line:#e2e8f0;--vr-canvas:#f5f7fc;--vr-white:#fff;--vr-sidebar:246px;--vr-shadow:0 20px 60px rgb(29,78,216,.065);font-family:Pretendard,"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;color:var(--vr-ink);background:var(--vr-canvas);line-height:1.65;font-size:15px;-webkit-font-smoothing:antialiased;color-scheme:light;min-width:0;overflow-wrap:anywhere}
+#dp-vet-room *,#dp-vet-room *::before,#dp-vet-room *::after{box-sizing:border-box}
+#dp-vet-room :is(button,input,select){font:inherit}
+#dp-vet-room button{cursor:pointer}
+#dp-vet-room button:disabled{cursor:not-allowed}
+#dp-vet-room a{color:inherit;text-decoration:none}
+#dp-vet-room :is(button,a){-webkit-tap-highlight-color:transparent}
+#dp-vet-room :is(a,button,input,select,[tabindex]):focus-visible{outline:3px solid #a8c5fb;outline-offset:3px}
+#dp-vet-room h1,#dp-vet-room h2,#dp-vet-room h3,#dp-vet-room p{margin:0}
+#dp-vet-room [hidden]{display:none!important}
+#dp-vet-room .vr-icon{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+#dp-vet-room .vr-sprite{position:absolute;width:0;height:0;overflow:hidden}
+#dp-vet-room .vr-skip{position:fixed;left:16px;top:10px;transform:translateY(-150%);z-index:200;background:#fff;border:2px solid var(--vr-indigo);border-radius:10px;padding:12px 18px;color:var(--vr-indigo)}
+#dp-vet-room .vr-skip:focus{transform:none}
+#dp-vet-room .vr-preview-ribbon{min-height:38px;display:flex;justify-content:center;align-items:center;gap:10px;padding:6px 16px;background:#1e3a8a;color:#fff;font-size:12px}
+#dp-vet-room .vr-preview-ribbon strong{background:#6fa3f7;font-size:11px;padding:1px 9px;border-radius:20px;white-space:nowrap}
+#dp-vet-room .vr-preview-ribbon>span{color:#f1f6ff}
+#dp-vet-room .vr-preview-ribbon button{display:flex;align-items:center;gap:3px;background:transparent;border:0;border-left:1px solid #ffffff35;color:#fff;padding:3px 9px;font-size:11px;min-height:28px}
+#dp-vet-room .vr-preview-ribbon .vr-icon{width:13px;height:13px}
+#dp-vet-room .vr-layout{display:grid;grid-template-columns:var(--vr-sidebar) minmax(0,1fr);min-height:calc(100vh - 38px)}
+#dp-vet-room .vr-sidebar{background:#fff;border-right:1px solid var(--vr-line);position:sticky;top:0;height:100dvh;max-height:100dvh;padding:28px 17px 20px;display:flex;flex-direction:column;z-index:12;min-height:0}
+#dp-vet-room .vr-brand{display:flex;gap:11px;align-items:center;padding:3px 10px 26px;flex:none}
+#dp-vet-room .vr-brand-mark{display:grid;place-items:center;width:41px;height:41px;flex:none;border-radius:13px;background:var(--vr-indigo);color:white;font-size:26px;font-weight:850;line-height:1;box-shadow:0 8px 20px #2563eb29}
+#dp-vet-room .vr-brand-name{font-size:22px;letter-spacing:-.065em;line-height:1.2;font-weight:900;color:#1e3a8a}
+#dp-vet-room .vr-brand-name small{display:block;font-size:10.5px;color:var(--vr-muted);font-weight:600;letter-spacing:-.015em;margin-top:5px}
+#dp-vet-room .vr-nav{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d6e4ff transparent;min-height:0;flex:1;padding:4px 0}
+#dp-vet-room .vr-nav-label{font-size:11px;font-weight:700;color:#8b929f;padding:17px 12px 7px;letter-spacing:.035em}
+#dp-vet-room .vr-side-link{display:flex;align-items:center;gap:10px;width:100%;min-height:47px;padding:11px 13px;border:0;border-radius:13px;margin:2px 0;background:transparent;color:#555b76;font-size:13px;font-weight:650;text-align:left;line-height:1.5}
+#dp-vet-room .vr-side-link>span:not(.vr-nav-chip){min-width:0}
+#dp-vet-room .vr-side-link:hover{color:var(--vr-indigo);background:#f1f6ff}
+#dp-vet-room .vr-side-link.is-active{background:var(--vr-indigo);color:white;box-shadow:0 8px 20px #2563eb1c}
+#dp-vet-room .vr-nav-chip{font-size:9px;color:#2563eb;background:#f1f6ff;padding:2px 5px;margin-left:auto;white-space:nowrap;border-radius:4px;font-weight:500}
+#dp-vet-room .vr-side-link.is-active .vr-nav-chip{background:#ffffff26;color:#fff}
+#dp-vet-room .vr-all-menu{border-top:1px solid var(--vr-line);border-radius:0;margin-top:12px;padding-top:15px;font-size:12px}
+#dp-vet-room .vr-all-menu>.vr-icon:last-child{margin-left:auto;width:16px;height:16px}
+#dp-vet-room .vr-sidebar-note{background:#f1f6ff;border:1px solid #e8f0ff;border-radius:18px;padding:16px 15px;flex:none;margin-top:16px}
+#dp-vet-room .vr-sidebar-note small{display:block;font-size:10px;font-weight:800;color:var(--vr-indigo);margin-bottom:7px}
+#dp-vet-room .vr-sidebar-note strong{display:block;font-size:13px}
+#dp-vet-room .vr-sidebar-note p{font-size:11.5px;line-height:1.7;color:#848c9c;margin-top:5px}
+#dp-vet-room .vr-stage{min-width:0}
+#dp-vet-room .vr-topbar{height:88px;display:flex;align-items:center;gap:18px;padding:0 40px;background:#fff;border-bottom:1px solid var(--vr-line);position:relative;z-index:8}
+#dp-vet-room .vr-breadcrumb{font-weight:700;font-size:14px;white-space:nowrap;margin-right:auto}
+#dp-vet-room .vr-breadcrumb span{margin:0 12px;color:#a8c5fb}
+#dp-vet-room .vr-breadcrumb b{font-weight:600;color:#6fa3f7}
+#dp-vet-room .vr-mobile-brand{display:none}
+#dp-vet-room .vr-identity{display:flex;align-items:center;gap:9px;background:#f1f6ff;border:1px solid #e8f0ff;border-radius:15px;padding:8px 12px;max-width:280px;min-width:0}
+#dp-vet-room .vr-identity-icon{display:grid;place-items:center;color:var(--vr-indigo);background:#e8f0ff;border-radius:11px;width:35px;height:35px;flex:none}
+#dp-vet-room .vr-identity>div{min-width:0}
+#dp-vet-room .vr-identity small{display:block;font-size:10px;line-height:1.5;color:#3b82f6}
+#dp-vet-room .vr-identity strong{display:block;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+#dp-vet-room .vr-header-actions{display:flex;align-items:center;gap:8px;flex:none}
+#dp-vet-room .vr-header-button{display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid #d6e4ff;background:#fff;border-radius:13px;color:var(--vr-indigo);min-height:44px;padding:10px 12px;font-size:12px;font-weight:700;white-space:nowrap}
+#dp-vet-room .vr-header-button:hover{background:#f1f6ff}
+#dp-vet-room .vr-profile-button{background:#f1f6ff}
+#dp-vet-room .vr-main{padding:34px 40px 55px;max-width:1620px;margin:0 auto;min-width:0;outline:none}
+#dp-vet-room .vr-main :is(section,[id="vr-assistant"]){scroll-margin-top:24px}
+#dp-vet-room .vr-hero{display:grid;grid-template-columns:1.05fr 1fr;min-height:350px;border:1px solid #e8f0ff;border-radius:28px;overflow:hidden;background:linear-gradient(110deg,#f1f6ff,#f1f6ff);box-shadow:var(--vr-shadow)}
+#dp-vet-room .vr-hero-copy{padding:45px 12px 42px 43px;position:relative;z-index:1}
+#dp-vet-room .vr-eyebrow{display:flex;align-items:center;gap:8px;color:var(--vr-indigo);font-size:12px;font-weight:700;line-height:1.6}
+#dp-vet-room .vr-eyebrow i{width:7px;height:7px;flex:none;border-radius:50%;background:#6fa3f7}
+#dp-vet-room .vr-hero h1{font-size:clamp(32px,2.6vw,43px);line-height:1.28;letter-spacing:-.06em;margin:19px 0 17px;font-weight:800;word-break:keep-all}
+#dp-vet-room .vr-hero h1 em{font-style:normal;color:var(--vr-indigo)}
+#dp-vet-room .vr-hero-copy>p{font-size:14px;line-height:1.9;color:#737b91;word-break:keep-all}
+#dp-vet-room .vr-hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+#dp-vet-room .vr-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:1px solid #d6e4ff;background:#fff;color:var(--vr-indigo);border-radius:13px;padding:11px 17px;font-size:13px;font-weight:700;text-align:center;line-height:1.45}
+#dp-vet-room .vr-btn .vr-icon{width:18px;height:18px}
+#dp-vet-room .vr-btn:hover{background:#f1f6ff;border-color:#a8c5fb}
+#dp-vet-room .vr-btn-primary{background:var(--vr-indigo);border-color:var(--vr-indigo);color:#fff;box-shadow:0 9px 22px #2563eb27}
+#dp-vet-room .vr-btn-primary:hover{background:var(--vr-indigo-dark);border-color:var(--vr-indigo-dark)}
+#dp-vet-room .vr-small{font-size:12px;min-height:44px;padding:10px 14px}
+#dp-vet-room .vr-hero-photo{position:relative;min-width:0}
+#dp-vet-room .vr-hero-photo>img{width:100%;height:100%;display:block;object-fit:cover;object-position:53% center;position:absolute;inset:0}
+#dp-vet-room .vr-hero-photo::before{content:"";position:absolute;z-index:1;inset:0 auto 0 0;width:90px;background:linear-gradient(90deg,#f1f6ff,transparent);pointer-events:none}
+#dp-vet-room .vr-image-note{position:absolute;z-index:2;right:14px;top:14px;background:#ffffffd9;border-radius:8px;padding:3px 8px;font-size:9px;color:#6e7589}
+#dp-vet-room .vr-hero-floating{position:absolute;z-index:2;right:20px;bottom:22px;display:flex;align-items:center;gap:9px;font-size:11px;font-weight:700;color:#1d4ed8;background:#fffffff5;border:1px solid #fff;border-radius:12px;padding:12px 15px;box-shadow:0 8px 20px #1d4ed80b}
+#dp-vet-room .vr-hero-floating .vr-icon{color:#4c9c83;width:19px;height:19px}
+#dp-vet-room .vr-mobile-only{display:none}
+#dp-vet-room .vr-quick-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+#dp-vet-room .vr-quick{display:flex;align-items:center;gap:12px;min-height:88px;padding:16px 18px;background:#fff;border:1px solid var(--vr-line);border-radius:19px;text-align:left;min-width:0}
+#dp-vet-room .vr-quick:hover{border-color:#a8c5fb;background:#fefeff}
+#dp-vet-room .vr-quick-icon,#dp-vet-room .vr-tile-icon{display:grid;place-items:center;width:45px;height:45px;background:var(--vr-indigo-soft);color:#3b82f6;border-radius:13px;flex:none}
+#dp-vet-room .vr-quick>div{min-width:0}
+#dp-vet-room .vr-quick strong{display:block;font-size:14px;letter-spacing:-.03em;color:var(--vr-ink)}
+#dp-vet-room .vr-quick small{display:block;font-size:11px;color:#81889e;margin-top:3px;line-height:1.5}
+#dp-vet-room .vr-quick>.vr-icon{margin-left:auto;color:#6fa3f7;width:18px;height:18px}
+#dp-vet-room .vr-green{background:#e9f3ef!important;color:#44957b!important}
+#dp-vet-room .vr-sand{background:#fcf1e5!important;color:#bd843d!important}
+#dp-vet-room .vr-blue{background:#edf1fd!important;color:#6381bd!important}
+#dp-vet-room .vr-section{margin-top:52px}
+#dp-vet-room .vr-section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:22px}
+#dp-vet-room .vr-kicker{font-size:10px;color:#6fa3f7;letter-spacing:.1em;font-weight:850;line-height:1.5}
+#dp-vet-room .vr-section-head h2{font-size:27px;letter-spacing:-.05em;line-height:1.4;margin-top:6px;font-weight:750}
+#dp-vet-room .vr-section-head p{font-size:13px;color:#858b9e;line-height:1.75;margin-top:8px;word-break:keep-all}
+#dp-vet-room .vr-status{display:inline-flex;justify-content:center;align-items:center;white-space:nowrap;flex:none;background:#f6f2ea;color:#836e4d;font-size:10px;font-weight:650;line-height:1.4;border-radius:20px;padding:5px 9px;letter-spacing:0}
+#dp-vet-room .vr-career-panel{display:grid;grid-template-columns:290px minmax(0,1fr);border:1px solid #d6e4ff;border-radius:25px;background:#fff;overflow:hidden}
+#dp-vet-room .vr-career-intro{background:linear-gradient(140deg,#e8f0ff,#f1f6ff 70%,#ecf3f0);position:relative;padding:27px 30px;overflow:hidden}
+#dp-vet-room .vr-career-intro::after{content:"";position:absolute;width:190px;height:190px;border:1px solid #a8c5fb70;border-radius:50%;right:-80px;bottom:-75px;box-shadow:0 0 0 28px #d6e4ff1f}
+#dp-vet-room .vr-large-icon{display:grid;place-items:center;width:49px;height:49px;background:#fff;border-radius:15px;margin-bottom:18px;color:var(--vr-indigo);box-shadow:0 8px 20px #1d4ed810}
+#dp-vet-room .vr-large-icon .vr-icon{width:25px;height:25px}
+#dp-vet-room .vr-career-intro h3{font-size:25px;line-height:1.4;letter-spacing:-.05em;margin:8px 0 10px}
+#dp-vet-room .vr-career-intro p{font-size:12px;line-height:1.75;color:#757e91}
+#dp-vet-room .vr-career-options{padding:29px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-content:center}
+#dp-vet-room .vr-career-option{padding:20px 20px 16px;border:1px solid var(--vr-line);border-radius:18px;background:#fff;min-width:0}
+#dp-vet-room .vr-career-option>div{display:flex;align-items:center;gap:10px;color:var(--vr-indigo)}
+#dp-vet-room .vr-career-option h3{font-size:18px;line-height:1.45;color:var(--vr-ink);letter-spacing:-.03em}
+#dp-vet-room .vr-career-option p{font-size:12px;line-height:1.8;color:#81869b;margin:12px 0 13px}
+#dp-vet-room .vr-career-note{grid-column:1/-1;display:flex;gap:8px;align-items:flex-start;font-size:11px;color:#828a99;line-height:1.7}
+#dp-vet-room .vr-career-note .vr-icon{width:15px;height:15px;margin-top:2px}
+#dp-vet-room .vr-text-button{background:transparent;border:0;padding:8px 0;min-height:44px;color:var(--vr-indigo);display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;text-align:left;line-height:1.45}
+#dp-vet-room .vr-text-button:hover{color:var(--vr-indigo-dark);text-decoration:underline;text-underline-offset:4px}
+#dp-vet-room .vr-text-button .vr-icon{width:17px;height:17px}
+#dp-vet-room .vr-benefit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px}
+#dp-vet-room .vr-service-card{border:1px solid var(--vr-line);border-radius:23px;background:white;overflow:hidden;min-width:0;box-shadow:0 8px 22px #1d4ed804;display:flex;flex-direction:column}
+#dp-vet-room .vr-cover{height:172px;position:relative;overflow:hidden;background:#e8f0ff}
+#dp-vet-room .vr-cover img{width:100%;height:100%;object-fit:cover;display:block;object-position:center 43%}
+#dp-vet-room .vr-cover-label{position:absolute;top:14px;left:14px;background:#ffffffed;color:var(--vr-indigo);font-size:10px;font-weight:750;border-radius:7px;padding:5px 9px;z-index:2}
+#dp-vet-room .vr-service-body{padding:23px 24px 16px;display:flex;flex-direction:column;flex:1}
+#dp-vet-room .vr-service-body h3{font-size:21px;letter-spacing:-.05em;line-height:1.4}
+#dp-vet-room .vr-service-body p{font-size:13px;color:#85899d;line-height:1.75;margin:12px 0 14px}
+#dp-vet-room .vr-card-footer{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;min-width:0}
+#dp-vet-room .vr-gift-art{display:grid;place-items:center;background:linear-gradient(135deg,#e8f0ff,#e8f2ef)}
+#dp-vet-room .vr-gift-circle{width:91px;height:91px;border:1px solid #fff9;background:#ffffffc9;border-radius:28px;display:grid;place-items:center;transform:rotate(-6deg);box-shadow:0 15px 35px #2563eb16;z-index:1}
+#dp-vet-room .vr-gift-circle .vr-icon{width:43px;height:43px;color:#3b82f6}
+#dp-vet-room .vr-gift-art>i{position:absolute;border:1px solid #a8c5fb95;width:135px;height:135px;border-radius:50%;right:-40px;top:-34px}
+#dp-vet-room .vr-gift-art>i:last-child{width:40px;height:40px;right:auto;left:35px;top:105px;background:#ffffff60;border:0}
+#dp-vet-room .vr-community-panel{display:grid;grid-template-columns:1.1fr 1fr;border:1px solid #d6e4ff;border-radius:24px;overflow:hidden;background:linear-gradient(120deg,#e8f0ff,#f1f6ff)}
+#dp-vet-room .vr-community-copy{padding:32px 35px}
+#dp-vet-room .vr-community-copy h3{font-size:29px;line-height:1.35;letter-spacing:-.055em;margin:15px 0 13px}
+#dp-vet-room .vr-community-copy p{font-size:13px;line-height:1.8;color:#7c8494}
+#dp-vet-room .vr-community-panel>img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;min-height:300px}
+#dp-vet-room .vr-community-tags{display:flex;flex-wrap:wrap;gap:6px;margin:17px 0 20px}
+#dp-vet-room .vr-community-tags span{font-size:10px;color:#2563eb;border:1px solid #d6e4ff;background:#ffffff6e;border-radius:20px;padding:4px 10px}
+#dp-vet-room .vr-sub-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+#dp-vet-room .vr-sub-links button{min-height:54px;border:1px solid var(--vr-line);border-radius:14px;background:#fff;display:flex;align-items:center;gap:9px;text-align:left;padding:12px 16px;color:#62667f;font-size:12px;font-weight:600}
+#dp-vet-room .vr-sub-links .vr-icon{width:18px;height:18px;color:#3b82f6}
+#dp-vet-room .vr-sub-links .vr-icon:last-child{margin-left:auto}
+#dp-vet-room .vr-affiliation-strip{display:flex;align-items:center;gap:13px;padding:19px 22px;background:#f1f6ff;border:1px solid #d6e4ff;border-radius:17px;margin-bottom:15px}
+#dp-vet-room .vr-affiliation-strip>.vr-icon{width:27px;height:27px;color:#3b82f6}
+#dp-vet-room .vr-affiliation-strip>div{flex:1;min-width:0}
+#dp-vet-room .vr-affiliation-strip strong{font-size:14px;font-weight:700}
+#dp-vet-room .vr-affiliation-strip p{font-size:11.5px;color:#7e8695;margin-top:4px;line-height:1.65}
+#dp-vet-room[data-viewer-example="owner"] .vr-affiliation-strip{background:#edf5f2;border-color:#d8e9e1}
+#dp-vet-room .vr-hospital-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#dp-vet-room .vr-compact-card{padding:22px 20px 12px;border:1px solid var(--vr-line);border-radius:19px;background:#fff;display:flex;flex-direction:column;min-width:0}
+#dp-vet-room .vr-compact-card>.vr-icon{color:#3b82f6;width:26px;height:26px}
+#dp-vet-room .vr-compact-card h3{font-size:17px;letter-spacing:-.04em;line-height:1.5;margin:16px 0 10px}
+#dp-vet-room .vr-compact-card p{font-size:12px;color:#878e9c;line-height:1.75;margin-bottom:15px}
+#dp-vet-room .vr-compact-card>div{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-top:auto}
+#dp-vet-room .vr-small-note{display:flex;gap:7px;align-items:flex-start;margin-top:12px;font-size:11px;color:#838b9a;line-height:1.7}
+#dp-vet-room .vr-small-note .vr-icon{width:14px;height:14px;margin-top:3px}
+#dp-vet-room .vr-information-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+#dp-vet-room .vr-info-card{padding:23px 20px 14px;min-width:0;background:white;border:1px solid var(--vr-line);border-radius:20px;display:flex;flex-direction:column}
+#dp-vet-room .vr-info-card h3{font-size:18px;letter-spacing:-.04em;line-height:1.4;margin:19px 0 9px}
+#dp-vet-room .vr-info-card p{font-size:12px;color:#85899d;line-height:1.7;margin-bottom:15px}
+#dp-vet-room .vr-study-row{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px}
+#dp-vet-room .vr-study-row button{background:#fff;border:1px solid var(--vr-line);border-radius:17px;padding:18px 20px;display:flex;align-items:center;gap:14px;text-align:left;color:#3b82f6;min-width:0}
+#dp-vet-room .vr-study-row button>span{min-width:0;flex:1}
+#dp-vet-room .vr-study-row strong{display:block;font-size:14px;color:#55596f}
+#dp-vet-room .vr-study-row small{display:block;font-size:11px;color:#9298a4;margin-top:4px;line-height:1.5}
+#dp-vet-room .vr-study-row button>.vr-icon:last-child{width:18px;height:18px}
+#dp-vet-room .vr-work-grid{display:grid;grid-template-columns:1fr 1fr;gap:19px}
+#dp-vet-room .vr-work-panel{padding:25px 29px 20px;border:1px solid var(--vr-line);border-radius:22px;background:#fff;min-width:0}
+#dp-vet-room .vr-work-panel-head{display:flex;justify-content:space-between;align-items:center}
+#dp-vet-room .vr-work-panel h3{font-size:23px;letter-spacing:-.04em;margin:18px 0 10px}
+#dp-vet-room .vr-work-panel>p:not(.vr-record-note){color:#7d8297;font-size:13px;line-height:1.8}
+#dp-vet-room .vr-work-stages{display:flex;align-items:center;gap:12px;margin:20px 0 0;padding:14px 16px;background:#f1f6ff;border-radius:12px;color:#3b82f6;font-size:12px}
+#dp-vet-room .vr-work-stages .vr-icon{width:13px;height:13px;color:#6fa3f7}
+#dp-vet-room .vr-work-stages span{flex:1;text-align:center}
+#dp-vet-room .vr-task-placeholder{display:flex;gap:14px;align-items:center;margin-top:20px;padding:14px 16px;border-radius:12px;background:#f3f7f5;color:#719181;font-size:12px}
+#dp-vet-room .vr-task-placeholder>span{display:flex;align-items:center;gap:7px;flex:1;justify-content:center}
+#dp-vet-room .vr-task-placeholder .vr-icon{width:16px;height:16px}
+#dp-vet-room .vr-record-note{font-size:10.5px;color:#9399a5;line-height:1.65;margin:10px 0 12px}
+#dp-vet-room .vr-support-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:19px}
+#dp-vet-room .vr-sponsor{background:linear-gradient(120deg,#2563eb,#3b82f6);border:1px solid transparent;border-radius:23px;color:#fff;position:relative;overflow:hidden;padding:29px 31px;display:flex;flex-direction:column;min-width:0}
+#dp-vet-room .vr-sponsor::after{content:"";position:absolute;width:230px;height:230px;border:1px solid #ffffff25;border-radius:50%;right:-85px;top:-120px;box-shadow:0 0 0 35px #ffffff07,0 0 0 75px #ffffff04;pointer-events:none}
+#dp-vet-room .vr-sponsor>.vr-icon{position:absolute;right:30px;top:30px;width:32px;height:32px;opacity:.65}
+#dp-vet-room .vr-sponsor-kicker{font-size:10px;font-weight:800;letter-spacing:.12em;color:#d6e4ff}
+#dp-vet-room .vr-sponsor h3{font-size:24px;letter-spacing:-.05em;line-height:1.4;margin:20px 0 12px}
+#dp-vet-room .vr-sponsor p{font-size:13px;line-height:1.8;color:#e8f0ff;margin-bottom:21px}
+#dp-vet-room .vr-sponsor .vr-text-button{color:#fff}
+#dp-vet-room .vr-status-light{background:#ffffff20;color:#f1f6ff}
+#dp-vet-room .vr-industry-card{display:flex;flex-direction:column;padding:28px 29px 20px;background:#fff;border:1px solid var(--vr-line);border-radius:23px;min-width:0}
+#dp-vet-room .vr-industry-card>.vr-icon{width:29px;height:29px;color:#3b82f6}
+#dp-vet-room .vr-industry-card h3{font-size:22px;letter-spacing:-.04em;margin:20px 0 11px;line-height:1.4}
+#dp-vet-room .vr-industry-card p{font-size:13px;color:#85889b;line-height:1.8;margin-bottom:20px}
+#dp-vet-room .vr-more-line{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:24px 0;margin-top:30px;border-bottom:1px solid var(--vr-line)}
+#dp-vet-room .vr-more-line strong{font-size:14px;color:#2563eb}
+#dp-vet-room .vr-more-line p{font-size:11.5px;color:#89909e;line-height:1.75;margin-top:6px}
+#dp-vet-room .vr-more-line .vr-btn{white-space:nowrap;flex:none}
+#dp-vet-room .vr-footer{display:flex;justify-content:space-between;gap:25px;padding-top:25px;color:#949baa;font-size:11px;line-height:1.8}
+#dp-vet-room .vr-footer b{color:#6e7788;font-weight:700}
+#dp-vet-room .vr-footer>span:last-child{text-align:right}
+#dp-vet-room .vr-bottom-nav{display:none}
+#dp-vet-room .vr-dialog{width:min(610px,calc(100% - 32px));max-width:610px;max-height:calc(100dvh - 40px);border:1px solid #d6e4ff;background:#fff;color:var(--vr-ink);padding:27px 30px 24px;border-radius:24px;box-shadow:0 30px 100px #1e3a8a40;overflow:auto;margin:auto}
+#dp-vet-room .vr-dialog::backdrop{background:#1e3a8a80;backdrop-filter:blur(4px)}
+#dp-vet-room .vr-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+#dp-vet-room .vr-dialog-eyebrow{font-size:10px;letter-spacing:.12em;color:#6fa3f7;font-weight:800}
+#dp-vet-room .vr-close{display:grid;place-items:center;width:44px;height:44px;flex:none;border:1px solid #d6e4ff;border-radius:13px;background:#f1f6ff;color:var(--vr-indigo)}
+#dp-vet-room .vr-dialog h2{font-size:27px;line-height:1.4;letter-spacing:-.045em;margin:13px 0 19px}
+#dp-vet-room .vr-dialog-intro{font-size:16px;color:#1d4ed8;line-height:1.7;margin-bottom:14px}
+#dp-vet-room .vr-dialog-copy{font-size:14px;color:#767e8f;line-height:1.9;word-break:keep-all}
+#dp-vet-room .vr-dialog-alert{display:flex;gap:8px;background:#f1f6ff;border:1px solid #d6e4ff;border-radius:14px;font-size:12px;color:#717b8e;line-height:1.8;padding:15px 17px;margin-top:20px}
+#dp-vet-room .vr-dialog-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:23px;padding-top:19px;border-top:1px solid var(--vr-line)}
+#dp-vet-room .vr-dialog-bottom small{font-size:11px;color:#878e9c;line-height:1.75}
+#dp-vet-room .vr-dialog-bottom .vr-btn{flex:none;min-width:80px}
+#dp-vet-room .vr-feature-states{display:flex;gap:8px;align-items:center;margin-bottom:13px;font-size:11px;color:#8b919e}
+#dp-vet-room .vr-dialog-menu{list-style:none;padding:0;margin:12px 0;display:grid;gap:7px}
+#dp-vet-room .vr-dialog-menu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#f1f6ff;border:1px solid var(--vr-line);border-radius:12px;padding:12px 14px;color:#1d4ed8;min-height:48px;font-size:13px}
+#dp-vet-room .vr-dialog-menu button .vr-status{margin-left:auto}
+#dp-vet-room .vr-dialog-search{display:block;width:100%;border:1px solid #a8c5fb;border-radius:12px;padding:12px 14px;font-size:16px;color:var(--vr-ink);background:#fff;min-height:48px}
+#dp-vet-room .vr-menu-group-title{font-size:11px;color:#3b82f6;font-weight:800;letter-spacing:.04em;margin:22px 0 8px}
+#dp-vet-room .vr-empty{padding:25px;border:1px dashed #d6e4ff;border-radius:13px;text-align:center;color:#868e9e;font-size:13px}
+#dp-vet-room .vr-sample-options{display:grid;gap:10px;margin:18px 0 0}
+#dp-vet-room .vr-sample-option{padding:15px 17px;border-radius:13px;background:#f1f6ff;border:1px solid #d6e4ff;min-height:56px;text-align:left;font-size:13px;color:var(--vr-indigo)}
+#dp-vet-room .vr-sample-option[aria-pressed=true]{border-color:var(--vr-indigo);background:#e8f0ff;box-shadow:inset 0 0 0 1px var(--vr-indigo)}
+#dp-vet-room .vr-sample-option strong{display:block;font-size:14px;line-height:1.6}
+#dp-vet-room .vr-sample-option small{font-size:11px;display:block;line-height:1.7;color:#808899;margin-top:3px}
+#dp-vet-room .vr-profile-list{display:grid;grid-template-columns:90px minmax(0,1fr);gap:11px;font-size:13px;margin:18px 0 0}
+#dp-vet-room .vr-profile-list dt{color:#828a9b}#dp-vet-room .vr-profile-list dd{margin:0;color:#1d4ed8;overflow-wrap:anywhere}
+#dp-vet-room .vr-room-choice{display:flex;align-items:center;gap:12px;border:1px solid #d6e4ff;border-radius:14px;padding:15px;margin-top:12px;min-width:0}
+#dp-vet-room .vr-room-choice>div{min-width:0;flex:1}
+#dp-vet-room .vr-room-choice strong{font-size:14px}
+#dp-vet-room .vr-room-choice p{font-size:11px;color:#3b82f6;line-height:1.7;margin-top:4px}
+#dp-vet-room .vr-room-choice>.vr-icon{color:#3b82f6}
+#dp-vet-room .vr-room-choice.is-current{background:#f1f6ff;border-color:#a8c5fb}
+#dp-vet-room .vr-room-choice button{min-height:44px;border:1px solid #d6e4ff;border-radius:10px;padding:8px 12px;background:#f1f6ff;color:#3b82f6;font-size:11px}
+#dp-vet-room .vr-noscript{padding:20px;background:#fff4df;color:#715b30;text-align:center}
+@media(min-width:1700px){#dp-vet-room .vr-hero-copy{padding:52px 20px 50px 52px}#dp-vet-room .vr-hero h1{font-size:48px}#dp-vet-room .vr-hero-copy>p{font-size:16px}#dp-vet-room .vr-hero{min-height:380px}#dp-vet-room .vr-cover{height:205px}}
+@media(max-width:1350px){#dp-vet-room{--vr-sidebar:226px}#dp-vet-room .vr-main{padding:29px 28px 45px}#dp-vet-room .vr-topbar{padding:0 28px;gap:12px}#dp-vet-room .vr-hero-copy{padding:36px 10px 34px 30px}#dp-vet-room .vr-hero h1{font-size:34px}#dp-vet-room .vr-hero-copy>p{font-size:13px}#dp-vet-room .vr-header-button{padding:10px;font-size:11px}#dp-vet-room .vr-header-actions{gap:6px}#dp-vet-room .vr-career-panel{grid-template-columns:250px minmax(0,1fr)}#dp-vet-room .vr-career-options{padding:22px;gap:12px}#dp-vet-room .vr-career-option{padding:17px 16px 12px}#dp-vet-room .vr-career-option h3{font-size:16px}#dp-vet-room .vr-hospital-grid,#dp-vet-room .vr-information-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#dp-vet-room .vr-compact-card h3{font-size:18px}#dp-vet-room .vr-service-body{padding:20px 20px 14px}#dp-vet-room .vr-service-body h3{font-size:20px}#dp-vet-room .vr-quick{padding:15px 14px;gap:9px}#dp-vet-room .vr-quick small{font-size:10px}#dp-vet-room .vr-quick-icon{width:39px;height:39px}}
+@media(max-width:1100px){#dp-vet-room{--vr-sidebar:210px}#dp-vet-room .vr-sidebar{padding:24px 10px 15px}#dp-vet-room .vr-side-link{font-size:12px;padding-inline:10px;gap:8px}#dp-vet-room .vr-side-link .vr-icon{width:19px;height:19px}#dp-vet-room .vr-nav-chip{font-size:8px}#dp-vet-room .vr-brand-name{font-size:20px}#dp-vet-room .vr-topbar{gap:9px}#dp-vet-room .vr-breadcrumb{font-size:12px}#dp-vet-room .vr-breadcrumb span{margin-inline:7px}#dp-vet-room .vr-identity-icon{display:none}#dp-vet-room .vr-identity{max-width:195px;padding:8px 10px}#dp-vet-room .vr-header-button{padding:10px 9px;gap:4px}#dp-vet-room .vr-header-button .vr-icon{width:18px;height:18px}#dp-vet-room .vr-hero h1{font-size:31px}#dp-vet-room .vr-hero-copy{padding:35px 7px 33px 27px}#dp-vet-room .vr-hero-actions{gap:8px}#dp-vet-room .vr-hero-actions .vr-btn{font-size:11px;padding:11px 12px}#dp-vet-room .vr-hero-floating{font-size:10px;right:12px;bottom:16px;padding:10px 12px}#dp-vet-room .vr-section-head h2{font-size:24px}#dp-vet-room .vr-section-head p{font-size:12px}#dp-vet-room .vr-career-panel{grid-template-columns:210px minmax(0,1fr)}#dp-vet-room .vr-career-intro{padding:25px 23px}#dp-vet-room .vr-career-intro h3{font-size:23px}#dp-vet-room .vr-career-options{padding:18px;gap:10px}#dp-vet-room .vr-career-option>div{flex-wrap:wrap;gap:8px}#dp-vet-room .vr-career-option h3{font-size:15px}#dp-vet-room .vr-benefit-grid{gap:13px}#dp-vet-room .vr-cover{height:150px}#dp-vet-room .vr-service-body{padding:18px 16px 12px}#dp-vet-room .vr-service-body h3{font-size:18px}#dp-vet-room .vr-service-body p{font-size:12px}#dp-vet-room .vr-card-footer{gap:5px}#dp-vet-room .vr-community-copy{padding:26px 28px}#dp-vet-room .vr-community-copy h3{font-size:25px}#dp-vet-room .vr-quick-row{gap:10px}#dp-vet-room .vr-quick{padding:14px 11px;gap:8px}#dp-vet-room .vr-quick strong{font-size:12px}#dp-vet-room .vr-quick>.vr-icon{display:none}#dp-vet-room .vr-sub-links button{font-size:11px;padding:12px}#dp-vet-room .vr-sub-links .vr-icon{width:16px;height:16px}#dp-vet-room .vr-work-panel{padding:22px}#dp-vet-room .vr-sponsor{padding:25px}#dp-vet-room .vr-sponsor h3{font-size:21px}#dp-vet-room .vr-industry-card h3{font-size:20px}}
+@media(max-width:900px){#dp-vet-room .vr-layout{grid-template-columns:minmax(0,1fr)}#dp-vet-room .vr-sidebar{display:none}#dp-vet-room .vr-topbar{padding:0 24px;height:80px}#dp-vet-room .vr-breadcrumb{display:none}#dp-vet-room .vr-mobile-brand{display:flex;align-items:center;gap:9px;font-size:20px;letter-spacing:-.055em;color:#1e3a8a;margin-right:auto}#dp-vet-room .vr-mobile-brand .vr-brand-mark{width:35px;height:35px;border-radius:11px;font-size:23px}#dp-vet-room .vr-main{padding:25px 24px 115px}#dp-vet-room .vr-identity-icon{display:grid;width:31px;height:31px}#dp-vet-room .vr-identity{max-width:240px}#dp-vet-room .vr-hero h1{font-size:34px}#dp-vet-room .vr-hero-copy{padding:35px 12px 35px 31px}#dp-vet-room .vr-bottom-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;display:flex;align-items:stretch;background:#fffffff5;border-top:1px solid #d6e4ff;box-shadow:0 -4px 20px #1e3a8a05;min-height:69px;padding:5px 8px max(7px,env(safe-area-inset-bottom));backdrop-filter:blur(10px)}#dp-vet-room .vr-bottom-nav a,#dp-vet-room .vr-bottom-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex:1;min-width:0;min-height:54px;padding:5px 2px;color:#798295;border:0;background:transparent;font-size:10px;font-weight:700}#dp-vet-room .vr-bottom-nav .vr-icon{width:21px;height:21px;color:var(--vr-indigo)}#dp-vet-room .vr-quick strong{font-size:14px}#dp-vet-room .vr-quick small{font-size:11px}#dp-vet-room .vr-quick-icon{width:43px;height:43px}}
+@media(max-width:650px){#dp-vet-room .vr-preview-ribbon{justify-content:space-between;gap:6px;min-height:36px;padding:6px 12px;font-size:9px}#dp-vet-room .vr-preview-ribbon strong{font-size:9px;padding:2px 6px}#dp-vet-room .vr-preview-ribbon>span{font-size:9px;flex:1;line-height:1.45}#dp-vet-room .vr-preview-ribbon button{font-size:9px;padding:2px 4px;min-height:28px;border:0;white-space:nowrap}#dp-vet-room .vr-topbar{height:auto;min-height:112px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:8px 12px;padding:12px 16px}#dp-vet-room .vr-mobile-brand{font-size:19px;gap:8px}#dp-vet-room .vr-mobile-brand .vr-brand-mark{width:32px;height:32px;font-size:22px;border-radius:10px}#dp-vet-room .vr-identity{margin-left:auto;max-width:100%;padding:0;border:0;background:transparent;text-align:right;gap:0}#dp-vet-room .vr-identity-icon{display:none}#dp-vet-room .vr-identity small{font-size:8.5px;line-height:1.45}#dp-vet-room .vr-identity strong{font-size:13px;line-height:1.5}#dp-vet-room .vr-header-actions{grid-column:1/-1;display:grid;grid-template-columns:.8fr 1.2fr 1fr;gap:8px}#dp-vet-room .vr-header-button{min-height:44px;padding:9px 10px;gap:7px;font-size:12px;border-radius:11px}#dp-vet-room .vr-main{padding:19px 16px 106px}#dp-vet-room .vr-hero{grid-template-columns:1fr;min-height:0;border-radius:23px}#dp-vet-room .vr-hero-copy{padding:27px 24px 26px}#dp-vet-room .vr-eyebrow{font-size:10.5px;gap:6px}#dp-vet-room .vr-hero h1{font-size:31px;margin:15px 0 15px;line-height:1.3;letter-spacing:-.06em}#dp-vet-room .vr-hero-copy>p{font-size:13px;line-height:1.8}#dp-vet-room .vr-hero-actions{margin-top:21px;display:grid;grid-template-columns:1.2fr 1fr;gap:8px}#dp-vet-room .vr-hero-actions .vr-btn{font-size:11px;min-height:46px;padding:10px 8px;gap:6px}#dp-vet-room .vr-hero-actions .vr-btn .vr-icon{width:15px;height:15px}#dp-vet-room .vr-hero-photo{height:204px;min-height:0}#dp-vet-room .vr-hero-photo>img{object-position:50% 42%}#dp-vet-room .vr-hero-photo::before{inset:0 0 auto;width:auto;height:23px;background:linear-gradient(180deg,#f1f6ff70,transparent)}#dp-vet-room .vr-hero-floating{right:12px;bottom:12px;padding:8px 10px;gap:6px;font-size:9px;border-radius:10px}#dp-vet-room .vr-hero-floating .vr-icon{width:16px;height:16px}#dp-vet-room .vr-image-note{top:8px;right:9px;font-size:8px;padding:3px 6px}#dp-vet-room .vr-mobile-only{display:block}#dp-vet-room .vr-quick-row{grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}#dp-vet-room .vr-quick{padding:13px 12px;min-height:72px;gap:9px;border-radius:15px}#dp-vet-room .vr-quick:last-child{grid-column:1/-1;min-height:59px}#dp-vet-room .vr-quick-icon{width:35px;height:35px;border-radius:11px}#dp-vet-room .vr-quick-icon .vr-icon{width:19px;height:19px}#dp-vet-room .vr-quick strong{font-size:12px}#dp-vet-room .vr-quick small{font-size:10px}#dp-vet-room .vr-quick:last-child>.vr-icon{display:block}#dp-vet-room .vr-section{margin-top:39px}#dp-vet-room .vr-section-head{gap:10px;margin-bottom:17px;align-items:flex-start}#dp-vet-room .vr-kicker{font-size:9px;letter-spacing:.085em}#dp-vet-room .vr-section-head h2{font-size:23px;letter-spacing:-.055em;line-height:1.4}#dp-vet-room .vr-section-head p{font-size:12px;line-height:1.75;margin-top:7px}#dp-vet-room .vr-section-head>.vr-status{margin-top:22px}#dp-vet-room .vr-career-panel{grid-template-columns:1fr;border-radius:20px}#dp-vet-room .vr-career-intro{padding:24px;display:grid;grid-template-columns:1fr 60px}#dp-vet-room .vr-career-intro .vr-large-icon{grid-column:2;grid-row:1/4;margin:0 0 0 auto;align-self:center;width:56px;height:56px}#dp-vet-room .vr-career-intro .vr-kicker,#dp-vet-room .vr-career-intro h3,#dp-vet-room .vr-career-intro p{grid-column:1}#dp-vet-room .vr-career-intro h3{font-size:25px;margin:9px 0}#dp-vet-room .vr-career-intro p{font-size:12px}#dp-vet-room .vr-career-options{grid-template-columns:1fr;padding:17px;gap:12px}#dp-vet-room .vr-career-option{padding:18px 18px 12px;border-radius:15px}#dp-vet-room .vr-career-option>div{flex-wrap:nowrap}#dp-vet-room .vr-career-option h3{font-size:18px}#dp-vet-room .vr-career-option p{font-size:13px;margin:9px 0}#dp-vet-room .vr-career-option p br{display:none}#dp-vet-room .vr-career-note{font-size:10.5px;margin-top:2px}#dp-vet-room .vr-benefit-grid{grid-template-columns:1fr;gap:15px}#dp-vet-room .vr-cover{height:180px}#dp-vet-room .vr-service-body{padding:21px 22px 14px}#dp-vet-room .vr-service-body h3{font-size:22px}#dp-vet-room .vr-service-body p{font-size:13px}#dp-vet-room .vr-service-card{border-radius:21px}#dp-vet-room .vr-text-button{font-size:13px}#dp-vet-room .vr-status{font-size:10px;padding:5px 9px}#dp-vet-room .vr-community-panel{grid-template-columns:1fr;border-radius:21px}#dp-vet-room .vr-community-panel>img{height:188px;min-height:0;order:-1}#dp-vet-room .vr-community-copy{padding:24px}#dp-vet-room .vr-community-copy h3{font-size:25px}#dp-vet-room .vr-community-copy p{font-size:13px}#dp-vet-room .vr-community-copy p br{display:none}#dp-vet-room .vr-sub-links{grid-template-columns:1fr;gap:8px;margin-top:12px}#dp-vet-room .vr-sub-links button{font-size:13px;padding:12px 16px;min-height:52px}#dp-vet-room .vr-sub-links .vr-icon{width:18px;height:18px}#dp-vet-room .vr-affiliation-strip{padding:17px;align-items:flex-start;flex-wrap:wrap;gap:10px;border-radius:16px}#dp-vet-room .vr-affiliation-strip>div{flex-basis:calc(100% - 44px)}#dp-vet-room .vr-affiliation-strip>.vr-btn{margin-left:36px;font-size:12px}#dp-vet-room .vr-affiliation-strip strong{font-size:13px}#dp-vet-room .vr-affiliation-strip p{font-size:11px}#dp-vet-room .vr-hospital-grid,#dp-vet-room .vr-information-grid{grid-template-columns:1fr;gap:12px}#dp-vet-room .vr-compact-card{padding:20px 21px 12px}#dp-vet-room .vr-compact-card h3{font-size:19px;margin-top:13px}#dp-vet-room .vr-compact-card p{font-size:13px}#dp-vet-room .vr-small-note{font-size:10.5px}#dp-vet-room #vr-information .vr-section-head{flex-direction:column;gap:4px}#dp-vet-room #vr-information .vr-section-head>.vr-text-button{padding:4px 0;font-size:12px}#dp-vet-room .vr-info-card{padding:20px 21px 11px}#dp-vet-room .vr-info-card h3{font-size:20px;margin-top:15px}#dp-vet-room .vr-info-card p{font-size:13px}#dp-vet-room .vr-study-row{grid-template-columns:1fr;gap:10px;margin-top:12px}#dp-vet-room .vr-study-row button{padding:16px 18px;gap:12px}#dp-vet-room .vr-study-row strong{font-size:13px}#dp-vet-room .vr-study-row small{font-size:10.5px}#dp-vet-room .vr-work-grid{grid-template-columns:1fr;gap:14px}#dp-vet-room .vr-work-panel{padding:23px 22px 18px;border-radius:20px}#dp-vet-room .vr-work-panel h3{font-size:22px}#dp-vet-room .vr-support-grid{grid-template-columns:1fr;gap:14px}#dp-vet-room .vr-sponsor{padding:27px 24px 22px}#dp-vet-room .vr-sponsor h3{font-size:22px}#dp-vet-room .vr-industry-card{padding:24px 23px 18px}#dp-vet-room .vr-more-line{align-items:flex-start;flex-direction:column;gap:14px;margin-top:22px}#dp-vet-room .vr-more-line strong{font-size:13px}#dp-vet-room .vr-more-line p{font-size:11.5px}#dp-vet-room .vr-more-line .vr-btn{font-size:12px}#dp-vet-room .vr-footer{display:block;font-size:10px;padding-top:21px}#dp-vet-room .vr-footer>span{display:block}#dp-vet-room .vr-footer>span:last-child{text-align:left;margin-top:13px}#dp-vet-room .vr-dialog{padding:19px 20px 18px;max-height:calc(100dvh - 26px);border-radius:20px;width:calc(100% - 26px)}#dp-vet-room .vr-dialog h2{font-size:24px;margin:13px 0 17px}#dp-vet-room .vr-dialog-copy{font-size:13px;line-height:1.9}#dp-vet-room .vr-dialog-intro{font-size:15px}#dp-vet-room .vr-dialog-bottom{gap:12px}#dp-vet-room .vr-dialog-bottom small{font-size:10px}#dp-vet-room .vr-dialog-menu button{font-size:12px;padding:12px;gap:6px}#dp-vet-room .vr-dialog-menu .vr-status{font-size:9px;padding:4px 7px}#dp-vet-room .vr-room-choice{padding:13px;gap:9px}#dp-vet-room .vr-room-choice strong{font-size:13px}#dp-vet-room .vr-profile-list{grid-template-columns:70px minmax(0,1fr);font-size:12px}#dp-vet-room .vr-dialog-alert{font-size:11px;padding:13px 14px}}
+@media(max-width:360px){#dp-vet-room .vr-main{padding-inline:12px}#dp-vet-room .vr-topbar{padding-inline:13px;column-gap:6px}#dp-vet-room .vr-identity small{font-size:8px}#dp-vet-room .vr-identity strong{font-size:12px}#dp-vet-room .vr-preview-ribbon{padding-inline:10px;gap:5px}#dp-vet-room .vr-preview-ribbon>span{font-size:8px}#dp-vet-room .vr-preview-ribbon button{font-size:8px}#dp-vet-room .vr-hero-copy{padding:25px 21px}#dp-vet-room .vr-hero h1{font-size:28px}#dp-vet-room .vr-hero-copy>p{font-size:12px}#dp-vet-room .vr-hero-actions{grid-template-columns:1fr}#dp-vet-room .vr-hero-actions .vr-btn{font-size:12px}#dp-vet-room .vr-hero-photo{height:180px}#dp-vet-room .vr-quick-row{grid-template-columns:1fr}#dp-vet-room .vr-quick:last-child{grid-column:auto}#dp-vet-room .vr-quick{min-height:64px}#dp-vet-room .vr-quick>.vr-icon{display:block}#dp-vet-room .vr-quick strong{font-size:13px}#dp-vet-room .vr-quick small{font-size:11px}#dp-vet-room .vr-section-head h2{font-size:22px}#dp-vet-room .vr-bottom-nav{padding-inline:3px}#dp-vet-room .vr-bottom-nav a,#dp-vet-room .vr-bottom-nav button{font-size:9px}#dp-vet-room .vr-task-placeholder{gap:8px;padding:13px 10px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){#dp-vet-room *,#dp-vet-room *::before,#dp-vet-room *::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+/* Integration-only: scoped; hospital shell unaffected. */
+#dp-vet-room .dp-main{margin:0;min-width:0;max-width:none;background:transparent}
+#dp-vet-room .vr-side-link{width:100%;border:0;background:transparent;text-align:left}
+#dp-vet-room .vr-side-link.is-active{background:var(--vr-indigo);color:#fff}
+#dp-vet-room .vr-mobile-brand{border:0;background:transparent;color:inherit}
+#dp-vet-room .workspace-popover{position:relative}#dp-vet-room .workspace-popover summary{cursor:pointer;display:flex;gap:7px;align-items:center;border:1px solid var(--vr-line);padding:9px 12px;border-radius:12px;list-style:none;background:#fff}
+#dp-vet-room .workspace-popover svg{width:20px;height:20px}#dp-vet-room .workspace-popover-panel{position:absolute;top:100%;right:0;width:min(320px,80vw);background:#fff;z-index:70;border:1px solid var(--vr-line);padding:16px;border-radius:12px;box-shadow:var(--vr-shadow)}
+#dp-vet-room .workspace-popover:not([open]) .workspace-popover-panel{display:none}#dp-vet-room .workspace-popover select{width:100%;padding:10px}
+#dp-vet-room .vr-live-all{padding:10px;margin:12px 0;border:1px solid var(--vr-line);border-radius:12px}#dp-vet-room .vr-live-all summary{cursor:pointer;color:var(--vr-indigo);font-weight:700}
+#dp-vet-room .vr-live-menu{display:grid;gap:8px;padding-top:12px}#dp-vet-room .vr-live-menu>*{display:flex;gap:6px;align-items:center;padding:9px;border:1px solid var(--vr-line);border-radius:8px;background:#fff;text-align:left}#dp-vet-room .vr-live-menu svg{width:20px;height:20px;flex:none}#dp-vet-room button:disabled{opacity:.55;cursor:not-allowed}
+/* Explicit heading contrast prevents legacy global h1/h2/h3 colors leaking in. */
+#dp-vet-room :is(h1,h2,h3){color:var(--vr-ink)!important}
+#dp-vet-room .vr-hero h1 em{color:var(--vr-indigo)}
+#dp-vet-room .vr-sponsor h3{color:#fff!important}
+/* Only the vet session bar receives this class; no hospital/global overrides. */
+.operating-room-session.vr-live-session{color:#23283f;background:#f1f6ff}
+.operating-room-session.vr-live-session>span{color:#1d4ed8}
+.operating-room-session.vr-live-session>button{color:#1d4ed8!important;background:#fff!important;border-color:#6fa3f7;font-weight:650}
+.operating-room-session.vr-live-session>button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+@media(max-width:650px){.operating-room-session.vr-live-session{flex-wrap:wrap;gap:8px;padding:10px 14px}.operating-room-session.vr-live-session>span{flex-basis:100%;line-height:1.6}}
+
+#dp-vet-room .vr-sidebar-operations{border-top:1px solid var(--vr-line);margin-top:10px}
+.dp-vet-promotion-guide{border-radius:18px;background:#1d4ed8;color:#fff;padding:clamp(18px,4vw,32px)}
+.dp-vet-promotion-guide h1,.dp-vet-promotion-guide p{color:inherit;margin:0 0 12px}
+.dp-vet-promotion-guide button{min-height:44px}
+@media(min-width:901px){
+ #operating-room-host:has(#dp-vet-room),#app:has(>#dp-vet-room),#dp-vet-room,#dp-vet-room .vr-layout{overflow:visible}
+}
+@media(max-width:640px){
+ body:has(#dp-vet-room) #dp-help-center{position:relative;inset:auto;z-index:auto;margin:0 1rem calc(90px + env(safe-area-inset-bottom,0px));justify-items:start}
+ body:has(#dp-vet-room) #dp-help-center .dp-help-panel{width:min(340px,calc(100vw - 32px))}
+}

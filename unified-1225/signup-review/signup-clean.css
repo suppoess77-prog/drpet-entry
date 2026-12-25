@@ -1,0 +1,13 @@
+/* Presentation only; required consent and validation remain unchanged. */
+#flow-steps[hidden],#role-choices[hidden]{display:none!important}
+body.dp-entry .welcome-panel{min-height:0!important}
+body.dp-entry .welcome-panel .benefit-list,body.dp-entry .welcome-panel .visual-footer{display:none!important}
+body.dp-entry .welcome-panel{padding-bottom:28px!important}
+.hospital-selection-field{position:relative;display:block}.hospital-selection-field input{padding-right:45px!important}
+body.dp-entry .card .hospital-selection-field #clear-hospital{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:30px!important;min-width:30px!important;height:30px!important;min-height:30px!important;padding:0!important;border:0!important;background:transparent!important;color:#2563eb!important;font-size:21px!important;line-height:1!important}
+#clear-hospital:focus-visible{outline:3px solid #a8c5fb!important;outline-offset:2px}
+
+#role-choice-title{font-size:18px;color:#1e3a8a;margin:18px 0 10px} #role-choice-title[hidden]{display:none!important}
+body.dp-entry #role-choices a{font-size:17px!important;font-weight:800!important;padding:15px 20px!important;border:2px solid #a8c5fb!important} body.dp-entry .welcome-panel h1{font-size:clamp(32px,3vw,46px)!important;line-height:1.25!important;color:#1e3a8a!important} body.dp-entry .welcome-panel p{font-size:17px!important;color:#1d4ed8!important}
+
+#role-choices a[aria-current=true]{background:#2563eb!important;color:white!important;border-color:#2563eb!important}body.fixed-role #visual-description{display:none!important}

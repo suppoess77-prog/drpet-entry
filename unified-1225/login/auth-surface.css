@@ -1,0 +1,16 @@
+/* Presentation only. Auth, agreement, consent, roles and destinations unchanged. */
+body.dp-entry{background:#f5f7fc;color:#0b1324;line-height:1.65}
+.dp-entry>header{max-width:none;padding:22px max(24px,calc((100% - 1120px)/2));border-bottom:1px solid #e2e8f0;background:#fff;align-items:center}
+.dp-entry>header>a{color:#2563eb;background:#fff;border:1px solid #dce3ef;border-radius:999px;padding:8px 18px;text-decoration:none;font-size:14px;font-weight:700}
+.dp-entry>main{max-width:820px;padding:0 24px 60px;margin:48px auto}
+.dp-entry h1{font-size:clamp(25px,3vw,32px);letter-spacing:-.045em;line-height:1.4}
+.dp-entry main>p{color:#55617a}.dp-entry .card{border:1px solid #dce3ef;border-radius:24px;padding:28px;box-shadow:0 12px 36px #1d4ed807}
+.dp-entry .tabs{padding:5px;border:1px solid #dce3ef;background:#eef4ff;border-radius:18px;gap:5px}
+.dp-entry .tabs button{border-radius:13px;border-color:transparent;min-height:48px}
+.dp-entry button{background:#2563eb;border-color:#2563eb;border-radius:12px;font-weight:700;min-height:46px}
+.dp-entry button.secondary{background:#fff;color:#2563eb}
+.dp-entry input,.dp-entry select{border-color:#cbd5e1;border-radius:12px;min-height:48px}
+.dp-entry input:focus,.dp-entry select:focus,.dp-entry button:focus-visible,.dp-entry a:focus-visible{outline:3px solid #60a5fa;outline-offset:3px}
+.dp-entry .note{color:#55617a;font-size:13px}.dp-entry .choices a{display:block;padding:16px 20px;border:1px solid #dce3ef;border-radius:14px;background:#fbfaff;color:#1d4fd7;text-decoration:none;font-weight:600}
+.dp-entry .choices a:hover{background:#e8f0ff}.dp-entry .consent input{min-height:20px}
+@media(max-width:600px){.dp-entry>header{padding:16px 20px}.dp-entry>main{margin:28px auto;padding:0 18px 40px}.dp-entry .card{padding:22px 18px;border-radius:20px}.dp-entry .tabs button{font-size:14px;padding:10px 8px}.dp-entry .grid{grid-template-columns:minmax(0,1fr)}.dp-entry #entry-submit{width:100%}}

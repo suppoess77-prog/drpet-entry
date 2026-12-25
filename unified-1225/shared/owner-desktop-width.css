@@ -1,0 +1,97 @@
+/* Match the PC Home rail, not the viewport. Standalone public pages and mobile are untouched. */
+@media (min-width:901px){
+  #app :is(.hzip-surface.dr-owner-room,.dr-vet-room,.dr-enterprise-workspace) .dp-main[data-current-page]{
+    --dp-member-desktop-gutter:clamp(14px,2vw,28px);
+    --dp-member-desktop-max:1440px;
+  }
+  #app :is(.hzip-surface.dr-owner-room,.dr-enterprise-workspace) .dp-main[data-current-page],
+  #app .dr-vet-room .vr-stage>.dp-main[data-current-page]:not(:has(>[data-dr-vet-source-footer])){
+    box-sizing:border-box;
+    width:100%!important;max-width:var(--dp-member-desktop-max)!important;min-width:0!important;
+    margin-inline:auto!important;padding-inline:var(--dp-member-desktop-gutter)!important;
+  }
+  #app .dr-vet-room .vr-stage>.dp-main[data-current-page]:has(>[data-dr-vet-source-footer])>.dr-room-home {
+    max-width:var(--dp-member-desktop-max)!important;padding-inline:var(--dp-member-desktop-gutter)!important;
+  }
+  #app :is(.dr-vet-room,.dr-enterprise-workspace) .dp-main[data-current-page]>:is(.panel,.section,.trial-shell,.business-shell,.dr-enterprise-home) {
+    box-sizing:border-box;width:100%;max-width:none;min-width:0;margin-inline:0;
+  }
+  #app .hzip-surface.dr-owner-room .dp-main>[data-owner-view]:not([hidden]) {
+    box-sizing:border-box;width:100%;max-width:none;min-width:0;
+  }
+  #app .hzip-surface.dr-owner-room .dp-main>[data-owner-view]:not([hidden])>
+    :is(.gcare,.dp25front,.dp7-shell,.product-request,[data-pinned-care-service],.panel,.section) {
+    box-sizing:border-box;width:100%!important;max-width:none!important;min-width:0;
+    margin-inline:0!important;
+  }
+  #app .hzip-surface.dr-owner-room .dp-main>[data-owner-view]:not([hidden])>.gcare {
+    padding-inline:0!important;
+  }
+}
+/* The iframe's width already excludes the sidebar and Home gutter. Do not add a second gutter. */
+  html[data-owner-room-service="true"][data-owner-room-wide] body >
+    :is(.nw-shell,.sc-shell,.trial-shell,#community-app,#marketplace-app),
+  html[data-owner-room-service="true"][data-owner-room-wide] body >
+    :is(#community-app,#marketplace-app) > :is(.dp-market,.entry-state,main,[data-owner-community]){
+    box-sizing:border-box;width:100%!important;max-width:none!important;min-width:0;
+    margin-inline:0!important;padding-inline:0!important;
+  }
+
+/* Member tools that already open outside the room shell use the same rail without a sidebar. */
+@media (min-width:901px){
+  html[data-enterprise-interior="true"] body >
+    :is(.nw-shell,.sc-shell,.trial-shell,.es-shell,.dp-enterprise-pilot-guide,#community-app),
+  html:not([data-owner-room-service="true"]) body > main#vet-network.vn-shell{
+    box-sizing:border-box;width:100%!important;max-width:1440px!important;min-width:0;
+    margin-inline:auto!important;padding-inline:clamp(14px,2vw,28px)!important;
+  }
+  html[data-enterprise-interior="true"] body >.dp-enterprise-pilot-guide{
+    width:calc(100% - clamp(28px,4vw,56px))!important;
+  }
+}
+
+/* Keep the previous content readable; only a fine indicator appears on slower transitions. */
+#app .dp-main[data-room-navigating]::after {
+  content:"";position:fixed;inset:0 0 auto;block-size:2px;z-index:6;
+  background:linear-gradient(90deg,transparent,#3b82f6,transparent);pointer-events:none;
+  opacity:0;animation:dp-room-wait-fade .2s ease-out .35s forwards;
+}
+@keyframes dp-room-wait-fade { to {opacity:.8} }
+@media(prefers-reduced-motion:reduce){#app .dp-main[data-room-navigating]::after{display:none}}
+
+/* Owner Home and its search are two targets within the same left menu row. */
+#app .hzip-surface.dr-owner-room .dr-home-search-row{justify-content:flex-start;gap:0;border-radius:10px}
+#app .hzip-surface.dr-owner-room .dr-home-search-row>.dr-side-link:first-child{flex:0 1 auto;width:auto;padding-inline-end:4px;background:none;box-shadow:none}
+#app .hzip-surface.dr-owner-room .dr-home-search-row>.dr-home-search{margin:0;align-self:center}
+#app .hzip-surface.dr-owner-room .dr-home-search-row:has(>[data-dr-home][aria-current="page"]){background:#ffffff19;box-shadow:inset 3px 0 #a8c5fb}
+
+#app .hzip-surface.dr-owner-room .dp-main:is([data-current-page="guardianIntro"],[data-current-page="guardianInbox"],[data-current-page="promotion"],:has([data-owner-aligned-service])):has(>[data-owner-view]:not([hidden])){
+ padding-block-start:clamp(9px,1.5vw,22px)!important;
+}
+#app .hzip-surface.dr-owner-room .dp-main>[data-owner-view]:not([hidden])>.gcare{margin-block-start:0;padding-block-start:0!important}
+#app .hzip-surface.dr-owner-room .dp-main .gcare>.gc-hero{margin-block-start:0}
+#app .hzip-surface.dr-owner-room #dp7-root[data-hospital-only="true"] .dp7-shell{width:100%;max-width:none}
+#app .hzip-surface.dr-owner-room #dp7-root[data-hospital-only="true"] :is(.dp7-breadcrumb,.dp7-hero .dp7-kicker){display:none!important}
+#app .hzip-surface.dr-owner-room #dp7-root[data-hospital-only="true"] .dp7-hero .dp7-embedded-actions{
+ margin:12px 0 0!important;padding:9px;background:#edf2ff;border:1px solid #d9e3ff;border-radius:12px;
+}
+html[data-owner-room-service="true"] body>:is(#support-center,#marketplace-app),
+html[data-owner-room-service="true"] #marketplace-app>.dp-market{padding-block-start:0!important;margin-block-start:0!important}
+/* Tighten the existing market boxes without changing the marketplace categories. */
+html[data-owner-room-service="true"] #marketplace-app .mk-tabs{gap:6px;margin-block-end:9px}
+html[data-owner-room-service="true"] #marketplace-app .mk-filter{gap:6px;margin-block-end:9px}
+html[data-owner-room-service="true"] #marketplace-app .mk-feed-grid{gap:8px}
+@media (min-width:901px){
+ #app .hzip-surface.dr-owner-room #dp7-root[data-hospital-only="true"] .dp7-hero-copy{padding-block:clamp(15px,1.55vw,24px)}
+}
+
+/* Recruitment uses the whole owner workspace rail, not the centering used by other services. */
+@media (min-width:901px){
+ #app .hzip-surface.dr-owner-room .dp-main[data-current-page]:has(>[data-owner-view]:not([hidden])>[data-owner-jobs-wide]){
+  box-sizing:border-box;width:100%!important;max-width:none!important;min-width:0!important;
+  margin-inline:0!important;padding-inline:0!important;
+ }
+ #app .hzip-surface.dr-owner-room .dp-main[data-current-page]>[data-owner-view]:not([hidden])>[data-owner-jobs-wide]>iframe{
+  display:block;box-sizing:border-box;inline-size:100%!important;max-inline-size:none!important;min-inline-size:0!important;margin-inline:0!important
+ }
+}

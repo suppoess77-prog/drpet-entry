@@ -1,0 +1,17 @@
+/* Account result only; login/authentication contracts remain unchanged. */
+#account-result.account-card:not([hidden]){background:#fff;border:1px solid #d6e4ff;border-radius:22px;padding:30px;box-shadow:0 12px 36px rgb(29,78,216,.06);margin-top:22px}#account-result .account-badge{display:inline-block;padding:6px 11px;background:#e8f0ff;color:#2563eb;border-radius:999px;font-size:12px;font-weight:700}#account-result h2{font-size:25px;margin:18px 0 14px;color:#1e3a8a}#account-result .account-state{padding:18px 20px;background:#f1f6ff;border:1px solid #d6e4ff;border-radius:14px;color:#1d4ed8;line-height:1.7;font-weight:650}#account-result .account-help{font-size:13px;color:#717886;line-height:1.7}#account-result #account-rooms:empty{display:none}#account-result .account-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:20px}#account-result .account-actions a,#account-result .account-actions button{border:1px solid #d6e4ff;border-radius:11px;padding:11px 16px;min-height:44px;text-decoration:none;font-size:14px;font-weight:700}#account-result .account-actions a,#account-result #logout{background:white;color:#2563eb}#account-result #refresh-status{background:#2563eb;color:#fff;border-color:#2563eb}#account-result button:disabled{opacity:.55;cursor:wait}#login-status:not(:empty){color:#2563eb;line-height:1.6}#account-result :focus-visible{outline:3px solid #a8c5fb;outline-offset:3px}@media(max-width:600px){#account-result.account-card:not([hidden]){padding:22px;border-radius:18px}#account-result h2{font-size:22px}#account-result .account-actions>*{flex:1 1 auto;text-align:center}}
+.account-identity{color:#2563eb;font-size:14px;font-weight:700;overflow-wrap:anywhere;padding:12px 14px;background:#f1f6ff;border-radius:12px}
+
+/* Only the approved account's room chooser; pending accounts retain their controls. */
+#account-result .account-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#account-admin-entry:empty{display:none}
+#account-admin-entry a{color:#2563eb;font-size:14px;font-weight:700}
+#account-result.has-approved-rooms .account-help,#account-result.has-approved-rooms .account-actions{display:none!important}
+#account-result.has-approved-rooms #account-rooms{display:grid;gap:10px;list-style:none;padding:0;margin:16px 0 0}
+#account-result #account-rooms .account-room{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 12px 14px 14px;border:1px solid #d6e4ff;border-radius:14px;background:#fbfaff;margin:0}
+#account-result .account-room-copy{display:grid;gap:3px;min-width:0;text-align:left}
+#account-result .account-room-kind{font-size:13px;font-weight:700;color:#2563eb}
+#account-result .account-room-name{font-size:16px;font-weight:750;color:#1e3a8a;line-height:1.35;overflow-wrap:anywhere}
+#account-result .account-room-open{min-width:94px;min-height:44px;white-space:nowrap;background:#2563eb;border:1px solid #2563eb;border-radius:10px;color:#fff;padding:8px 11px;font:inherit;font-size:14px;font-weight:750;cursor:pointer}
+#account-result .account-room-open:hover{background:#1d4ed8;border-color:#1d4ed8}
+@media(max-width:380px){#account-result #account-rooms .account-room{gap:8px;padding:12px 9px}#account-result .account-room-open{min-width:82px;padding-inline:7px}}

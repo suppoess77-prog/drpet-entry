@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://clgpzcjmchuingefjqfy.supabase.co 'self'; base-uri 'none'; form-action 'none'"><script src="/unified-1225/__preview-guard.js" data-dp-preview-guard></script>
+<meta name="description" content="동물병원별 보호자 건강관리실에서 이용 안내를 확인하고 병원과 대화를 시작하세요."><title>24시 보호자 건강관리실</title>
+<link rel="preload" href="/unified-1225/assets/fonts/pretendard/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/unified-1225/assets/fonts/pretendard/pretendard.css?v=20261125-homepage-design2">
+<link rel="stylesheet" href="./care.css?v=20261127-chat-entry5">
+<link rel="stylesheet" href="/unified-1225/shared/drpet-2026-theme.css?v=20261225-unified1" data-drpet-2026-theme></head><body hidden>
+<header class="care-header"><a id="care-home" href="/unified-1225/clinic-websites/">동물병원 홈페이지</a><span>24시 보호자 건강관리실</span></header>
+<main>
+<p id="care-status" class="care-status" role="status"></p>
+<div id="care-content" hidden>
+  <section class="care-hero">
+    <div class="hero-copy"><p class="eyebrow"><span data-clinic-name></span> 보호자 건강관리실</p><h1>우리 아이의 건강,<br>동물병원과 채팅으로.</h1><p class="lead">사진으로 보여주고, 음성으로 말해 주세요.<br>건강 상담과 진료·예약을 문의할 수 있어요.</p><a class="hero-jump" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" hidden>보호자 채팅 열기</a><a id="hero-existing" class="hero-jump" href="#care-chat" hidden>보호자 채팅 열기</a></div>
+    <figure><img src="/unified-1225/assets/clinic-homepage/care-pets-v1.webp" alt="보호자 곁에서 쉬는 강아지와 고양이" width="1200" height="800" fetchpriority="high"></figure>
+  </section>
+  <section id="care-chat" class="care-chat" aria-labelledby="chat-heading">
+    <div class="chat-panel">
+      <div class="chat-heading"><span class="care-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/><path d="M12 9v7M8.5 12.5h7"/></svg></span><div><p class="panel-kicker">언제든 메시지를 남기는 공간</p><h2 id="chat-heading">24시 보호자 건강관리실</h2></div></div>
+      <p class="panel-description">사진·음성·글로 병원에 문의하세요.</p>
+      <a id="chat-direct" class="chat-primary" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" hidden>보호자 채팅 열기</a>
+      <form id="existing-chat-form" hidden autocomplete="off" novalidate>
+          <label for="existing-chat-link">병원에서 받은 보호자 채팅 링크</label>
+          <div class="invite-input"><input id="existing-chat-link" aria-describedby="invite-note" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="700" placeholder="문자·카카오톡에서 받은 링크 붙여넣기"><button type="submit">채팅 열기</button></div>
+        </form>
+        <p id="invite-note" class="invite-note" role="status" hidden></p>
+        <div class="care-help" data-without-invite><strong>채팅 링크가 없나요?</strong><a id="care-phone" hidden>동물병원 전화하기</a></div>
+    </div>
+    <ul class="care-features" aria-label="기존 보호자 채팅에서 이용할 수 있는 기능">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 14c1.5-2.2 2.5-3 4-3s2.5.8 4 3c1.4 2.1 2.4 4-.3 5-1.3.5-2.7-.5-3.7-.5s-2.4 1-3.7.5C5.6 18 6.6 16.1 8 14ZM8 5v2M16 5v2M4 9v2M20 9v2"/></svg><strong>우리 아이 등록</strong></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 16l5-5 4 4 3-3 6 5M15 8h.01"/></svg><strong>사진 전달</strong></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg><strong>음성 녹음</strong></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-9 9 10 10 0 0 1-4.2-.9L3 21l1.4-4.6A9 9 0 1 1 21 11.5Z"/></svg><strong>건강 상담</strong></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v16H5zM8 3v4M16 3v4M5 10h14M9 14h2M14 14h1M9 17h2"/></svg><strong>진료·예약 문의</strong></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 1.7 8M3 4v6h6M12 7v5l3 2"/></svg><strong>기존 대화 확인</strong></li>
+    </ul>
+  </section>
+  <p class="care-note">메시지는 언제든 남길 수 있어요. 답변과 진료 가능 시간은 동물병원 안내를 확인해 주세요. 예약은 동물병원의 답변을 받은 뒤 확정됩니다.</p>
+</div>
+</main>
+<footer><a id="care-back" href="/unified-1225/clinic-websites/">← 동물병원 홈페이지로 돌아가기</a></footer>
+<script type="module" src="./care.mjs?v=20261128-direct-care-link"></script>
+</body></html>

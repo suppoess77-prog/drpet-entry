@@ -1,0 +1,88 @@
+/* Authenticated room interiors, or the existing authenticated service views.
+   Presentation only: never assign membership, change navigation, or replace controls. */
+:root{
+  --dpc-ink:#1e3a8a;
+  --dpc-line:#d6e4ff;
+  --dpc-tint:#f1f6ff;
+  --dpc-accent:#1d4ed8;
+  --dpc-banner:radial-gradient(ellipse at 78% 15%,#6fa3f76b,transparent 40%),radial-gradient(ellipse at 20% 110%,#6fa3f768,transparent 65%),linear-gradient(126deg,#1e3a8a,#1d4ed8 69%,#2563eb);
+  --dpc-texture:radial-gradient(#f1f6ff32 .75px,transparent .75px);
+  --dpc-shadow:0 7px 19px #1d4ed811;
+}
+/* In-room cover blocks use their actual images/illustrations and original layout. */
+#app :is(.dr-owner-room[data-dr-role=hospital],.dr-vet-room[data-dr-role=vet],.dr-enterprise-workspace[data-dr-role=enterprise]) .dp-main
+:is(.dp25-welcome,.gc-hero,.dp7-hero,.dp-petcuray-hero,.homepage-editor-heading,.owner-page-head,.dr-enterprise-category){
+  color:#f1f6ff;
+  background:var(--dpc-texture) 0 0/15px 15px,var(--dpc-banner);
+  border-color:#2563eb;border-radius:20px;box-shadow:var(--dpc-shadow);
+}
+#app :is(.dr-owner-room[data-dr-role=hospital],.dr-vet-room[data-dr-role=vet],.dr-enterprise-workspace[data-dr-role=enterprise]) .dp-main
+:is(.dp25-welcome,.gc-hero,.dp7-hero,.dp-petcuray-hero,.homepage-editor-heading,.owner-page-head,.dr-enterprise-category)
+:is(h1,h2,h3,.dp25-name,.editor-eyebrow,.editor-lead,.owner-page-head>p,.dr-eyebrow,.gc-copy>p,.dp7-hero-copy>p,.dp-petcuray-hero-copy>p,.dp25-welcome-content>p,div>h1+p){
+  color:#f1f6ff;
+}
+#app :is(.dr-owner-room[data-dr-role=hospital],.dr-vet-room[data-dr-role=vet],.dr-enterprise-workspace[data-dr-role=enterprise]) .dp-main
+:is(.dp25-welcome,.gc-hero,.dp7-hero,.dp-petcuray-hero,.homepage-editor-heading,.owner-page-head,.dr-enterprise-category)
+:is(.dp25-btn,.gc-button,.dp-petcuray-action,.dr-button):not(:disabled):not([aria-disabled=true]){
+  color:#1d4ed8;background:#f1f6ff;border-color:#e8f0ff;
+}
+#app :is(.dr-owner-room[data-dr-role=hospital],.dr-vet-room[data-dr-role=vet],.dr-enterprise-workspace[data-dr-role=enterprise]) .dp-main
+:is(.dp25-card:not(.dp25-welcome),.owner-panel,.gc-panel,.dp7-benefit-card,.dp-petcuray-clips,.dr-enterprise-grid>article,.dr-catalog-card,.dr-enterprise-next){
+  border-color:var(--dpc-line);box-shadow:var(--dpc-shadow);
+}
+#app :is(.dr-owner-room,.dr-vet-room,.dr-enterprise-workspace) .dp-main
+:is(.dp25-cover,.gc-image,.dp7-hero img,.dp-petcuray-product){border-radius:14px}
+#app :is(.dr-owner-room,.dr-vet-room,.dr-enterprise-workspace) .dp-main .dr-enterprise-next p{color:var(--dpc-ink)}
+/* Shared destinations use member-rendered headings or established room markers.
+   A public job posting, clinic website, or company profile does not match these. */
+:is(html[data-owner-room-service=true],html[data-enterprise-interior=true])
+:is(.enterprise-editor-heading,.business-header,.sc-hero,.nw-heading,.org-intro,.jobs-hero),
+#marketplace-app .mk-hero,
+#work-hub .nw-heading,
+#hospital-work .nw-heading,
+#network-workspace .nw-heading,
+#board .jobs-hero:has(.jobs-quick),
+#vet-network .vn-heading,
+#support-center .sc-hero,
+#organization .org-intro,
+#enterprise-sales .es-panel:has(>h1),
+#community-app :is(.workspace-heading,.sidebar-heading),
+body.enterprise-editor #enterprise-editor .enterprise-editor-heading{
+  color:#f1f6ff;background:var(--dpc-texture) 0 0/15px 15px,var(--dpc-banner);
+  border-color:#2563eb;border-radius:18px;box-shadow:var(--dpc-shadow);
+}
+:is(html[data-owner-room-service=true],html[data-enterprise-interior=true])
+:is(.enterprise-editor-heading,.business-header,.sc-hero,.nw-heading,.org-intro,.jobs-hero)
+:is(h1,h2,.sc-eyebrow,.nw-eyebrow,.nw-subtitle,.nw-muted,.business-category,.trial-eyebrow),
+:is(#marketplace-app .mk-hero,#work-hub .nw-heading,#hospital-work .nw-heading,#network-workspace .nw-heading,#board .jobs-hero:has(.jobs-quick),#vet-network .vn-heading,#support-center .sc-hero,#enterprise-sales .es-panel:has(>h1),#organization .org-intro,#community-app :is(.workspace-heading,.sidebar-heading),body.enterprise-editor #enterprise-editor .enterprise-editor-heading)
+:is(h1,h2,.mk-hero-copy>p,.nw-subtitle,.nw-muted,.vn-muted,.es-muted,.sc-eyebrow,.trial-eyebrow,p:not([class])){
+  color:#f1f6ff;
+}
+:is(html[data-owner-room-service=true],html[data-enterprise-interior=true]) :is(.nw-panel,.business-form,.business-row,.sc-panel,.org-card,.trial-card,.publishing-box),
+:is(#work-hub,#hospital-work,#network-workspace,#vet-network,#support-center,#community-app,#marketplace-app)
+:is(.hub-row,.nw-panel,.vn-card,.vn-panel,.sc-card,.sc-panel,.workspace-panel,.chat-panel,.chat-pane,.mk-card){
+  border-color:var(--dpc-line);box-shadow:var(--dpc-shadow);
+}
+:is(html[data-owner-room-service=true],html[data-enterprise-interior=true])
+:is(.dp-service-header,.dp-enterprise-trail){background:var(--dpc-banner);color:#fff}
+html[data-enterprise-interior=true] :is(.primary-button,.nw-button.primary,.sc-button.primary,.es-button.primary):not(:disabled){background:var(--dpc-accent);border-color:var(--dpc-accent)}
+#marketplace-app .mk-hero :is(button,a):not(:disabled),#board .jobs-hero:has(.jobs-quick) .jobs-quick :is(button,a):not(:disabled){background:#f1f6ff;color:#1d4ed8;border-color:#e8f0ff}
+#marketplace-app .mk-hero-illustration{filter:drop-shadow(0 8px 18px #1e3a8a66)}
+@media(forced-colors:active){
+  #app .dp-main :is(.dp25-welcome,.gc-hero,.dp7-hero,.dp-petcuray-hero,.homepage-editor-heading,.owner-page-head,.dr-enterprise-category),
+  :is(#marketplace-app .mk-hero,#board .jobs-hero:has(.jobs-quick),#vet-network .vn-heading,#support-center .sc-hero){
+    box-shadow:none;
+  }
+}
+
+/* Keep the room title distinguishable at phone widths without rearranging controls. */
+@media(max-width:650px){
+  #app :is(.dr-owner-room,.dr-vet-room,.dr-enterprise-workspace) .dp-main
+  :is(.dp25-welcome,.gc-hero,.dp7-hero,.dp-petcuray-hero,.owner-page-head,.dr-enterprise-category),
+  :is(#marketplace-app .mk-hero,#board .jobs-hero:has(.jobs-quick),#support-center .sc-hero){
+    border-radius:15px;
+  }
+}
+
+/* The bell stays subtly selected while the owner is viewing notifications. */
+:is(.dr-room-notification-link,[data-dp-header-card=notifications]):is(:active,[aria-current="page"]) {background:#e8f0ff!important;color:#1d4ed8!important}

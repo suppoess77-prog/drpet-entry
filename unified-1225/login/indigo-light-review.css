@@ -1,0 +1,462 @@
+/* Site032 private light palette. The original palette remains the default. */
+html[data-dp-theme="light-review"] {
+  color-scheme: light;
+  --dp-indigo-bg: #f5f7fc;
+  --dp-indigo-panel: #ffffff;
+  --dp-indigo-panel-raised: #e8f0ff;
+  --dp-indigo-text: #0b1324;
+  --dp-indigo-muted: #575f6e;
+  --dp-indigo-border: #d6e4ff;
+  --dp-indigo-control-border: #818a9b;
+  --dp-indigo-accent: #2563eb;
+  --dp-indigo-action: #2563eb;
+  --dp-indigo-focus: #2563eb;
+  --dp-indigo-solid: #2563eb;
+  --dp-indigo-solid-hover: #1d4fd7;
+  --dp-indigo-error: #8c3042;
+  --dp-indigo-warning: #795117;
+  --dp-indigo-success: #155d48;
+  --dp-light-error-bg: #fff0f3;
+  --dp-light-error-line: #dba8b4;
+  --dp-light-warning-bg: #fff6e4;
+  --dp-light-warning-line: #dfc692;
+  --dp-light-success-bg: #e8f6ef;
+  --dp-light-success-line: #acceb9;
+
+  --brand-primary: var(--dp-indigo-solid);
+  --brand-hover: var(--dp-indigo-solid-hover);
+  --brand-ink: var(--dp-indigo-text);
+  --brand-deep: var(--dp-indigo-accent);
+  --brand-body: var(--dp-indigo-muted);
+  --brand-muted: var(--dp-indigo-muted);
+  --brand-accent: var(--dp-indigo-action);
+  --brand-highlight: #3b82f6;
+  --brand-border: var(--dp-indigo-border);
+  --brand-tint: #d6e4ff;
+  --brand-surface: var(--dp-indigo-panel-raised);
+  --brand-soft: var(--dp-indigo-bg);
+  --brand-faint: #fbfafd;
+}
+
+/* Home and login use the same surfaces and control states. */
+html[data-dp-theme="light-review"] .dp-home-final {
+  --home-ink: var(--dp-indigo-text);
+  --home-blue: var(--dp-indigo-solid);
+  --home-blue-dark: var(--dp-indigo-solid-hover);
+  --home-teal: var(--dp-indigo-solid);
+  --home-muted: var(--dp-indigo-muted);
+  --home-line: var(--dp-indigo-border);
+  --home-soft: var(--dp-indigo-bg);
+}
+
+html[data-dp-theme="light-review"] .dp-home-final :is(.hero, .dp-launch-directory) {
+  background: radial-gradient(ellipse at 12% 0%, #eef4ff, transparent 70%), var(--dp-indigo-bg);
+  border-color: var(--dp-indigo-border);
+}
+html[data-dp-theme="light-review"] .dp-home-final :is(.opportunities, .section-tint) {
+  background: var(--dp-indigo-bg);
+}
+html[data-dp-theme="light-review"] .dp-home-final :is(.dp-launch-card, .dp-launch-roles a, .dp-launch-filters button, .dp-public-grid article) {
+  background: var(--dp-indigo-panel);
+  border-color: var(--dp-indigo-border);
+  color: var(--dp-indigo-text);
+}
+html[data-dp-theme="light-review"] .dp-home-final :is(.dp-launch-card, .dp-launch-roles a, .dp-more-links a):is(:hover, :focus-visible) {
+  background: var(--dp-indigo-panel-raised);
+  border-color: var(--dp-indigo-action);
+  color: var(--dp-indigo-accent);
+}
+html[data-dp-theme="light-review"] .dp-home-final :is(.dp-launch-heading h2, .dp-launch-card h3, .dp-launch-roles strong) {
+  color: var(--dp-indigo-text);
+}
+html[data-dp-theme="light-review"] .dp-home-final :is(.dp-launch-heading p, .dp-launch-card p, .dp-launch-roles span, .dp-launch-category, .dp-launch-note) {
+  color: var(--dp-indigo-muted);
+}
+html[data-dp-theme="light-review"] .dp-home-final :is(.dp-launch-arrow, .dp-launch-eyebrow, .dp-launch-number) {
+  color: var(--dp-indigo-accent);
+}
+html[data-dp-theme="light-review"] .dp-home-final .dp-launch-login {
+  border-color: var(--dp-indigo-control-border);
+  color: var(--dp-indigo-accent) !important;
+}
+html[data-dp-theme="light-review"] .dp-home-final .dp-launch-filters button[aria-pressed="true"],
+html[data-dp-theme="light-review"] body.dp-home-final .hero .hero-actions a.hospital-signup.button-primary {
+  background: var(--dp-indigo-solid);
+  border-color: var(--dp-indigo-solid);
+  color: #fff;
+}
+html[data-dp-theme="light-review"] body.dp-home-final .hero .hero-actions a.hospital-signup.button-primary:hover {
+  background: var(--dp-indigo-solid-hover);
+  border-color: var(--dp-indigo-solid-hover);
+}
+html[data-dp-theme="light-review"] body.dp-home-final .hero .hero-actions a.hospital-signup.button-primary:focus-visible {
+  outline-color: var(--dp-indigo-focus);
+}
+html[data-dp-theme="light-review"] .dp-home-final :is(.login-link, .status-label) {
+  border-color: var(--dp-indigo-control-border);
+}
+html[data-dp-theme="light-review"] .dp-home-final .status-label {
+  background: var(--dp-indigo-panel-raised);
+  color: var(--dp-indigo-accent);
+}
+html[data-dp-theme="light-review"] .dp-entry > header,
+html[data-dp-theme="light-review"] .dp-product .auth-card {
+  background: var(--dp-indigo-panel);
+  border-color: var(--dp-indigo-border);
+  color: var(--dp-indigo-text);
+}
+html[data-dp-theme="light-review"] .dp-entry :is(.choices a, .secondary),
+html[data-dp-theme="light-review"] .dp-product .auth-card .secondary {
+  background: var(--dp-indigo-panel);
+  border-color: var(--dp-indigo-control-border);
+  color: var(--dp-indigo-accent);
+}
+html[data-dp-theme="light-review"] .dp-entry .tabs button[aria-pressed="true"] {
+  background: var(--dp-indigo-solid);
+  border-color: var(--dp-indigo-solid);
+  color: #fff;
+}
+html[data-dp-theme="light-review"] .dp-product .auth-wrap {
+  background: radial-gradient(ellipse at 50% 0%, #eef4ff, transparent 74%), var(--dp-indigo-bg);
+}
+html[data-dp-theme="light-review"] :is(.dp-home-final, .dp-entry) :is(.public-error, .status.error, [role="alert"]),
+html[data-dp-theme="light-review"] .dp-product .auth-card :is(.error, [role="alert"]) {
+  background: var(--dp-light-error-bg);
+  border-color: var(--dp-light-error-line);
+  color: var(--dp-indigo-error);
+}
+html[data-dp-theme="light-review"] .dp-home-final .public-error p {
+  color: var(--dp-indigo-error);
+}
+
+/* Existing member shell and native room home cards. */
+html[data-dp-theme="light-review"] .dp-product .dp-shell {
+  --dp-paper: var(--dp-indigo-panel);
+  --dp-text: var(--dp-indigo-text);
+  --dp-muted: var(--dp-indigo-muted);
+  --dp-line: var(--dp-indigo-border);
+  --dp-warm: var(--dp-indigo-bg);
+  --dp-teal: var(--dp-indigo-solid);
+  --dp-teal-hover: var(--dp-indigo-solid-hover);
+  --dp-mint: var(--dp-indigo-panel-raised);
+  --dp-shadow: 0 3px 16px #0b132408;
+}
+html[data-dp-theme="light-review"] .dp-product :is(.dp-sidebar, .dp-top, .frame-top-inner, .dp-mobile-nav) {
+  background: var(--dp-indigo-panel);
+  border-color: var(--dp-indigo-border);
+}
+html[data-dp-theme="light-review"] .dp-product :is(.dp-nav a, .dp-nav button, .dp-mobile-nav a, .dp-mobile-nav button):is(:hover, [aria-current="page"], .active) {
+  background: var(--dp-indigo-panel-raised);
+  color: var(--dp-indigo-accent);
+}
+html[data-dp-theme="light-review"] .dp-product :is(.dp-icon-button, .workspace-current, .product-switch):hover {
+  background: var(--dp-indigo-panel-raised);
+  color: var(--dp-indigo-accent);
+}
+html[data-dp-theme="light-review"] #app .dp-shell[data-role] .dp-main[data-current-page="home"] {
+  --launch-panel: var(--dp-indigo-panel);
+  --launch-border: var(--dp-indigo-border);
+  --launch-text: var(--dp-indigo-text);
+  --launch-muted: var(--dp-indigo-muted);
+  background: var(--dp-indigo-bg) !important;
+  color: var(--dp-indigo-text);
+}
+html[data-dp-theme="light-review"] .dp-shell[data-role] .dp-main[data-current-page="home"] :is(.product-lead, .product-network, .launch-room-guide) {
+  background: var(--dp-indigo-panel-raised);
+  border-color: var(--dp-indigo-border);
+  color: var(--dp-indigo-text);
+}
+html[data-dp-theme="light-review"] .dp-shell[data-role] .dp-main[data-current-page="home"] :is(.product-lead h1, .product-lead h2, .product-section-heading h2, .product-network h2, .hr-heading h1, .hr-service strong, .hr-service h2, .hr-service h3) {
+  color: var(--dp-indigo-text);
+}
+html[data-dp-theme="light-review"] .dp-shell[data-role] .dp-main[data-current-page="home"] :is(.product-lead p, .product-section-heading p, .hr-heading p, .hr-service p, .hr-service span, .hr-service small, .product-subject span) {
+  color: var(--dp-indigo-muted);
+}
+html[data-dp-theme="light-review"] .dp-shell[data-role] .dp-main[data-current-page="home"] .launch-room-guide > p {
+  color: var(--dp-indigo-muted) !important;
+}
+html[data-dp-theme="light-review"] .dp-shell[data-role] .dp-main[data-current-page="home"] .launch-room-guide ~ [data-operating-member-services] {
+  background: var(--dp-indigo-panel);
+  border-color: var(--dp-indigo-border);
+}
+html[data-dp-theme="light-review"] .dp-shell[data-role] .dp-main[data-current-page="home"] :is(.product-service-symbol, .product-service-end, .hr-service-link, .hr-service-arrow, .product-lead .product-kicker) {
+  color: var(--dp-indigo-accent);
+}
+html[data-dp-theme="light-review"] .dp-shell[data-role] .dp-main[data-current-page="home"] :is(.product-service, .hr-service):hover {
+  background: var(--dp-indigo-panel-raised);
+  border-color: var(--dp-indigo-action);
+}
+html[data-dp-theme="light-review"] .dp-shell[data-role] .dp-main[data-current-page="home"] :is(.product-service, .hr-service):focus-visible {
+  outline-color: var(--dp-indigo-focus);
+}
+
+/* Match the precedence of the existing hospital color-only overrides. */
+html[data-dp-theme="light-review"] #app .dp-shell[data-role="hospital"]:has(.dp-main:is([data-current-page="home"], [data-current-page="jobs"], [data-current-page="communityEvents"], [data-current-page="business:SUPPORT"], [data-current-page="influencers"])) {
+  --dp-navy: var(--dp-indigo-accent);
+  --dp-paper: var(--dp-indigo-panel);
+  --dp-text: var(--dp-indigo-text);
+  --dp-muted: var(--dp-indigo-muted);
+  --dp-line: var(--dp-indigo-border);
+  --dp-teal: var(--dp-indigo-solid);
+  --dp-mint: var(--dp-indigo-panel-raised);
+  --brand-primary: var(--dp-indigo-solid);
+  --brand-surface: var(--dp-indigo-panel-raised);
+  --brand-soft: var(--dp-indigo-bg);
+  --brand-tint: #d6e4ff;
+  --brand-border: var(--dp-indigo-border);
+  --brand-ink: var(--dp-indigo-text);
+  --brand-deep: var(--dp-indigo-accent);
+  --brand-body: var(--dp-indigo-muted);
+  background: var(--dp-indigo-bg) !important;
+  color: var(--dp-indigo-text) !important;
+
+  & :is(.dp-workspace, .dp-main) {
+    background: var(--dp-indigo-bg) !important;
+    color: var(--dp-indigo-text) !important;
+  }
+  & :is(.dp-sidebar, .dp-top, .frame-top-inner, .panel, .dp-assistant, .dp-hospital-shortcuts, .jc-panel, .jc-note, .jc-empty, .bw-card, .bw-empty, .workspace-popover-panel, .dp-mobile-nav, .product-service, .hp-assistant-empty, .jc-day, .jc-card, .v65-all-menu) {
+    background: var(--dp-indigo-panel) !important;
+    border-color: var(--dp-indigo-border) !important;
+    color: var(--dp-indigo-text) !important;
+  }
+  & .panel.dp-assistant {
+    --dp-paper: var(--dp-indigo-panel);
+    background: var(--dp-indigo-panel) !important;
+  }
+  & :is(h1, h2, h3, h4, strong, b) {
+    color: var(--dp-indigo-text) !important;
+  }
+  & :is(p, small, label, .muted, .dp-breadcrumb, .frame-network, .frame-network-item > span, .dp-hospital-shortcuts-head > span, .product-service-copy > span, .product-service-tags > span, .hp-private-note, .workspace-action-label, .jc-eyebrow, .jc-week > span, .jc-day time, .product-breadcrumb > span) {
+    color: var(--dp-indigo-muted) !important;
+  }
+  & :is(a, button, summary, .jc-hero-symbol, .product-kicker, .ib-icon, .product-service-symbol) {
+    color: var(--dp-indigo-accent) !important;
+  }
+  & :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+    background: var(--dp-indigo-panel) !important;
+    border-color: var(--dp-indigo-control-border) !important;
+    color: var(--dp-indigo-text) !important;
+  }
+  & :is(input, textarea)::placeholder {
+    color: var(--dp-indigo-muted) !important;
+  }
+  & :is(.dp-hospital-shortcuts-grid, .jc-nav, [data-operating-member-services]) :is(a, button),
+  & :is(.secondary, .dp-icon-button, .workspace-popover > summary, .product-service-symbol, .product-lead, .dp-schedule-item, .hp-metrics > button, .ib-categories, .ib-category-grid > button, .ib-category-grid > label, .jc-hero, .jc-monthbar button, .jc-week, .jc-tools, .v65-all-menu summary, .workspace-menu-group summary, .dp-hospital-search-nav, .ib-icon) {
+    background: var(--dp-indigo-panel-raised) !important;
+    border-color: var(--dp-indigo-border) !important;
+    color: var(--dp-indigo-accent) !important;
+  }
+  & :is(.dp-nav button, .dp-mobile-nav button)[aria-current="page"]:not(:disabled),
+  & :is(.primary, .dp-hospital-shortcuts-primary, .if-primary, button[aria-current="page"]):not(:disabled) {
+    background: var(--dp-indigo-solid) !important;
+    border-color: var(--dp-indigo-solid) !important;
+    color: #fff !important;
+  }
+  & :is(.primary, .dp-hospital-shortcuts-primary, .if-primary, button[aria-current="page"]):not(:disabled) :is(strong, b, small, span) {
+    color: inherit !important;
+  }
+  & .jc-day.is-today {
+    background: var(--dp-indigo-panel-raised) !important;
+    border-color: var(--dp-indigo-solid) !important;
+  }
+  & .jc-day.is-blank {
+    background: var(--dp-indigo-bg) !important;
+  }
+  & :is(.dp-nav button, .product-service, .dp-hospital-shortcuts-grid a):hover:not(:disabled):not([aria-current="page"]):not(.dp-hospital-shortcuts-primary) {
+    border-color: var(--dp-indigo-action) !important;
+    background: var(--dp-indigo-panel-raised) !important;
+  }
+  & :is(.primary, .dp-hospital-shortcuts-primary, .if-primary):hover:not(:disabled) {
+    background: var(--dp-indigo-solid-hover) !important;
+    border-color: var(--dp-indigo-solid-hover) !important;
+  }
+  & :is(button, input, select, textarea):disabled {
+    background: var(--dp-indigo-bg) !important;
+    color: var(--dp-indigo-muted) !important;
+    border-color: var(--dp-indigo-border) !important;
+  }
+  & :is(.notice.error, .state-panel.deny, .state-panel.error, [role="alert"]),
+  & :is(.notice.error, .state-panel.deny, .state-panel.error, [role="alert"]) :is(p, strong, b, span) {
+    color: var(--dp-indigo-error) !important;
+  }
+  & :is(.notice.error, .state-panel.deny, .state-panel.error, [role="alert"]) {
+    background: var(--dp-light-error-bg);
+    border-color: var(--dp-light-error-line);
+  }
+  & .notice.success,
+  & .notice.success :is(p, strong, b, span) {
+    color: var(--dp-indigo-success) !important;
+  }
+  & .notice.success {
+    background: var(--dp-light-success-bg);
+    border-color: var(--dp-light-success-line);
+  }
+}
+html[data-dp-theme="light-review"] #app .hospital-shell .dp-main[data-current-page="influencers"] {
+  & .if-workspace {
+    --if-text: var(--dp-indigo-text);
+    --if-muted: var(--dp-indigo-muted);
+    --if-blue: var(--dp-indigo-accent);
+  }
+  & :is(.if-panel, .if-hero, .if-profile, .if-metrics > div) {
+    background: var(--dp-indigo-panel) !important;
+    border-color: var(--dp-indigo-border) !important;
+    color: var(--dp-indigo-text) !important;
+  }
+  & :is(.if-supporter-mark, .if-photo-person, .if-public-bio, .if-person, .if-cohort-multiple, .if-avatar-caption, .if-public-counts, .if-public-counts span) {
+    color: var(--dp-indigo-muted) !important;
+  }
+  & :is(.if-profile-primary, .if-hero-flow span) {
+    background: var(--dp-indigo-panel-raised) !important;
+    border-color: var(--dp-indigo-border) !important;
+    color: var(--dp-indigo-accent) !important;
+  }
+  & .if-hero h1 em {
+    color: var(--dp-indigo-accent) !important;
+  }
+}
+
+/* Native feature-specific exceptions still distinguish error, warning and success. */
+html[data-dp-theme="light-review"] .dp-shell[data-role="guardian"] .main.dp-main[data-current-page],
+html[data-dp-theme="light-review"] .dp-v65.dp-r2 .ib-workspace[data-business-kind="assistant"],
+html[data-dp-theme="light-review"] body[data-search-audience="member"] {
+  color-scheme: light;
+}
+html[data-dp-theme="light-review"] .dp-shell[data-role="guardian"] .dp-main[data-current-page] button.primary:not(:disabled),
+html[data-dp-theme="light-review"] .dp-v65.dp-r2 .ib-workspace[data-business-kind="assistant"] :is(.primary, [data-bw-assistant-new]):not(:disabled) {
+  background: var(--dp-indigo-solid);
+  border-color: var(--dp-indigo-solid);
+  color: #fff;
+}
+html[data-dp-theme="light-review"] .dp-shell[data-role="guardian"] .dp-main[data-current-page] button.primary:hover:not(:disabled),
+html[data-dp-theme="light-review"] .dp-v65.dp-r2 .ib-workspace[data-business-kind="assistant"] .primary:hover:not(:disabled) {
+  background: var(--dp-indigo-solid-hover);
+  border-color: var(--dp-indigo-solid-hover);
+  color: #fff;
+}
+html[data-dp-theme="light-review"] .dp-shell[data-role="guardian"] .dp-main[data-current-page] :is(.notice.error, [role="alert"]) {
+  background: var(--dp-light-error-bg);
+  border-color: var(--dp-light-error-line);
+  color: var(--dp-indigo-error);
+}
+html[data-dp-theme="light-review"] .dp-shell[data-role="guardian"] .dp-main[data-current-page] .notice.success {
+  background: var(--dp-light-success-bg);
+  border-color: var(--dp-light-success-line);
+  color: var(--dp-indigo-success);
+}
+html[data-dp-theme="light-review"] body.dp-product .if-workspace :is(input:not([type="checkbox"], [type="radio"]), textarea, select) {
+  background: var(--dp-indigo-panel);
+}
+html[data-dp-theme="light-review"] body.dp-product .if-workspace .if-warning {
+  background: var(--dp-light-warning-bg);
+  border-color: var(--dp-light-warning-line);
+  color: var(--dp-indigo-warning);
+}
+html[data-dp-theme="light-review"] body.dp-product .if-workspace :is(button, input, textarea, select):disabled {
+  background: var(--dp-indigo-bg);
+  border-color: var(--dp-indigo-border);
+  color: var(--dp-indigo-muted);
+}
+
+html[data-dp-theme="light-review"] body[data-search-audience="member"] .state.error {
+  background: var(--dp-light-error-bg);
+  border-color: var(--dp-light-error-line);
+  color: var(--dp-indigo-error);
+}
+html[data-dp-theme="light-review"] body[data-search-audience="member"] .state.success {
+  background: var(--dp-light-success-bg);
+  border-color: var(--dp-light-success-line);
+  color: var(--dp-indigo-success);
+}
+html[data-dp-theme="light-review"] body[data-search-audience="member"] button:is(.primary, .region-choice[aria-pressed="true"]):not(:disabled) {
+  background: var(--dp-indigo-solid);
+  border-color: var(--dp-indigo-solid);
+  color: #fff;
+}
+
+/* The home offers two main journeys and four shortcuts in reading order. */
+html[data-dp-theme="light-review"] .dp-home-final .hero .hero-grid {
+  align-items: center;
+  gap: 28px clamp(24px, 5vw, 70px);
+}
+
+html[data-dp-theme="light-review"] .dp-home-final .hero .hero-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+html[data-dp-theme="light-review"] .dp-home-final .hero .hero-actions a {
+  justify-content: center;
+  min-height: 52px;
+  padding-inline: 12px;
+  text-align: center;
+  word-break: keep-all;
+}
+
+html[data-dp-theme="light-review"] .dp-home-final .hero-quick-links {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+html[data-dp-theme="light-review"] .dp-home-final .hero-quick-links a {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  padding: 8px 10px;
+  border: 1px solid var(--dp-indigo-border);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--dp-indigo-accent);
+  font-weight: 700;
+  text-align: center;
+  word-break: keep-all;
+}
+
+html[data-dp-theme="light-review"] .dp-home-final .hero-quick-links a:hover {
+  background: var(--dp-indigo-panel-raised);
+}
+
+@media (max-width: 599px) {
+  html[data-dp-theme="light-review"] .dp-home-final .hero .hero-actions {
+    grid-template-columns: 1fr;
+  }
+
+  html[data-dp-theme="light-review"] .dp-home-final .hero-quick-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+html[data-dp-theme="light-review"] #app .dp-shell[data-role="hospital"] .dp-top .workspace-current {
+  background: var(--dp-indigo-panel-raised);
+  border-color: var(--dp-indigo-border);
+  box-shadow: none;
+  color: var(--dp-indigo-text);
+}
+
+html[data-dp-theme="light-review"] #app .dp-shell[data-role="hospital"] .dp-top .workspace-current > strong {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  text-shadow: none;
+}
+
+html[data-dp-theme="light-review"] .dp-home-final #vet-resources .personal-links {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+html[data-dp-theme="light-review"] .dp-home-final #vet-resources .personal-links a {
+  background: var(--dp-indigo-panel);
+  border: 1px solid var(--dp-indigo-border);
+}
+
+html[data-dp-theme="light-review"] .dp-home-final #vet-resources .personal-links a:is(:hover, :focus-visible) {
+  background: var(--dp-indigo-panel-raised);
+  border-color: var(--dp-indigo-action);
+}
+
+@media (max-width: 599px) {
+  html[data-dp-theme="light-review"] .dp-home-final #vet-resources .personal-links {
+    grid-template-columns: 1fr;
+  }
+}

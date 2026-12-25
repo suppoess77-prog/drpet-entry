@@ -1,0 +1,141 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  color: #fcf9ff;
+  background-color: #0b1324;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+.site-width {
+  width: min(100% - 2.5rem, 66rem);
+  margin-inline: auto;
+}
+
+.site-header {
+  border-bottom: 1px solid #1e293b;
+  background-color: #0f172a;
+  padding-block: 1.05rem;
+}
+
+.wordmark {
+  color: #93c5fd;
+  font-size: 1.5rem;
+  font-weight: 780;
+  letter-spacing: -.04em;
+}
+
+main {
+  padding-block: clamp(2.75rem, 8vw, 6rem);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  margin-bottom: clamp(1.5rem, 4vw, 3rem);
+  font-size: clamp(1.75rem, 5vw, 3.3rem);
+  line-height: 1.17;
+  letter-spacing: -.06em;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.service {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 14rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid #1d4ed8;
+  border-radius: 1rem;
+  background: #0b1324;
+}
+
+.service-primary {
+  border-color: #2563eb;
+  background: #1e3a8a;
+}
+
+h2 {
+  font-size: 1.35rem;
+  letter-spacing: -.035em;
+}
+
+.service div p:not(.status) {
+  margin-top: .6rem;
+  color: #a8c5fb;
+}
+
+.primary-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: .65rem 1.1rem;
+  border-radius: .55rem;
+  background: #d6e4ff;
+  color: #0b1324;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.primary-action:hover {
+  background: #d6e4ff;
+}
+
+.primary-action:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.service .status {
+  color: #f4d1a1;
+  font-weight: 650;
+}
+
+@media (max-width: 39rem) {
+  .services {
+    grid-template-columns: 1fr;
+  }
+
+  .service {
+    min-height: 0;
+    gap: 1.35rem;
+  }
+}
+
+.intake-guide {
+  margin-top: .6rem;
+  color: #a8c5fb;
+}
+
+.intake-guide summary {
+  cursor: pointer;
+  color: #d6e4ff;
+}
+
+.intake-guide ol {
+  margin-bottom: 0;
+  padding-left: 1.4rem;
+}

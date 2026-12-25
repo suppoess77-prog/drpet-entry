@@ -1,0 +1,17 @@
+.dp-benefits-db{color:#1e3a8a;background:#fff;max-width:70rem;margin:0 auto;padding:1rem;min-width:0;box-sizing:border-box;font-size:1rem;line-height:1.55}
+.dp-benefits-db form{display:grid;grid-template-columns:1.2fr 1fr 1.6fr 1fr auto;gap:.5rem}
+.dp-benefits-db :is(select,input,button){min-width:0;width:100%;min-height:44px;padding:.55rem .65rem;border:1px solid #a8c5fb;border-radius:9px;color:inherit;background:#fff;font:inherit;box-sizing:border-box}
+.dp-benefits-db input:disabled{background:#f1f6ff}
+.dp-benefits-db button{background:#1d4ed8;color:white;cursor:pointer;padding-inline:1.2rem;font-weight:700}
+.dp-benefits-db :focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
+.dp-benefits-db [hidden]{display:none!important}
+.dp-benefits-db ul{padding:0;margin:0;list-style:none}
+.dp-benefits-db p,.dp-benefits-db small{color:#1d4ed8;font-size:.88rem}
+.dp-benefits-db li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;padding:.85rem 0;gap:.25rem .8rem;border-top:1px solid #d6e4ff}
+.dp-benefits-db li span{font-size:.82rem;font-weight:700;border-radius:5px;background:#e8f0ff;color:#1d4ed8;padding:.15rem .45rem}
+.dp-benefits-db li [data-state=open]{background:#d6f6eb;color:#095d43}
+.dp-benefits-db li [data-state=unknown]{background:#fff1d7;color:#774501}
+.dp-benefits-db li [data-state=closed]{background:#eee;color:#555}
+.dp-benefits-db li a{color:#1d4ed8;font-weight:700;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.dp-benefits-db li small{grid-column:2;overflow-wrap:anywhere}
+@media(max-width:760px){.dp-benefits-db{padding:.8rem}.dp-benefits-db form{grid-template-columns:repeat(2,minmax(0,1fr))}.dp-benefits-db form button{grid-column:1/-1}.dp-benefits-db li{display:block}.dp-benefits-db li :is(a,small){display:block;padding-top:.3rem}}

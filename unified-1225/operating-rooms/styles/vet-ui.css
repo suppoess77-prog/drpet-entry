@@ -1,0 +1,270 @@
+@import url("brand-theme.css");
+/* Vet main only. Visual rules inherited from approved hospital v15; data and internal screens unchanged. */
+/* Hospital visual refinement. All rules are scoped; shared HOME and role styles stay intact. */
+.vet-shell.vet-home-shell{--dp-navy:#142d3b;--preserved--dp-navy:#142d3b;--dp-text:var(--brand-ink);--dp-muted:#4d6267;--preserved--dp-muted:#4d6267;--dp-line:var(--brand-tint);--preserved--dp-line:#d9e4e3;--dp-paper:#fff;--dp-warm:var(--brand-faint);--dp-mint:var(--brand-surface);--preserved--dp-mint:#eaf4ef;--dp-teal:var(--brand-primary);--preserved--dp-teal:#087e89;--dp-teal-hover:var(--brand-hover);--dp-radius:14px;--dp-radius-sm:9px;--dp-shadow:none;--dp-sidebar:224px;--dp-top:72px;font-family:"Pretendard","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;line-height:1.6;color:var(--dp-text);font-synthesis:none}
+.vet-shell.vet-home-shell button,.vet-shell.vet-home-shell input,.vet-shell.vet-home-shell select,.vet-shell.vet-home-shell textarea{font-family:inherit;font-size:15px}
+.vet-shell.vet-home-shell button,.vet-shell.vet-home-shell a{touch-action:manipulation}
+.vet-shell.vet-home-shell h1,.vet-shell.vet-home-shell h2,.vet-shell.vet-home-shell h3,.vet-shell.vet-home-shell b,.vet-shell.vet-home-shell strong{color:inherit;letter-spacing:-.035em}
+.vet-shell.vet-home-shell h1,.vet-shell.vet-home-shell h2,.vet-shell.vet-home-shell h3{font-weight:750;line-height:1.4}
+.vet-shell.vet-home-shell p,.vet-shell.vet-home-shell small{color:var(--dp-muted)}
+.vet-shell.vet-home-shell .dp-sidebar{background:var(--dp-navy);padding:24px 12px 16px}
+.vet-shell.vet-home-shell .dp-brand{padding:0 12px 20px}
+.vet-shell.vet-home-shell .dp-brand .logo-mark{background:#237d68;color:white}
+.vet-shell.vet-home-shell .dp-sidebar-context{padding:12px;margin-bottom:12px}
+.vet-shell.vet-home-shell .dp-sidebar-context small{letter-spacing:0;color:var(--brand-border);font-size:14px}
+.vet-shell.vet-home-shell .dp-sidebar-context span{color:var(--brand-tint);font-size:14px}
+.vet-shell.vet-home-shell .dp-nav{gap:4px}
+.vet-shell.vet-home-shell .dp-nav button{min-height:46px;padding:10px 12px;font-size:15px;font-weight:550;color:var(--brand-tint);border-radius:9px}
+.vet-shell.vet-home-shell .dp-nav button[aria-current=page]{background:var(--brand-body);color:#fff;box-shadow:inset 3px 0 var(--brand-highlight);font-weight:700}
+.vet-shell.vet-home-shell .dp-nav button:hover{background:var(--brand-ink);color:white}
+.vet-shell.vet-home-shell .dp-sidebar-home{margin-top:12px;padding-top:12px;font-size:14px;color:var(--brand-tint)}
+.vet-shell.vet-home-shell .dp-top{padding:12px 28px;gap:18px;background:#fff;border-bottom:1px solid var(--dp-line)}
+.vet-shell.vet-home-shell .dp-top-actions{display:flex;align-items:center;gap:8px;flex:none}
+.vet-shell.vet-home-shell .dp-context-label{position:relative;display:block;width:112px;min-width:112px;height:44px;border:1px solid var(--brand-tint);border-radius:9px;background:#fff;color:var(--brand-deep)}
+.vet-shell.vet-home-shell .context-switch{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-height:44px;max-width:none;cursor:pointer}
+.vet-shell.vet-home-shell .dp-context-label:focus-within{outline:3px solid var(--brand-primary);outline-offset:3px}
+.vet-shell.vet-home-shell .main.dp-main{padding:12px 28px 28px;max-width:1320px}
+.vet-shell.vet-home-shell .dp-breadcrumb{margin-bottom:8px;font-size:14px}
+.vet-shell.vet-home-shell .dp-breadcrumb button{min-height:44px;font-size:14px}
+.vet-shell.vet-home-shell [aria-label="광고"]{margin-top:18px}
+.vet-shell.vet-home-shell [aria-label="광고"] aside{padding:16px 0;border-bottom:1px solid var(--dp-line)}
+.vet-shell.vet-home-shell [aria-label="광고"] aside:last-child{border:0}
+.vet-shell.vet-home-shell [aria-label="광고"] small{display:inline-block;background:var(--brand-soft);color:var(--brand-body);padding:2px 8px;border-radius:5px;font-size:14px}
+.vet-shell.vet-home-shell [aria-label="광고"] h3{font-size:19px;margin:10px 0 4px}
+.vet-shell.vet-home-shell [aria-label="광고"] a{display:inline-flex;align-items:center;min-height:44px;color:var(--brand-deep);text-underline-offset:3px}
+/* Retained v12 shell/header alignment; main dashboard rules are defined separately below. */
+@media(min-width:761px){
+.vet-shell.vet-home-shell{--dp-sidebar:224px;--dp-top:80px}
+.vet-shell.vet-home-shell .dp-workspace{margin-left:var(--dp-sidebar);width:calc(100% - var(--dp-sidebar));min-width:0;padding:0}
+.vet-shell.vet-home-shell .main.dp-main{width:100%;max-width:1380px;margin:0;padding:20px 24px 28px}
+.vet-shell.vet-home-shell .dp-top{width:100%;max-width:1380px;height:80px;min-height:80px;margin:0;padding:12px 24px;gap:20px;flex-wrap:nowrap}
+.vet-shell.vet-home-shell .dp-top-actions{gap:10px;margin:0;flex:none}
+}
+@media(min-width:761px) and (max-width:1199px){
+.vet-shell.vet-home-shell .dp-top-actions{gap:6px}
+}
+@media(min-width:761px) and (max-width:959px){
+.vet-shell.vet-home-shell .dp-top{height:auto;min-height:80px;flex-wrap:wrap;gap:8px;padding-block:12px}
+.vet-shell.vet-home-shell .dp-top-actions{margin-left:auto}
+}
+/* Main dashboard: one responsive composition, isolated from internal business pages. */
+.vet-shell.vet-home-shell .vp-dashboard{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;color:#153345}
+.vet-shell.vet-home-shell .vp-main-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-areas:"assistant assistant assistant assistant assistant assistant benefit benefit benefit benefit benefit benefit" "assistant assistant assistant assistant assistant assistant support support support support support support" "group group group group group group campaign campaign campaign hub hub hub" "applications applications applications applications applications applications activity activity activity activity activity activity";gap:16px;align-items:stretch}
+.vet-shell.vet-home-shell .vp-main-grid>.vp-services{display:contents}
+.vet-shell.vet-home-shell .vp-assistant-slot{grid-area:assistant;min-width:0;display:flex}
+.vet-shell.vet-home-shell .vp-assistant-slot>*{width:100%;margin:0;min-width:0}
+.vet-shell.vet-home-shell .vp-main-grid .benefit{grid-area:benefit;--vp-accent:#9b6515;--vp-tint:#fff9ed;--vp-border:#ebdfc8}
+.vet-shell.vet-home-shell .vp-main-grid .support{grid-area:support;--vp-accent:var(--brand-primary);--vp-tint:#edf8fb;--vp-border:#cde3eb}
+.vet-shell.vet-home-shell .vp-main-grid .group{grid-area:group;--vp-accent:#2563eb;--vp-tint:#f1f6ff;--vp-border:#d6e4ff}
+.vet-shell.vet-home-shell .vp-main-grid .campaign{grid-area:campaign;--vp-accent:#236d9d;--vp-tint:#eef6ff;--vp-border:#d5e5f3}
+.vet-shell.vet-home-shell .vp-main-grid .hub{grid-area:hub;--vp-accent:var(--brand-primary);--vp-tint:var(--brand-soft);--vp-border:var(--brand-tint)}
+.vet-shell.vet-home-shell .vp-main-grid .applications{grid-area:applications;--vp-accent:#486983;--vp-tint:#f1f6fb;--vp-border:#d9e5f0}
+.vet-shell.vet-home-shell .vp-dashboard .vp-service-card{display:flex;flex-direction:column;align-items:stretch;gap:5px;min-width:0;min-height:160px;padding:18px;border:1px solid var(--vp-border);border-radius:14px;background:var(--vp-tint);color:#18384a;text-align:left;box-shadow:0 2px 6px #193a4b03;transition:border-color .15s,box-shadow .15s;cursor:pointer}
+.vet-shell.vet-home-shell .vp-dashboard .vp-service-card:hover{border-color:var(--vp-accent);box-shadow:0 4px 12px #173b5110}
+.vet-shell.vet-home-shell .vp-dashboard .vp-service-heading{display:flex;align-items:center;gap:10px;min-width:0}
+.vet-shell.vet-home-shell .vp-dashboard .vp-service-icon{display:flex;flex:none;color:var(--vp-accent)}
+.vet-shell.vet-home-shell .vp-dashboard .vp-service-icon .dp-icon{width:29px;height:29px;flex-basis:29px;stroke-width:1.9}
+.vet-shell.vet-home-shell .vp-dashboard .vp-service-heading b{font-size:21px;line-height:1.4;font-weight:750;letter-spacing:-.045em;word-break:keep-all}
+.vet-shell.vet-home-shell .vp-dashboard .vp-card-forward{display:flex;margin-left:auto;color:var(--vp-accent);flex:none}
+.vet-shell.vet-home-shell .vp-dashboard .vp-card-forward .dp-icon{width:17px;height:17px;flex-basis:17px}
+.vet-shell.vet-home-shell .vp-dashboard .vp-service-description{display:block;margin:0 0 9px 39px;font-size:14px;line-height:1.5;color:#4c6471;word-break:keep-all}
+.vet-shell.vet-home-shell .vp-dashboard .vp-service-items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:auto}
+.vet-shell.vet-home-shell .vp-dashboard .vp-service-item{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;padding:11px 5px;background:#ffffffd9;border:1px solid #ffffff;border-radius:10px;min-width:0;color:var(--vp-accent)}
+.vet-shell.vet-home-shell .vp-dashboard .vp-service-item>.dp-icon{width:25px;height:25px;flex-basis:25px}
+.vet-shell.vet-home-shell .vp-dashboard .vp-service-item>span{font-size:14px;line-height:1.4;text-align:center;color:#304e60;font-weight:600;word-break:keep-all;overflow-wrap:anywhere}
+.vet-shell.vet-home-shell .vp-dashboard .vp-assistant{display:flex;flex-direction:column;gap:0;background:var(--brand-soft)!important;border:1px solid var(--brand-tint)!important;border-radius:14px;padding:22px!important;margin:0!important;box-shadow:none}
+.vet-shell.vet-home-shell .vp-dashboard .vp-assistant .dp-assistant-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.vet-shell.vet-home-shell .vp-dashboard .vp-assistant-heading{display:flex;align-items:center;gap:12px;min-width:0}
+.vet-shell.vet-home-shell .vp-dashboard .vp-assistant-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:var(--brand-tint);color:var(--brand-primary);flex:none}
+.vet-shell.vet-home-shell .vp-dashboard .vp-assistant-icon .dp-icon{width:29px;height:29px}
+.vet-shell.vet-home-shell .vp-dashboard .vp-assistant h2{font-size:24px;font-weight:750;line-height:1.35;margin:0}
+.vet-shell.vet-home-shell .vp-dashboard .vp-assistant .dp-assistant-top p{margin:5px 0 0;font-size:14px;color:#476776}
+.vet-shell.vet-home-shell .vp-dashboard .vp-assistant .text-button{font-size:14px;white-space:nowrap;min-height:44px;padding-inline:0;color:var(--brand-primary);gap:3px}
+.vet-shell.vet-home-shell .vp-dashboard .vp-assistant .text-button .dp-icon{width:17px;flex-basis:17px}
+.vet-shell.vet-home-shell .vp-dashboard .vp-private-note{white-space:nowrap}
+.vet-shell.vet-home-shell .vp-dashboard .vp-today-list{display:grid;gap:0;margin:0 0 16px;background:#fff;border:1px solid var(--brand-surface);border-radius:11px;padding:0 14px;flex:1}
+.vet-shell.vet-home-shell .vp-dashboard .vp-today-list .dp-schedule-item{display:flex;align-items:center;width:100%;gap:12px;min-height:66px;padding:12px 0;background:transparent;border:0;border-bottom:1px solid #e5ecee;border-radius:0;text-align:left}
+.vet-shell.vet-home-shell .vp-dashboard .vp-today-list .dp-schedule-item:last-child{border:0}
+.vet-shell.vet-home-shell .vp-dashboard .vp-today-list time{flex:none;width:48px;font-size:15px;font-weight:650;color:#376072;white-space:normal}
+.vet-shell.vet-home-shell .vp-dashboard .vp-today-list .dp-schedule-item>span{min-width:0;flex:1}
+.vet-shell.vet-home-shell .vp-dashboard .vp-today-list b{display:block;font-size:16px;overflow-wrap:anywhere}
+.vet-shell.vet-home-shell .vp-dashboard .vp-today-list small{display:block;font-size:14px;color:#4e6771}
+.vet-shell.vet-home-shell .vp-dashboard .vp-today-list .dp-icon{width:16px;flex-basis:16px}
+.vet-shell.vet-home-shell .vp-dashboard .vp-assistant-empty{display:flex;align-items:center;justify-content:center;flex:1;min-height:72px;padding:18px;margin:0 0 16px;border:1px solid var(--brand-surface);border-radius:11px;background:#ffffffd9;text-align:center}
+.vet-shell.vet-home-shell .vp-dashboard .vp-assistant-empty strong{font-size:15px;color:#49616d;font-weight:550}
+.vet-shell.vet-home-shell .vp-dashboard .vp-assistant-bottom{display:flex;flex-direction:column;gap:10px;margin-top:auto}
+.vet-shell.vet-home-shell .vp-dashboard .vp-assistant-bottom>p{font-size:14px;margin:0;color:#49616d}
+.vet-shell.vet-home-shell .vp-dashboard .vp-assistant-bottom .primary{width:100%;min-height:46px;font-size:16px;font-weight:700}
+.vet-shell.vet-home-shell .vp-dashboard .vp-activity{padding:20px!important;margin:0!important;border:1px solid #d9e6eb;border-radius:14px;background:#fff}
+.vet-shell.vet-home-shell .vp-dashboard .vp-activity .section-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.vet-shell.vet-home-shell .vp-dashboard .vp-activity h2{font-size:22px;margin:0}
+.vet-shell.vet-home-shell .vp-dashboard .vp-activity .text-button{font-size:14px;min-height:44px}
+.vet-shell.vet-home-shell .vp-dashboard .vp-data-note,.vet-shell.vet-home-shell .vp-dashboard .vp-empty{font-size:14px;line-height:1.7;color:#4d6267;margin:0}
+@media(min-width:761px) and (max-width:1199px){
+.vet-shell.vet-home-shell .vp-main-grid{gap:12px}
+.vet-shell.vet-home-shell .vp-dashboard .vp-service-card{padding:14px}
+.vet-shell.vet-home-shell .vp-dashboard .vp-service-heading b{font-size:18px}
+.vet-shell.vet-home-shell .vp-dashboard .vp-service-items{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:761px) and (max-width:959px){
+.vet-shell.vet-home-shell .vp-main-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"assistant assistant" "benefit support" "group campaign" "hub applications" "activity activity"}
+}
+@media(max-width:760px){
+.vet-shell.vet-home-shell .vp-dashboard{gap:14px}
+.vet-shell.vet-home-shell .vp-main-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"assistant assistant" "benefit support" "group campaign" "hub applications" "activity activity";gap:10px}
+.vet-shell.vet-home-shell .vp-dashboard .vp-assistant{padding:16px!important;margin-bottom:4px!important}
+.vet-shell.vet-home-shell .vp-dashboard .vp-assistant .dp-assistant-top{flex-wrap:nowrap;gap:4px;margin-bottom:12px;align-items:flex-start}
+.vet-shell.vet-home-shell .vp-dashboard .vp-assistant-heading{gap:7px}
+.vet-shell.vet-home-shell .vp-dashboard .vp-assistant-icon{width:28px;height:34px;background:transparent}
+.vet-shell.vet-home-shell .vp-dashboard .vp-assistant-icon .dp-icon{width:26px;height:26px}
+.vet-shell.vet-home-shell .vp-dashboard .vp-assistant h2{font-size:21px;white-space:nowrap}
+.vet-shell.vet-home-shell .vp-dashboard .vp-assistant .text-button{min-height:40px;gap:0}
+.vet-shell.vet-home-shell .vp-dashboard .vp-assistant .text-button .dp-icon{width:14px;flex-basis:14px}
+.vet-shell.vet-home-shell .vp-dashboard .vp-assistant .dp-assistant-top p{font-size:14px;line-height:1.5;margin-top:3px}
+.vet-shell.vet-home-shell .vp-dashboard .vp-assistant-empty{min-height:0;padding:13px 10px;margin-bottom:12px}
+.vet-shell.vet-home-shell .vp-dashboard .vp-assistant-empty strong{font-size:14px}
+.vet-shell.vet-home-shell .vp-dashboard .vp-today-list{padding-inline:10px;margin-bottom:12px}
+.vet-shell.vet-home-shell .vp-dashboard .vp-today-list .dp-schedule-item{min-height:58px;gap:8px;padding:10px 0}
+.vet-shell.vet-home-shell .vp-dashboard .vp-today-list b{font-size:15px}
+.vet-shell.vet-home-shell .vp-dashboard .vp-assistant-bottom .primary{min-height:46px;font-size:15px}
+.vet-shell.vet-home-shell .vp-dashboard .vp-service-card{padding:13px 10px;gap:7px;min-height:166px;border-radius:12px}
+.vet-shell.vet-home-shell .vp-dashboard .vp-service-heading{gap:6px;align-items:flex-start}
+.vet-shell.vet-home-shell .vp-dashboard .vp-service-heading b{font-size:16px;line-height:1.4;letter-spacing:-.06em;overflow-wrap:anywhere}
+.vet-shell.vet-home-shell .vp-dashboard .vp-service-icon .dp-icon{width:22px;height:22px;flex-basis:22px}
+.vet-shell.vet-home-shell .vp-dashboard .vp-card-forward{display:none}
+.vet-shell.vet-home-shell .vp-dashboard .vp-service-description{margin:0;font-size:14px;line-height:1.5;letter-spacing:-.04em}
+.vet-shell.vet-home-shell .vp-dashboard .vp-service-items{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:auto}
+.vet-shell.vet-home-shell .vp-dashboard .vp-service-item{padding:8px 3px;gap:5px;border-radius:8px}
+.vet-shell.vet-home-shell .vp-dashboard .vp-service-item:nth-child(n+3){display:none}
+.vet-shell.vet-home-shell .vp-dashboard .vp-service-item>.dp-icon{width:22px;height:22px;flex-basis:22px}
+.vet-shell.vet-home-shell .vp-dashboard .vp-service-item>span{font-size:14px;line-height:1.4;letter-spacing:-.055em}
+.vet-shell.vet-home-shell .vp-dashboard .vp-activity{padding:16px!important}
+.vet-shell.vet-home-shell .vp-dashboard .vp-activity h2{font-size:20px}
+.vet-shell.vet-home-shell .vp-dashboard .vp-activity .section-head{gap:6px;margin-bottom:8px}
+}
+@media(prefers-reduced-motion:reduce){.vet-shell.vet-home-shell .vp-dashboard .vp-service-card{transition:none}}
+
+/* Hospital dashboard-only feedback. No timers, network requests or layout animation. */
+.vet-shell.vet-home-shell .vp-dashboard .vp-personal-purpose{font-size:14px;line-height:1.65;margin:0 0 14px;color:#405e6b;word-break:keep-all}
+.vet-shell.vet-home-shell .vp-dashboard .vp-assistant-empty{flex-direction:column;gap:7px}
+.vet-shell.vet-home-shell .vp-dashboard .vp-assistant-empty p{font-size:14px;line-height:1.6;margin:0;color:#4c6570;max-width:34em;word-break:keep-all}
+.vet-shell.vet-home-shell .vp-dashboard .vp-service-card,.vet-shell.vet-home-shell .vp-dashboard .vp-assistant{position:relative;isolation:isolate;--vp-motion-delay:0s}
+.vet-shell.vet-home-shell .vp-dashboard .benefit{--vp-motion-delay:1s}
+.vet-shell.vet-home-shell .vp-dashboard .support{--vp-motion-delay:2s}
+.vet-shell.vet-home-shell .vp-dashboard .group{--vp-motion-delay:3s}
+.vet-shell.vet-home-shell .vp-dashboard .campaign{--vp-motion-delay:4s}
+.vet-shell.vet-home-shell .vp-dashboard .hub{--vp-motion-delay:5s}
+.vet-shell.vet-home-shell .vp-dashboard .applications{--vp-motion-delay:6s}
+.vet-shell.vet-home-shell .vp-dashboard .vp-service-card::after,.vet-shell.vet-home-shell .vp-dashboard .vp-assistant::after{content:"";position:absolute;inset:0;border:1px solid var(--vp-accent,var(--brand-primary));border-radius:inherit;box-shadow:0 3px 12px #174b6320;opacity:0;pointer-events:none;z-index:1}
+.vet-shell.vet-home-shell .vp-dashboard .vp-service-card:active,.vet-shell.vet-home-shell .vp-dashboard .vp-service-card:focus-visible{border-color:var(--vp-accent);box-shadow:0 3px 12px #173b5120}
+.vet-shell.vet-home-shell .vp-dashboard .vp-assistant:focus-within{border-color:var(--brand-primary)!important;box-shadow:0 3px 12px #173b5115}
+@media(hover:hover){.vet-shell.vet-home-shell .vp-dashboard .vp-assistant:hover{border-color:var(--brand-hover)!important;box-shadow:0 3px 12px #173b5115}}
+@media(prefers-reduced-motion:no-preference){
+.vet-shell.vet-home-shell .vp-dashboard .vp-service-card::after,.vet-shell.vet-home-shell .vp-dashboard .vp-assistant::after{animation:vp-soft-emphasis 7s ease-in-out var(--vp-motion-delay) 1}
+.vet-shell.vet-home-shell .vp-dashboard .vp-service-icon>.dp-icon,.vet-shell.vet-home-shell .vp-dashboard .vp-assistant-icon>.dp-icon{animation:vp-soft-icon 7s ease-in-out var(--vp-motion-delay) 1;transform-origin:center}
+.vet-shell.vet-home-shell .vp-dashboard .vp-service-card:active::after,.vet-shell.vet-home-shell .vp-dashboard .vp-service-card:focus-visible::after,.vet-shell.vet-home-shell .vp-dashboard .vp-service-card:active .vp-service-icon>.dp-icon,.vet-shell.vet-home-shell .vp-dashboard .vp-service-card:focus-visible .vp-service-icon>.dp-icon{animation:none}
+}
+@keyframes vp-soft-emphasis{0%,16%,100%{opacity:0}7%{opacity:.8}}
+@keyframes vp-soft-icon{0%,16%,100%{transform:translateY(0) rotate(0);opacity:1}7%{transform:translateY(-2px) rotate(-3deg);opacity:.88}}
+@media(prefers-reduced-motion:reduce){
+.vet-shell.vet-home-shell .vp-dashboard .vp-service-card,.vet-shell.vet-home-shell .vp-dashboard .vp-assistant{transition:none}
+}
+@media(max-width:760px){.vet-shell.vet-home-shell .vp-dashboard .vp-personal-purpose{margin-bottom:10px}.vet-shell.vet-home-shell .vp-dashboard .vp-assistant-empty{padding:12px}}
+
+/* Final header/statistics finish; dashboard cards and internal pages retained. */
+
+.vet-shell.vet-home-shell .vp-identity{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.vet-shell.vet-home-shell .vp-identity>div{min-width:0}
+.vet-shell.vet-home-shell .vp-identity b{display:block;font-size:25px;line-height:1.35;font-weight:750;overflow-wrap:anywhere}
+.vet-shell.vet-home-shell .vp-identity p{font-size:15px;line-height:1.45;margin:3px 0 0;color:#48616b;overflow-wrap:anywhere}
+.vet-shell.vet-home-shell .vp-person-icon{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:12px;background:var(--brand-surface);color:var(--brand-primary)}
+.vet-shell.vet-home-shell .vp-header-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 12px;border:1px solid var(--brand-tint);border-radius:9px;background:#fff;color:var(--brand-ink);font-size:15px;font-weight:650;white-space:nowrap}
+.vet-shell.vet-home-shell .vp-header-button:hover{background:var(--brand-soft)}
+.vet-shell.vet-home-shell .vp-context-label{position:relative;display:block;width:112px;min-width:112px;height:44px;border:1px solid var(--brand-tint);border-radius:9px;background:#fff;color:var(--brand-deep)}
+.vet-shell.vet-home-shell .vp-context-caption{display:flex;align-items:center;justify-content:center;gap:6px;height:100%;font-size:15px;font-weight:700;pointer-events:none}
+.vet-shell.vet-home-shell .vp-context-caption .dp-icon:last-child{width:14px;flex-basis:14px;transform:rotate(90deg)}
+.vet-shell.vet-home-shell .vp-context-label .context-switch{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-height:44px;max-width:none;cursor:pointer}
+.vet-shell.vet-home-shell .vp-context-label:focus-within{outline:3px solid var(--brand-primary);outline-offset:3px}
+.vet-shell.vet-home-shell .text-button{color:var(--brand-primary);font-weight:600;min-height:44px}
+.vet-shell.vet-home-shell .primary{background:var(--brand-primary);border-color:var(--brand-primary);color:white;font-weight:700;min-height:44px}
+.vet-shell.vet-home-shell .primary:hover{background:var(--brand-hover)}
+.vet-shell.vet-home-shell .secondary{border-color:var(--brand-tint);color:var(--brand-ink);min-height:44px;font-weight:600}
+.vet-shell.vet-home-shell .vp-main-grid .group{border-color:#a8c5fb;background:linear-gradient(120deg,#e8f0ff,#f5f7fc)}
+.vet-shell.vet-home-shell .vp-prepared{align-self:flex-start;padding:2px 7px;border-radius:5px;background:var(--brand-surface);color:var(--brand-body);font-size:13px;font-weight:650;margin-bottom:5px}
+.vet-shell.vet-home-shell button:focus-visible,.vet-shell.vet-home-shell a:focus-visible{outline:3px solid var(--brand-primary);outline-offset:3px}
+@media(min-width:761px){
+.vet-shell.vet-home-shell .dp-top{height:auto;min-height:80px;padding-block:10px}
+.vet-shell.vet-home-shell .vp-service-card.campaign .vp-service-items,.vet-shell.vet-home-shell .vp-service-card.hub .vp-service-items{grid-template-columns:repeat(2,minmax(0,1fr))}
+.vet-shell.vet-home-shell .vp-service-card.campaign .vp-service-heading b,.vet-shell.vet-home-shell .vp-service-card.hub .vp-service-heading b{font-size:19px}
+}
+@media(min-width:761px) and (max-width:959px){
+.vet-shell.vet-home-shell .vp-identity{flex-basis:100%}
+}
+@media(max-width:760px){
+.vet-shell.vet-home-shell{font-size:15px}
+.vet-shell.vet-home-shell .dp-top{height:auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);gap:3px;padding:10px 16px 8px;position:sticky}
+.vet-shell.vet-home-shell .vp-identity{gap:0}
+.vet-shell.vet-home-shell .vp-person-icon{display:none}
+.vet-shell.vet-home-shell .vp-identity b{font-size:21px}
+.vet-shell.vet-home-shell .vp-identity p{font-size:14px;margin-top:2px}
+.vet-shell.vet-home-shell .dp-top-actions{width:100%;gap:5px;justify-content:flex-end;margin:0}
+.vet-shell.vet-home-shell .vp-header-button{font-size:14px;padding:8px;gap:4px;border-color:transparent;min-width:62px}
+.vet-shell.vet-home-shell .dp-top-actions .dp-icon{width:20px;height:20px;flex-basis:20px}
+.vet-shell.vet-home-shell .vp-context-label{width:102px;min-width:102px}
+.vet-shell.vet-home-shell .main.dp-main{padding:12px 16px calc(72px + env(safe-area-inset-bottom));margin:0;max-width:100%;min-width:0}
+.vet-shell.vet-home-shell .dp-mobile-nav{background:#fff;border-top-color:var(--brand-tint);padding-bottom:env(safe-area-inset-bottom)}
+.vet-shell.vet-home-shell .dp-mobile-nav button{color:var(--brand-body);min-height:60px;font-size:14px;letter-spacing:-.04em;padding-inline:4px}
+.vet-shell.vet-home-shell .dp-mobile-nav button[aria-current=page]{color:var(--brand-deep);background:var(--brand-soft);font-weight:700}
+.vet-shell.vet-home-shell .dp-drawer-close{min-width:44px;min-height:44px}
+}
+
+/* Vet finish: approved network strip and personal activity from existing read contracts. */
+.vet-shell.vet-home-shell .vp-network{padding:8px 14px;background:var(--brand-soft);border:1px solid var(--brand-tint);border-radius:9px}
+.vet-shell.vet-home-shell .vp-network-values{display:flex;justify-content:center;align-items:baseline}
+.vet-shell.vet-home-shell .vp-network-values>div{display:flex;align-items:baseline;justify-content:center;flex:1;gap:12px;min-width:0;border-right:1px solid var(--brand-tint)}
+.vet-shell.vet-home-shell .vp-network-values>div:last-child{border:0}
+.vet-shell.vet-home-shell .vp-network-values>div>span{font-size:16px;color:var(--brand-body);font-weight:600}
+.vet-shell.vet-home-shell .vp-network strong{font-size:27px;color:#14576a;font-variant-numeric:tabular-nums}
+.vet-shell.vet-home-shell .vp-count-number{display:inline-block;min-width:3ch;text-align:center;color:inherit;font:inherit;font-variant-numeric:tabular-nums}
+.vet-shell.vet-home-shell .vp-demo-label{display:block;text-align:center;font-size:13px;line-height:1.3;margin-top:2px;color:#536b70}
+.vet-shell.vet-home-shell .vp-activity{grid-area:activity;min-width:0;padding:18px;border:1px solid #d9e6eb;border-radius:14px;background:#fff}
+.vet-shell.vet-home-shell .vp-activity .section-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.vet-shell.vet-home-shell .vp-activity h2{font-size:21px;margin:0;font-weight:750}
+.vet-shell.vet-home-shell .vp-count-help{position:relative;margin:0 0 0 auto;padding:0;border:0;background:transparent}
+.vet-shell.vet-home-shell .vp-count-help summary{font-size:14px;min-height:44px;padding:10px 4px;line-height:24px;list-style:none;cursor:pointer;color:#436875}
+.vet-shell.vet-home-shell .vp-count-help summary::-webkit-details-marker{display:none}
+.vet-shell.vet-home-shell .vp-count-help p{position:absolute;right:0;top:40px;z-index:5;width:min(310px,calc(100vw - 64px));padding:14px;background:white;border:1px solid #b9ccd1;border-radius:9px;box-shadow:0 5px 18px #17334515;font-size:14px;line-height:1.65}
+.vet-shell.vet-home-shell .vp-activity-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.vet-shell.vet-home-shell .vp-activity-grid>button{display:flex;align-items:baseline;justify-content:flex-start;gap:6px;flex-wrap:wrap;min-height:56px;padding:10px 12px;border:1px solid #dae6ed;border-radius:10px;background:#f7fafc;color:#23485c;text-align:left}
+.vet-shell.vet-home-shell .vp-activity-grid>button>span{font-size:15px;font-weight:600;word-break:keep-all}
+.vet-shell.vet-home-shell .vp-activity-grid strong{font-size:24px;line-height:1.2;color:#146679;white-space:nowrap;font-variant-numeric:tabular-nums}
+.vet-shell.vet-home-shell .vp-activity-grid small{font-size:14px;margin-left:3px}
+.vet-shell.vet-home-shell .vp-activity-grid .dp-icon{width:14px;height:14px;flex-basis:14px;margin-left:auto;align-self:center}
+.vet-shell.vet-home-shell .vp-activity-grid>button:hover,.vet-shell.vet-home-shell .vp-activity-grid>button:active{border-color:var(--brand-hover);background:#eff8fa}
+.vet-shell.vet-home-shell .vp-activity .vp-data-note{margin:10px 0 0;font-size:14px;line-height:1.6}
+@media(max-width:760px){
+.vet-shell.vet-home-shell .vp-network{padding:7px 4px}
+.vet-shell.vet-home-shell .vp-network-values>div{flex-direction:column;align-items:center;gap:0;padding:0 3px}
+.vet-shell.vet-home-shell .vp-network-values>div>span{font-size:15px;letter-spacing:-.05em;white-space:nowrap}
+.vet-shell.vet-home-shell .vp-network strong{font-size:24px}
+.vet-shell.vet-home-shell .vp-activity{padding:14px}
+.vet-shell.vet-home-shell .vp-activity h2{font-size:20px}
+.vet-shell.vet-home-shell .vp-activity-grid>button{padding:10px 8px;gap:5px}
+.vet-shell.vet-home-shell .vp-activity-grid>button>span{font-size:14px;letter-spacing:-.05em}
+.vet-shell.vet-home-shell .vp-activity-grid strong{font-size:21px}
+.vet-shell.vet-home-shell .vp-activity-grid .dp-icon{display:none}
+}
+
+/* Vet-only connector; six core cards and existing layouts remain intact. */
+.vet-shell.vet-home-shell .vp-directory{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:20px;padding:22px 24px;border:1px solid var(--brand-tint);border-radius:18px;background:var(--brand-soft)}
+.vet-shell.vet-home-shell .vp-directory-copy{display:flex;align-items:center;gap:14px;min-width:0}
+.vet-shell.vet-home-shell .vp-directory-icon{display:flex;color:var(--brand-primary);flex-shrink:0}
+.vet-shell.vet-home-shell .vp-directory-icon .dp-icon{width:30px;height:30px}
+.vet-shell.vet-home-shell .vp-directory h2{margin:0 0 6px;font-size:22px;color:var(--brand-deep)}
+.vet-shell.vet-home-shell .vp-directory p{margin:0;font-size:15px;line-height:1.6;color:var(--brand-body);overflow-wrap:anywhere}
+.vet-shell.vet-home-shell .vp-directory>button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;flex-shrink:0}
+@media(max-width:760px){
+.vet-shell.vet-home-shell .vp-directory{align-items:stretch;flex-direction:column;gap:14px;margin-top:16px;padding:18px 16px}
+.vet-shell.vet-home-shell .vp-directory h2{font-size:19px}
+.vet-shell.vet-home-shell .vp-directory p{font-size:14px}
+}
